@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>電気通信主任技術者 過去問の解説 令和8年度第1回 電気通信システム(全20問)｜Warakuku Lab</title>
+<meta name="description" content="電気通信主任技術者試験 令和8年度第1回「電気通信システム」の過去問20問を、1問ずつ答えと解説つきで。計算問題は手順と検算まで。伝送交換・線路のどちらで受ける人にも共通の科目です。">
+<link rel="canonical" href="https://warakukulab.com/dentsu-kakomon-r0801">
+<meta property="og:type" content="article">
+<meta property="og:title" content="電気通信主任技術者 過去問の解説 令和8年度第1回 電気通信システム(全20問)">
+<meta property="og:description" content="電気通信主任技術者試験 令和8年度第1回「電気通信システム」の過去問20問を、1問ずつ答えと解説つきで。計算問題は手順と検算まで。伝送交換・線路のどちらで受ける人にも共通の科目です。">
+<meta property="og:url" content="https://warakukulab.com/dentsu-kakomon-r0801">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fbfaf7">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "電気通信主任技術者 過去問の解説 令和8年度第1回 電気通信システム(全20問)",
+ "inLanguage": "ja",
+ "url": "https://warakukulab.com/dentsu-kakomon-r0801",
+ "publisher": {
+  "@type": "Organization",
+  "name": "WARAKUKU LAB",
+  "url": "https://warakukulab.com/"
+ },
+ "isBasedOn": "https://www.dekyo.or.jp/shiken/chief/exam",
+ "about": "電気通信主任技術者試験 電気通信システム"
+}
+</script>
+<style>
+  :root{ --ink:#1b2a38; --sub:#5c6f80; --faint:#94a3b1; --bg:#fbfaf7; --card:#fff; --line:#eae5dc; --accent:#2a8f8a; }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.85; font-size:16px; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:560px; margin:0 auto; padding:40px max(16px, env(safe-area-inset-right)) 56px max(16px, env(safe-area-inset-left));}
+  h1{font-size:21px; line-height:1.45; font-weight:800;}
+  .sub{color:var(--sub); font-size:13.5px; margin-top:4px;}
+  .btn{display:block; margin-top:26px; text-align:center; background:var(--ink); color:#fff; text-decoration:none;
+    font-weight:700; font-size:16px; padding:15px 18px; border-radius:999px;}
+  .btn.off{background:#e9e5dc; color:var(--sub);}
+  .btn small{display:block; font-weight:500; font-size:12px; opacity:.8;}
+  .card{margin-top:22px; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px 22px;}
+  .card h2{font-size:15px; margin-bottom:6px;}
+  .card ul{padding-left:1.2em; font-size:14.5px; color:#33465a;}
+  .card li{margin:3px 0;}
+  .faq h3{font-size:14.5px; margin-top:14px; line-height:1.6;}
+  .faq h3:first-of-type{margin-top:4px;}
+  .faq p{font-size:14px; color:#33465a; margin-top:2px;}
+  .note{margin-top:22px; font-size:12px; color:var(--faint); line-height:1.8;}
+  .note a{color:var(--sub);}
+  .lead{margin-top:16px; font-size:14.5px; color:#33465a;}
+  .card ul a{color:var(--ink);}
+  .zus{display:flex; gap:12px; overflow-x:auto; margin-top:16px; padding-bottom:8px; -webkit-overflow-scrolling:touch; scroll-snap-type:x mandatory;}
+  .zus figure{margin:0; flex:none; width:min(300px, 82vw); scroll-snap-align:start;}
+  .zus img{display:block; width:100%; height:auto; border-radius:14px; border:1px solid var(--line); background:#fff;}
+  .zus figcaption, .shot1 figcaption{font-size:12.5px; color:var(--sub); margin-top:5px; line-height:1.55;}
+  .zuhint{font-size:12px; color:var(--faint); margin-top:2px;}
+  .feat{list-style:none; display:flex; flex-wrap:wrap; gap:6px; margin:14px 0 0; padding:0;}
+  .feat li{display:flex; align-items:center; gap:5px; font-size:12.5px; line-height:1.3; color:#2b3d4f; background:#eef3f6; border:1px solid #dbe4ea; border-radius:999px; padding:4px 10px 4px 7px;}
+  .feat svg{width:16px; height:16px; fill:none; stroke:#3d6478; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none;}
+  .hero2{display:flex; gap:14px; align-items:center;}
+  .hero2 .appic{width:72px; height:72px; border-radius:17px; border:1px solid var(--line); flex:none;}
+  .q{margin-top:22px; padding-top:14px; border-top:1px solid rgba(0,0,0,.08);}
+  .q h2{font-size:17px; margin:0 0 6px;}
+  .q p{font-size:15px; line-height:1.8; margin:6px 0;}
+  .q figure{margin:10px 0;} .q figure img{max-width:100%; height:auto; background:#fff; border-radius:6px;}
+  .blank{display:inline-block; min-width:1.6em; text-align:center; border:1px solid #888; border-radius:3px; line-height:1.3; margin:0 2px;}
+  ol.ch{list-style:none; padding:0; margin:8px 0;} ol.ch li{font-size:15px; line-height:1.7; margin:4px 0; padding-left:1.8em; text-indent:-1.8em;}
+  ol.ch .no{display:inline-block; width:1.8em; text-indent:0;}
+  details{margin-top:8px; background:rgba(0,0,0,.035); border-radius:10px; padding:8px 12px;}
+  details summary{cursor:pointer; font-weight:700; font-size:14.5px;}
+  .exp{font-size:14.5px; line-height:1.8;} .exp .ans{font-size:15px;}
+  .exp ul.dt-kai, .exp ol.dt-kai{margin:6px 0; padding-left:1.2em;} .exp .dt-kai li{margin:4px 0;}
+  .exp ol.dt-kai-c{list-style:none; padding-left:0;} .exp .dt-kai-h{margin:8px 0 2px; font-weight:700;}
+  .exp .dt-kai-k{font-size:13.5px; color:#5b6b7b;}
+  .toc{display:flex; flex-wrap:wrap; gap:6px; margin:12px 0;} .toc a{display:inline-block; min-width:2.4em; text-align:center; padding:4px 0; border:1px solid rgba(0,0,0,.15); border-radius:8px; color:inherit; text-decoration:none; font-size:14px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>電気通信主任技術者 過去問の解説 令和8年度第1回 電気通信システム(全20問)</h1>
+  <p class="lead">電気通信主任技術者試験の「電気通信システム」は、伝送交換・線路のどちらで受けても同じ問題用紙です。令和8年度第1回の20問(1問5点・100点満点・五肢択一)を、1問ずつ答えと解説つきで載せています。答えは「答えと解説を見る」を押すと開きます。</p>
+  <nav class="toc" aria-label="問題の一覧"><a href="#q1">1</a><a href="#q2">2</a><a href="#q3">3</a><a href="#q4">4</a><a href="#q5">5</a><a href="#q6">6</a><a href="#q7">7</a><a href="#q8">8</a><a href="#q9">9</a><a href="#q10">10</a><a href="#q11">11</a><a href="#q12">12</a><a href="#q13">13</a><a href="#q14">14</a><a href="#q15">15</a><a href="#q16">16</a><a href="#q17">17</a><a href="#q18">18</a><a href="#q19">19</a><a href="#q20">20</a></nav>
+  <section class="q" id="q1">
+    <h2>問1</h2>
+    <p>1〔μF〕のコンデンサを1〔V〕で充電し、4〔μF〕のコンデンサを6〔V〕で充電して並列に接続したとき、この二つのコンデンサに蓄えられる総合のエネルギーは、<span class="blank">□</span>〔J〕である。ただし、充電後の二つのコンデンサは極性を一致させて接続するものとする。</p>
+    
+    <ol class="ch"><li><span class="no">①</span>28.9×10⁻⁶</li><li><span class="no">②</span>62.5×10⁻⁶</li><li><span class="no">③</span>72.5×10⁻⁶</li><li><span class="no">④</span>12.5×10⁻⁵</li><li><span class="no">⑤</span>14.5×10⁻⁵</li></ol>
+    <details><summary>答えと解説を見る</summary><div class="exp"><p class="ans">答え: <b>②</b></p><p class="ir-sum">正解は ②(62.5×10⁻⁶)。電荷の合計25μCが合成容量5μFに分かれるので電圧は5V、エネルギーは ½×5μF×5²＝62.5μJ。</p><ul class="dt-kai"><li><b>□ 62.5×10⁻⁶</b> … 並列につなぐと電荷(電気の量)は保存され、2つのコンデンサは同じ電圧になる。電荷の合計25μC(μ＝100万分の1)を合成容量5μFで割って5V、エネルギーは ½CV² で 62.5×10⁻⁶J。つなぐ前のエネルギーの合計(72.5×10⁻⁶J)より少なく、差は接続のときに失われる。</li></ul><p class="dt-kai-h">計算</p><ol class="dt-kai dt-kai-c"><li>① つなぐ前の電荷 Q＝CV: 1μF×1V＝1μC、4μF×6V＝24μC。合計25μC</li><li>② 並列の合成容量: 1＋4＝5μF</li><li>③ つないだ後の電圧: 25μC／5μF＝5V</li><li>④ エネルギー W＝½CV²＝½×5×10⁻⁶×5²＝½×5×25×10⁻⁶＝62.5×10⁻⁶J</li></ol><p class="dt-kai-k">検算: 別の式 W＝Q²／(2C) で確かめる。Q＝25×10⁻⁶C、C＝5×10⁻⁶F なので W＝(625×10⁻¹²)／(10×10⁻⁶)＝62.5×10⁻⁶J。同じ値になる。なお、つなぐ前は ½×1×1²＋½×4×6²＝0.5＋72＝72.5μJ で、これは接続前の値。</p></div></details>
+  </section>
+  <section class="q" id="q2">
+    <h2>問2</h2>
+    <p>図に示すように、一辺がr〔Ω〕の電熱線で作った正方形の対角線をそれぞれ同じ線種の電熱線で結んだ回路のa－b間の合成抵抗値は、<span class="blank">□</span>〔Ω〕である。</p>
+    <figure><img src="/zu/dentsu-kakomon-r0801/q2.png" alt="問2の図" width="483" height="264" loading="lazy"></figure>
+    <ol class="ch"><li><span class="no">①</span>{(2－√2)／2}r</li><li><span class="no">②</span>(√2／4)r</li><li><span class="no">③</span>{(3－√2)／2}r</li><li><span class="no">④</span>{(2√2－1)／2}r</li><li><span class="no">⑤</span>{(2＋√2)／2}r</li></ol>
+    <details><summary>答えと解説を見る</summary><div class="exp"><p class="ans">答え: <b>③</b></p><p class="ir-sum">正解は ③({(3－√2)／2}r)。上下が対称なので、左の上と下の角、右の上と下の角はそれぞれ同じ電位。まとめて計算すると r/4＋r(2−√2)/2＋r/4＝{(3−√2)/2}r。</p><ul class="dt-kai"><li><b>□ {(3－√2)／2}r</b> … 図は上下対称なので、左上と左下の角は同じ電位、右上と右下の角も同じ電位になり、それぞれ1つの点にまとめられる。対角線の半分の長さは辺の 1/√2 倍なので抵抗は r/√2。まとめた回路を直列・並列で計算すると {(3−√2)/2}r(約0.79r)。</li></ul><p class="dt-kai-h">計算</p><ol class="dt-kai dt-kai-c"><li>① 対角線の長さは辺の√2倍(√はルート。√2≒1.414)。中心までの半分は (√2／2)r＝r／√2〔Ω〕</li><li>② 上下対称なので、左上と左下を1点Lに、右上と右下を1点Rにまとめる</li><li>③ a→L: r/2 が2本並列で r/4。R→b も同じく r/4</li><li>④ L→R の道1: 上の辺rと下の辺rの並列で r/2</li><li>⑤ L→R の道2: L→中心は r/√2 が2本並列で r/(2√2)、中心→Rも同じ。合わせて r/√2</li><li>⑥ 道1と道2の並列: (r/2×r/√2)／(r/2＋r/√2)＝r／(2＋√2)＝r(2−√2)／2 (分母と分子に(2−√2)を掛けると 2²−(√2)²＝2)</li><li>⑦ 合計: r/4＋r(2−√2)/2＋r/4＝r/2＋r(2−√2)/2＝{(3−√2)/2}r</li></ol><p class="dt-kai-k">検算: 電位で確かめる。r＝1Ω、aを1V、bを0Vとする。対称性から中心は0.5V、左の角はどちらもx〔V〕、右の角は1−x〔V〕。左上の角で電流の出入りを合わせると (1−x)／0.5＝(x−(1−x))／1＋(x−0.5)／(1/√2)。整理すると x＝(6＋√2)／(8＋2√2)≒0.685V。aから出る電流は左上・左下の2本で 2×(1−0.685)／0.5≒1.261A、抵抗は 1／1.261≒0.793Ω。(3−√2)/2＝(3−1.414)/2＝0.793 で一致する。</p></div></details>
+  </section>
+  <section class="q" id="q3">
+    <h2>問3</h2>
+    <p>図に示す負帰還増幅回路において、増幅器の増幅度をμ、帰還回路の帰還率をβとすると、μβ≫1のとき、負帰還増幅回路全体の利得(閉ループ利得)Gは、G≒<span class="blank">□</span>となる。</p>
+    <figure><img src="/zu/dentsu-kakomon-r0801/q3.png" alt="問3の図" width="630" height="312" loading="lazy"></figure>
+    <ol class="ch"><li><span class="no">①</span>μ</li><li><span class="no">②</span>β</li><li><span class="no">③</span>1</li><li><span class="no">④</span>1／μ</li><li><span class="no">⑤</span>1／β</li></ol>
+    <details><summary>答えと解説を見る</summary><div class="exp"><p class="ans">答え: <b>⑤</b></p><p class="ir-sum">正解は ⑤(1／β)。閉ループ利得は G＝μ／(1＋μβ)。μβが1よりずっと大きいと分母の1が無視でき、G≒μ／(μβ)＝1／β。</p><ul class="dt-kai"><li><b>□ 1／β</b> … 負帰還増幅回路の利得は G＝μ／(1＋μβ)。μβ≫1(≫は「ずっと大きい」の意味)なら G≒1／β となり、増幅器の増幅度μに関係なく帰還回路のβだけで決まる。これが負帰還で利得が安定する理由。</li></ul><p class="dt-kai-h">計算</p><ol class="dt-kai dt-kai-c"><li>① 出力をY、入力をXとすると、増幅器に入るのは X−βY</li><li>② Y＝μ(X−βY) → Y(1＋μβ)＝μX → G＝Y／X＝μ／(1＋μβ)</li><li>③ μβ≫1 なら 1＋μβ≒μβ なので G≒μ／(μβ)＝1／β</li></ol><p class="dt-kai-k">検算: 数を入れて確かめる。μ＝1000、β＝0.1 とすると μβ＝100。G＝1000／(1＋100)≒9.90 で、1／β＝10 にほぼ等しい。μを2000にしても G＝2000／201≒9.95 でほとんど変わらず、Gはβで決まる。</p></div></details>
+  </section>
+  <section class="q" id="q4">
+    <h2>問4</h2>
+    <p>A及びBを入力、Cを出力とするとき、論理式C＝A･(A̅＋B)＋B･(A＋B̅)で示される論理回路は、<span class="blank">□</span>ゲートである。</p>
+    
+    <ol class="ch"><li><span class="no">①</span>AND</li><li><span class="no">②</span>NAND</li><li><span class="no">③</span>OR</li><li><span class="no">④</span>NOR</li><li><span class="no">⑤</span>XOR</li></ol>
+    <details><summary>答えと解説を見る</summary><div class="exp"><p class="ans">答え: <b>①</b></p><p class="ir-sum">正解は ①(AND)。C＝A･(A̅＋B)＋B･(A＋B̅) を展開すると C＝A･B になり、ANDゲート。</p><ul class="dt-kai"><li><b>□ AND</b> … A･A̅ と B･B̅ は常に0なので、展開すると A･B＋A･B＝A･B が残る。AとBが両方1のときだけ1を出すのでAND。</li></ul><p class="dt-kai-h">計算</p><ol class="dt-kai dt-kai-c"><li>① A･(A̅＋B)＝A･A̅＋A･B＝0＋A･B＝A･B(A̅はAの反転。A･A̅は常に0)</li><li>② B･(A＋B̅)＝A･B＋B･B̅＝A･B＋0＝A･B</li><li>③ C＝A･B＋A･B＝A･B(同じものの論理和はそのもの)</li></ol><p class="dt-kai-k">検算: 真理値表で確かめる。(A,B)＝(0,0): 0･(1＋0)＋0･(0＋1)＝0。(0,1): 0･(1＋1)＋1･(0＋0)＝0。(1,0): 1･(0＋0)＋0･(1＋1)＝0。(1,1): 1･(0＋1)＋1･(1＋0)＝1＋1＝1。両方1のときだけ1で、ANDと同じ。</p></div></details>
+  </section>
+  <section class="q" id="q5">
+    <h2>問5</h2>
+    <p>メタリックケーブルを用いてデジタル伝送を行う場合は、一般に、ユニポーラ(単極性)符号をバイポーラ(複極性)符号に変換して送出することが多い。これは、バイポーラ符号の平均電力スペクトルには<span class="blank">□</span>成分がないという利点を利用したものである。</p>
+    
+    <ol class="ch"><li><span class="no">①</span>高調波</li><li><span class="no">②</span>雑音</li><li><span class="no">③</span>側波帯</li><li><span class="no">④</span>交流</li><li><span class="no">⑤</span>直流</li></ol>
+    <details><summary>答えと解説を見る</summary><div class="exp"><p class="ans">答え: <b>⑤</b></p><p class="ir-sum">正解は ⑤(直流)。バイポーラ符号は1が来るたびに＋と−を交互に出すので平均が0になり、直流成分が無い。</p><ul class="dt-kai"><li><b>□ 直流</b> … ユニポーラ符号は＋と0だけなので平均が0にならず直流成分を含む。バイポーラ符号(AMI符号など)は＋と−を交互に出すため直流成分が無く、変成器(トランス)を通して送れ、電源の直流と重ねて伝送しやすい。</li></ul></div></details>
+  </section>
+  <section class="q" id="q6">
+    <h2>問6</h2>
+    <p>図に示す検出器Dが接続されたブリッジ回路において、R<sub>A</sub>が800〔Ω〕、R<sub>B</sub>が400〔Ω〕、R<sub>C</sub>が20〔Ω〕、C<sub>C</sub>が1〔μF〕のときブリッジ回路は平衡している。このときのC<sub>X</sub>は<span class="blank">□</span>〔μF〕である。</p>
+    <figure><img src="/zu/dentsu-kakomon-r0801/q6.png" alt="問6の図" width="720" height="486" loading="lazy"></figure>
+    <ol class="ch"><li><span class="no">①</span>0.01</li><li><span class="no">②</span>0.5</li><li><span class="no">③</span>1</li><li><span class="no">④</span>2</li><li><span class="no">⑤</span>5</li></ol>
+    <details><summary>答えと解説を見る</summary><div class="exp"><p class="ans">答え: <b>②</b></p><p class="ir-sum">正解は ②(0.5)。平衡の条件は向かい合う辺の積が等しいこと。R<sub>A</sub>×(C<sub>C</sub>の辺)＝R<sub>B</sub>×(C<sub>X</sub>の辺) の容量の部分から C<sub>X</sub>＝R<sub>B</sub>×C<sub>C</sub>／R<sub>A</sub>＝400×1／800＝0.5μF。</p><ul class="dt-kai"><li><b>□ 0.5</b> … ブリッジの平衡条件は、向かい合う辺のインピーダンスの積が等しいこと。R<sub>A</sub>の向かいはR<sub>C</sub>とC<sub>C</sub>の辺、R<sub>B</sub>の向かいはR<sub>X</sub>とC<sub>X</sub>の辺。抵抗の部分と容量の部分をそれぞれ等しく置くと C<sub>X</sub>＝0.5μF(μ＝100万分の1)になる。</li></ul><p class="dt-kai-h">計算</p><ol class="dt-kai dt-kai-c"><li>① 平衡条件: R<sub>A</sub>×(R<sub>C</sub>＋1／(jωC<sub>C</sub>))＝R<sub>B</sub>×(R<sub>X</sub>＋1／(jωC<sub>X</sub>))(jは虚数を表す印、ωは角周波数)</li><li>② 抵抗の部分: R<sub>A</sub>R<sub>C</sub>＝R<sub>B</sub>R<sub>X</sub> → R<sub>X</sub>＝800×20／400＝40Ω</li><li>③ 容量の部分: R<sub>A</sub>／C<sub>C</sub>＝R<sub>B</sub>／C<sub>X</sub> → C<sub>X</sub>＝R<sub>B</sub>×C<sub>C</sub>／R<sub>A</sub></li><li>④ C<sub>X</sub>＝400×1μF／800＝0.5μF</li></ol><p class="dt-kai-k">検算: 比の形で確かめる。上の辺どうし・下の辺どうしの比が等しい形にすると、R<sub>A</sub>／R<sub>B</sub>＝(R<sub>X</sub>の辺)／(R<sub>C</sub>の辺)。R<sub>A</sub>／R<sub>B</sub>＝800／400＝2 なので、右上の辺のインピーダンスは右下の辺の2倍。コンデンサのインピーダンス 1／(ωC) を2倍にするには容量を半分にすればよく、C<sub>X</sub>＝1μF／2＝0.5μF。抵抗も 20×2＝40Ω で、②と一致する。</p></div></details>
+  </section>
+  <section class="q" id="q7">
+    <h2>問7</h2>
+    <p>図に示すように、異なる特性インピーダンスZ₀₁、Z₀₂の線路を接続して信号を伝送したとき、その接続点における電圧反射係数をmとすると、電流反射係数は、<span class="blank">□</span>で表される。</p>
+    <figure><img src="/zu/dentsu-kakomon-r0801/q7.png" alt="問7の図" width="720" height="142" loading="lazy"></figure>
+    <ol class="ch"><li><span class="no">①</span>－m</li><li><span class="no">②</span>1－m</li><li><span class="no">③</span>m</li><li><span class="no">④</span>1＋m</li><li><span class="no">⑤</span>1／m</li></ol>
+    <details><summary>答えと解説を見る</summary><div class="exp"><p class="ans">答え: <b>①</b></p><p class="ir-sum">正解は ①(－m)。反射して戻る波は進む向きが逆なので、電流の向きが電圧に対して反対になり、電流反射係数は電圧反射係数の符号を変えた −m。</p><ul class="dt-kai"><li><b>□ －m</b> … 電圧反射係数は m＝(Z₀₂−Z₀₁)／(Z₀₂＋Z₀₁)。反射波は逆向きに進むので、電流は電圧と反対の符号になり、電流反射係数は (Z₀₁−Z₀₂)／(Z₀₁＋Z₀₂)＝−m。</li></ul><p class="dt-kai-h">計算</p><ol class="dt-kai dt-kai-c"><li>① 電圧反射係数 m＝(Z₀₂−Z₀₁)／(Z₀₂＋Z₀₁)</li><li>② 入ってくる波の電流＝電圧／Z₀₁。反射波は逆向きに進むので、その電流＝−(反射波の電圧)／Z₀₁</li><li>③ 電流反射係数＝反射波の電流／入ってくる波の電流＝−(反射波の電圧)／(入ってくる波の電圧)＝−m</li></ol><p class="dt-kai-k">検算: 数で確かめる。Z₀₁＝50Ω、Z₀₂＝150Ω、入ってくる電圧1Vとする。m＝(150−50)／(150＋50)＝0.5。接続点の電圧は 1＋0.5＝1.5V、先へ進む電流は 1.5／150＝0.01A。入ってくる電流は 1／50＝0.02A なので、反射した電流は 0.01−0.02＝−0.01A。−0.01／0.02＝−0.5＝−m で一致する。</p></div></details>
+  </section>
+  <section class="q" id="q8">
+    <h2>問8</h2>
+    <p>アナログ伝送において、伝送信号の多重化により伝送帯域が広くなると、低周波域と高周波域との伝送損失の差が大きくなることから、伝送帯域内でのSN比を一定に近づけるため、低周波域の信号送出レベルを高周波域より下げ、高周波域の信号送出レベルを上げて伝送する方法は、<span class="blank">□</span>伝送といわれる。</p>
+    
+    <ol class="ch"><li><span class="no">①</span>ベースバンド</li><li><span class="no">②</span>エンファシス</li><li><span class="no">③</span>シリアル</li><li><span class="no">④</span>パラレル</li><li><span class="no">⑤</span>周波数分割双方向</li></ol>
+    <details><summary>答えと解説を見る</summary><div class="exp"><p class="ans">答え: <b>②</b></p><p class="ir-sum">正解は ②(エンファシス)。損失の大きい高周波域の送出レベルを上げ、低周波域を下げて送り、帯域内のSN比をそろえる方法はエンファシス伝送。</p><ul class="dt-kai"><li><b>□ エンファシス</b> … エンファシスは、送る側で高い周波数の成分を強め(プリエンファシス)、受ける側で元に戻す(デエンファシス)方法。高周波域ほど線路の損失が大きいので、あらかじめ強めて送ると帯域全体でSN比(信号と雑音の比)が一定に近づく。ベースバンド伝送は変調せずに元の周波数のまま送る方法で、レベルを周波数ごとに変える方法ではない。</li></ul></div></details>
+  </section>
+  <section class="q" id="q9">
+    <h2>問9</h2>
+    <p>デジタル信号を送受信するための伝送路符号化方式において、入力信号と出力レベルが図に示す関係となるものは<span class="blank">□</span>符号である。</p>
+    <figure><img src="/zu/dentsu-kakomon-r0801/q9.png" alt="問9の図" width="720" height="187" loading="lazy"></figure>
+    <ol class="ch"><li><span class="no">①</span>AMI</li><li><span class="no">②</span>MLT－3</li><li><span class="no">③</span>CMI</li><li><span class="no">④</span>NRZI</li><li><span class="no">⑤</span>NRZ</li></ol>
+    <details><summary>答えと解説を見る</summary><div class="exp"><p class="ans">答え: <b>③</b></p><p class="ir-sum">正解は ③(CMI)。図では、1は1ビット全体を＋か−で出して1のたびに交互に入れ替え、0はビットの前半が−・後半が＋。これはCMI符号。</p><ul class="dt-kai"><li><b>□ CMI</b> … 図の1(1番目・3〜5番目・7番目)は、1ビット全体が＋、−、＋、−、＋と交互になっている。0(2・6・8番目)は、どれも前半が−、後半が＋。この決まりがCMI(Coded Mark Inversion)符号。AMIは1を＋と−の交互、0を0レベルで表し、0レベルを使う。MLT－3は＋・0・−の3段を順に回る。</li></ul></div></details>
+  </section>
+  <section class="q" id="q10">
+    <h2>問10</h2>
+    <p>PSTNのIP網への移行後に提供されたメタルIP電話に用いられる設備のうち、電気通信事業者のビル内に設置され、電話機との間で加入者線信号を送受信する機能などを備え、変換装置を経由してIP網と接続する装置は、<span class="blank">□</span>といわれる。</p>
+    
+    <ol class="ch"><li><span class="no">①</span>アクセスコントローラ</li><li><span class="no">②</span>加入者線終端装置</li><li><span class="no">③</span>メタル収容装置</li><li><span class="no">④</span>メディアゲートウェイ</li><li><span class="no">⑤</span>メディアコンバータ</li></ol>
+    <details><summary>答えと解説を見る</summary><div class="exp"><p class="ans">答え: <b>③</b></p><p class="ir-sum">正解は ③(メタル収容装置)。メタルIP電話では、今までの加入者交換機を「メタル収容装置」として使い、電話機との信号のやりとりを受け持たせ、変換装置を経由してIP網につなぐ。</p><ul class="dt-kai"><li><b>□ メタル収容装置</b> … PSTN(従来の電話網)をIP網へ移した後も、利用者までのメタル回線は残し、ビル内の加入者交換機をメタル収容装置として使う。メタル収容装置が電話機との加入者線信号をやりとりし、変換装置を経てIP網(NGN)につながる(総務省の資料による)。メディアゲートウェイは音声の形式を変換する装置、メディアコンバータは光と電気の信号を変換する装置。</li></ul></div></details>
+  </section>
+  <section class="q" id="q11">
+    <h2>問11</h2>
+    <p>ある回線群についてトラヒックを30分間調査し、保留時間別に呼数を集計したところ、表に示す結果が得られた。調査時間中におけるこの回線群の総呼量が4.0〔アーラン〕であるとき、1呼当たりの保留時間が200秒の呼数は、<span class="blank">□</span>呼である。</p>
+    <figure><img src="/zu/dentsu-kakomon-r0801/q11.png" alt="問11の図" width="720" height="77" loading="lazy"></figure>
+    <ol class="ch"><li><span class="no">①</span>4</li><li><span class="no">②</span>10</li><li><span class="no">③</span>15</li><li><span class="no">④</span>18</li><li><span class="no">⑤</span>21</li></ol>
+    <details><summary>答えと解説を見る</summary><div class="exp"><p class="ans">答え: <b>③</b></p><p class="ir-sum">正解は ③(15)。呼量4.0アーランで30分なので、保留時間の合計は 4.0×1800秒＝7200秒。表の既知の分は合計4200秒なので、200秒の呼は (7200−4200)／200＝15呼。</p><ul class="dt-kai"><li><b>□ 15</b> … 呼量〔アーラン〕＝保留時間の合計÷調査時間。調査時間30分＝1800秒から保留時間の合計は7200秒。110秒・120秒・150秒の呼の合計を引いた残り3000秒を200秒で割ると15呼。</li></ul><p class="dt-kai-h">計算</p><ol class="dt-kai dt-kai-c"><li>① 調査時間: 30分＝30×60＝1800秒</li><li>② 保留時間の合計: 4.0×1800＝7200秒</li><li>③ 表の分: 110×9＝990秒、120×18＝2160秒、150×7＝1050秒。合計 990＋2160＋1050＝4200秒</li><li>④ 200秒の呼の分: 7200−4200＝3000秒</li><li>⑤ 呼数: 3000／200＝15呼</li></ol><p class="dt-kai-k">検算: 逆から確かめる。200秒の呼を15呼とすると、保留時間の合計は 4200＋200×15＝7200秒。7200秒／1800秒＝4.0アーラン で、問題の総呼量と一致する。</p></div></details>
+  </section>
+  <section class="q" id="q12">
+    <h2>問12</h2>
+    <p>IPをベースとしたパケット通信ネットワーク上で、音声とビデオなどのマルチメディア・アプリケーションを提供することを目的として標準化された仕組みは、<span class="blank">□</span>といわれる。</p>
+    
+    <ol class="ch"><li><span class="no">①</span>IMS</li><li><span class="no">②</span>ITU</li><li><span class="no">③</span>ISP</li><li><span class="no">④</span>MMS</li><li><span class="no">⑤</span>RCS</li></ol>
+    <details><summary>答えと解説を見る</summary><div class="exp"><p class="ans">答え: <b>①</b></p><p class="ir-sum">正解は ①(IMS)。IPのパケット網の上で音声やビデオなどのマルチメディアを出すために標準化された仕組みは、IMS(IP Multimedia Subsystem)。</p><ul class="dt-kai"><li><b>□ IMS</b> … IMSは3GPP(携帯電話の標準化団体)が標準化した、IPの網でマルチメディアのサービスを出すための仕組みで、呼の制御にSIPを使う。ITUは国際電気通信連合(国連の専門機関)、ISPはインターネット接続事業者、MMSは携帯の画像つきメッセージ、RCSは携帯のメッセージサービスの規格。</li></ul></div></details>
+  </section>
+  <section class="q" id="q13">
+    <h2>問13</h2>
+    <p>ケーブルテレビ網における伝送路の構成として、センタのヘッドエンド装置から光ノードまでの区間に光ファイバケーブルを用い、光ノードから個々のユーザ宅までの区間に同軸ケーブルを用いる構成を採る方式は、<span class="blank">□</span>方式といわれる。この方式は、全区間を同軸ケーブルで構成する方式と比較して、高速なデータ伝送が可能とされている。</p>
+    
+    <ol class="ch"><li><span class="no">①</span>ADS</li><li><span class="no">②</span>PDS</li><li><span class="no">③</span>PLC</li><li><span class="no">④</span>HFC</li><li><span class="no">⑤</span>SDH</li></ol>
+    <details><summary>答えと解説を見る</summary><div class="exp"><p class="ans">答え: <b>④</b></p><p class="ir-sum">正解は ④(HFC)。センタから光ノードまでを光ファイバ、光ノードから家までを同軸ケーブルにする構成は、HFC(Hybrid Fiber Coaxial)方式。</p><ul class="dt-kai"><li><b>□ HFC</b> … HFCは光ファイバと同軸ケーブルを組み合わせた構成で、幹線を光にする分、全部を同軸にするより高速に送れる。PDS(受動ダブルスター)は光を分岐して配る形、ADS(能動ダブルスター)は電気の装置で分ける形、PLCは電力線を使う通信、SDHは同期デジタルの多重化の階層。</li></ul></div></details>
+  </section>
+  <section class="q" id="q14">
+    <h2>問14</h2>
+    <p>IPネットワークに用いられるTCPでは、受信側において受信データの順序整合、重複データの廃棄などが行えるよう、送信するTCPセグメントに<span class="blank">□</span>を付与している。</p>
+    
+    <ol class="ch"><li><span class="no">①</span>チェックサム</li><li><span class="no">②</span>データオフセット</li><li><span class="no">③</span>ポート番号</li><li><span class="no">④</span>コントロールフラグ</li><li><span class="no">⑤</span>シーケンス番号</li></ol>
+    <details><summary>答えと解説を見る</summary><div class="exp"><p class="ans">答え: <b>⑤</b></p><p class="ir-sum">正解は ⑤(シーケンス番号)。TCPは送るデータに順番の番号(シーケンス番号)を付け、受ける側はそれで順序を並べ直し、重複を捨てる。</p><ul class="dt-kai"><li><b>□ シーケンス番号</b> … シーケンス番号は、送るデータの先頭が全体の何バイト目かを示す番号。受ける側はこれで順序を整え、同じ番号の重複データを捨て、確認応答(ACK)で次に欲しい番号を返す。チェックサムは誤りを見つける値、ポート番号はアプリケーションを見分ける番号、データオフセットはヘッダの長さ、コントロールフラグは接続の開始・終了などの印。</li></ul></div></details>
+  </section>
+  <section class="q" id="q15">
+    <h2>問15</h2>
+    <p>固定電話における双方向番号ポータビリティでは、一般に、どの電気通信事業者から取得した固定電話番号であっても番号ポータビリティが実現されており、接続方式には、発信元のSIPサーバからの呼制御信号とは異なる信号により各電気通信事業者が保有する番号データベースに対して移転先を問い合わせ、呼制御信号を移転先に接続する<span class="blank">□</span>方式が採用されている。</p>
+    
+    <ol class="ch"><li><span class="no">①</span>リダイレクション</li><li><span class="no">②</span>ENUM</li><li><span class="no">③</span>カットスルー</li><li><span class="no">④</span>CIDR</li><li><span class="no">⑤</span>ストアアンドフォーワード</li></ol>
+    <details><summary>答えと解説を見る</summary><div class="exp"><p class="ans">答え: <b>②</b></p><p class="ir-sum">正解は ②(ENUM)。固定電話の双方向番号ポータビリティでは、呼制御信号とは別の信号で番号データベースに移転先を問い合わせるENUM方式が使われる。</p><ul class="dt-kai"><li><b>□ ENUM</b> … ENUMは電話番号からIP網の宛先を引く技術。固定電話の双方向番号ポータビリティでは、事業者間の接続にENUM方式(TTC標準 JJ－90.30・JJ－90.31)が使われる(総務省の資料による)。リダイレクション方式は、移転元の事業者が呼を受けてから移転先を返す方式で、携帯電話の番号ポータビリティで使われる。</li></ul></div></details>
+  </section>
+  <section class="q" id="q16">
+    <h2>問16</h2>
+    <p>TCP／IPプロトコル階層モデルのインターネット層における通信のセキュリティを確保するためのプロトコルである<span class="blank">□</span>の主な機能として、認証機能、データ暗号化機能及び鍵交換機能が挙げられる。</p>
+    
+    <ol class="ch"><li><span class="no">①</span>HTTPS</li><li><span class="no">②</span>PPTP</li><li><span class="no">③</span>SSL</li><li><span class="no">④</span>IPsec</li><li><span class="no">⑤</span>SCTP</li></ol>
+    <details><summary>答えと解説を見る</summary><div class="exp"><p class="ans">答え: <b>④</b></p><p class="ir-sum">正解は ④(IPsec)。インターネット層(IPの層)で認証・暗号化・鍵交換を行うセキュリティのプロトコルはIPsec。</p><ul class="dt-kai"><li><b>□ IPsec</b> … IPsecはIPパケットそのものを守るプロトコルで、AH(認証)・ESP(暗号化)・IKE(鍵交換)からなる。SSL(今のTLS)やHTTPSはその上の層(トランスポート層より上)で暗号化する。PPTPはVPN用のトンネルのプロトコル、SCTPはトランスポート層のプロトコル。</li></ul></div></details>
+  </section>
+  <section class="q" id="q17">
+    <h2>問17</h2>
+    <p>3素子八木・宇田アンテナの各素子は、電波が放射される方向から見て、<span class="blank">□</span>の順に配置されている。</p>
+    
+    <ol class="ch"><li><span class="no">①</span>放射器→導波器→反射器</li><li><span class="no">②</span>導波器→放射器→反射器</li><li><span class="no">③</span>放射器→反射器→導波器</li><li><span class="no">④</span>導波器→反射器→放射器</li><li><span class="no">⑤</span>反射器→導波器→放射器</li></ol>
+    <details><summary>答えと解説を見る</summary><div class="exp"><p class="ans">答え: <b>②</b></p><p class="ir-sum">正解は ②(導波器→放射器→反射器)。電波を出す向きの前に短い導波器、真ん中に給電する放射器、後ろに長い反射器が並ぶ。</p><ul class="dt-kai"><li><b>□ 導波器→放射器→反射器</b> … 八木・宇田アンテナでは、給電する放射器を中心に、電波を出す側(前)に放射器より少し短い導波器、反対側(後ろ)に少し長い反射器を置く。導波器が電波を前へ導き、反射器が後ろへの電波を前へ返すので、前から見ると 導波器→放射器→反射器 の順。</li></ul></div></details>
+  </section>
+  <section class="q" id="q18">
+    <h2>問18</h2>
+    <p>GE－PONシステムでは、複数のONUで共用している伝送帯域を有効活用するため、一般に、ONUからOLT方向の上り信号の帯域を動的に制御しており、各ONUは要求する帯域をOLTへ通知し、OLTが各ONUに帯域を割り当てる<span class="blank">□</span>といわれる機能が用いられている。</p>
+    
+    <ol class="ch"><li><span class="no">①</span>DBA</li><li><span class="no">②</span>DMT</li><li><span class="no">③</span>FEC</li><li><span class="no">④</span>SCM</li><li><span class="no">⑤</span>TDM</li></ol>
+    <details><summary>答えと解説を見る</summary><div class="exp"><p class="ans">答え: <b>①</b></p><p class="ir-sum">正解は ①(DBA)。各ONUが欲しい帯域をOLTへ知らせ、OLTが上りの帯域をその都度割り当てる機能は、DBA(Dynamic Bandwidth Allocation、動的帯域割当)。</p><ul class="dt-kai"><li><b>□ DBA</b> … GE－PONでは、ONU(宅側の装置)がREPORTで送りたい量を知らせ、OLT(局側の装置)がGATEで送ってよい時間を割り当てる。これがDBA。FECは誤り訂正、TDMは時分割多重、DMTはADSLなどの変調方式、SCMはサブキャリア多重。</li></ul></div></details>
+  </section>
+  <section class="q" id="q19">
+    <h2>問19</h2>
+    <p>高圧で受電する通信ビルでは、自ビル内の事故が他需要家に影響を与えること及び他需要家の事故の影響を受けることを防止するために、自ビル内及び電気事業者の配電用変電所内のそれぞれに施設される遮断器などの間で<span class="blank">□</span>を保つ必要がある。</p>
+    
+    <ol class="ch"><li><span class="no">①</span>絶縁協調</li><li><span class="no">②</span>等電位化</li><li><span class="no">③</span>保護協調</li><li><span class="no">④</span>系統安定性</li><li><span class="no">⑤</span>短絡強度協調</li></ol>
+    <details><summary>答えと解説を見る</summary><div class="exp"><p class="ans">答え: <b>③</b></p><p class="ir-sum">正解は ③(保護協調)。事故のとき、事故点にいちばん近い遮断器だけが先に切れるよう、自ビルと配電用変電所の遮断器の動き方をそろえておくことを保護協調という。</p><ul class="dt-kai"><li><b>□ 保護協調</b> … 保護協調は、上流(配電用変電所)と下流(自ビル)の遮断器や継電器の動く電流・時間を調整して、事故点に近い遮断器だけが動くようにすること。これで自ビルの事故が配電線の他の需要家へ広がること(波及事故)も、他の需要家の事故の影響を受けることも防ぐ。絶縁協調は雷などの過電圧に対して機器の絶縁の強さをそろえることで、遮断器の動作の調整ではない。</li></ul></div></details>
+  </section>
+  <section class="q" id="q20">
+    <h2>問20</h2>
+    <p>ユーザ宅への引込みに使用するドロップ光ファイバケーブルの構成要素である<span class="blank">□</span>には、落雷などによるサージ電流がケーブルを介して宅内へ侵入することを防止するために、一般に、FRPが用いられる。</p>
+    
+    <ol class="ch"><li><span class="no">①</span>リップコード</li><li><span class="no">②</span>ケーブル外被</li><li><span class="no">③</span>スロットロッド</li><li><span class="no">④</span>テンションメンバ</li><li><span class="no">⑤</span>光ファイバテープ心線被覆</li></ol>
+    <details><summary>答えと解説を見る</summary><div class="exp"><p class="ans">答え: <b>④</b></p><p class="ir-sum">正解は ④(テンションメンバ)。ドロップ光ファイバケーブルで引っぱる力を受け持つテンションメンバには、電気を通さないFRPを使い、雷のサージ電流が宅内へ入るのを防ぐ。</p><ul class="dt-kai"><li><b>□ テンションメンバ</b> … テンションメンバ(抗張力体)は、ケーブルを引っぱったときの力を受け持つ芯。金属だと雷のサージ電流がそれを伝って宅内へ入るおそれがあるので、宅への引込み用ではFRP(ガラス繊維などで強くしたプラスチック)を使う。リップコードは外被を裂くためのひも、スロットロッドは多心ケーブルで心線を収める溝のある部品。</li></ul></div></details>
+  </section>
+
+  <div class="card" style="margin-top:26px">
+    <h2>本番と同じ形で解くなら</h2>
+    <p style="font-size:14.5px">アプリ「電気通信主任技術者 過去問 2027」では、この回を本番と同じ時間で解いて採点できます。ほかの回・ほかの科目の過去問と、図が主役の要点・音声講義も入っています。</p>
+    <a class="btn" href="https://warakukulab.com/dentsu?s=web_kaisetsu_r0801">アプリで本番と同じ形で解く<small>電気通信主任技術者 過去問 2027(iPhone)</small></a>
+  </div>
+  <p class="note">出典: 一般財団法人日本データ通信協会 電気通信国家試験センター 公表の試験問題・正答(<a href="https://www.dekyo.or.jp/shiken/chief/exam">試験問題・正答</a>。電気通信主任技術者試験 令和8年度第1回 電気通信システム)。問題文は当サイトが書き起こし、図は問題用紙から切り出し、解説は当サイトが独自に作成しています。試験を実施する一般財団法人日本データ通信協会・総務省とは関係のない、非公式の学習教材です。<br><a href="/dentsu">アプリのページへ</a>・<a href="/apps">アプリの一覧</a>・<a href="/">トップへ</a></p>
+</div>
+</body>
+</html>
