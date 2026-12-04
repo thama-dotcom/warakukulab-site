@@ -12,6 +12,7 @@
 - [一陸特(第一級陸上特殊無線技士) の学習アプリ](https://warakukulab.com/ichiriku): 第一級陸上特殊無線技士(一陸特)は、無線従事者の資格の1つで、陸上の無線局の多重無線設備(空中線電力500W以下・30MHz以上)などの技術操作ができます。試験は公益財団法人日本無線協会が行います。 入っているもの: 令和8年の過去問6回・216問(全問解説・計算は検算つき)、本番と同じ3時間の模試、要点94節、一問一答917問、音声講義94本。 App Store https://apps.apple.com/jp/app/id6836097268 / Google Play https://play.google.com/store/apps/details?id=com.warakukulab.ichiriku
 - [航空無線通信士 の学習アプリ](https://warakukulab.com/kouku): 航空無線通信士(航空通)は、航空機に開設する無線局や航空局の無線設備の操作ができる無線従事者の資格です。パイロットを目指す人が受けることの多い資格で、試験は公益財団法人日本無線協会が行います。 入っているもの: 令和8年2月期・8月期の法規・無線工学の過去問68問(全問解説)、図でつかむ要点78節、一問一答571問、音声講義78本。 App Store https://apps.apple.com/jp/app/id6836359676 / Google Play https://play.google.com/store/apps/details?id=com.warakukulab.kouku
 - [陸技(第一級・第二級陸上無線技術士) の学習アプリ](https://warakukulab.com/rikugi): 陸上無線技術士(陸技)は、放送局など陸上の無線局の無線設備の技術操作を行う無線従事者の資格で、第一級(一陸技)と第二級(二陸技)があります。試験は公益財団法人日本無線協会が行います。 入っているもの: 令和4〜8年の7期から過去問44回分・1,050問(全問解説)、図が主役の要点112節、音声講義112本、一問一答。 App Store https://apps.apple.com/jp/app/id6837708521 / Google Play https://play.google.com/store/apps/details?id=com.warakukulab.rikugi
+- [電気通信主任技術者(伝送交換・線路) の学習アプリ](https://warakukulab.com/dentsu): 電気通信主任技術者(電通主任)は、電気通信事業者の通信設備の工事・維持・運用を監督する国家資格で、伝送交換主任技術者と線路主任技術者の2つの種別があります。試験は一般財団法人日本データ通信協会 電気通信国家試験センターが行います。 入っているもの: 令和6年度第2回〜令和8年度第1回の過去問4回分・小問484(全問解説)、図が主役の要点111節、音声講義。Android 版は準備中です。 App Store https://apps.apple.com/jp/app/id6841068044
 
 ## 試験の解説ページ
 
@@ -32,4 +33,4 @@
 - [プライバシーポリシー](https://warakukulab.com/privacy)
 - お問い合わせ: contact@warakukulab.com
 
-(この案内は 2026-11-25 時点の内容です)
+(この案内は 2026-12-04 時点の内容です)
