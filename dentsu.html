@@ -28,12 +28,13 @@
  "@context": "https://schema.org",
  "@type": "MobileApplication",
  "name": "電気通信主任技術者 過去問 2027｜伝送交換・線路",
- "operatingSystem": "iOS",
+ "operatingSystem": "iOS, Android",
  "applicationCategory": "EducationalApplication",
  "inLanguage": "ja",
  "url": "https://warakukulab.com/dentsu",
  "downloadUrl": [
-  "https://apps.apple.com/jp/app/id6841068044"
+  "https://apps.apple.com/jp/app/id6841068044",
+  "https://play.google.com/store/apps/details?id=com.warakukulab.dentsu"
  ],
  "offers": {
   "@type": "Offer",
@@ -134,11 +135,10 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="hero2"><img class="appic" src="/hikaku/icon_6841068044.jpg" alt="" width="72" height="72" loading="lazy"><div><h1>電気通信主任技術者 過去問アプリ 2027｜伝送交換・線路</h1><p class="sub">iPhone 向け(Android 版は準備中) / Warakuku Lab</p></div></div>
+  <div class="hero2"><img class="appic" src="/hikaku/icon_6841068044.jpg" alt="" width="72" height="72" loading="lazy"><div><h1>電気通信主任技術者 過去問アプリ 2027｜伝送交換・線路</h1><p class="sub">iPhone・Android 向け / Warakuku Lab</p></div></div>
   <p class="lead">電気通信主任技術者(電通主任)は、電気通信事業者の通信設備の工事・維持・運用を監督する国家資格で、伝送交換主任技術者と線路主任技術者の2つの種別があります。試験は一般財団法人日本データ通信協会 電気通信国家試験センターが行います。</p>
   <ul class="feat" aria-label="このアプリでできること"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg>過去問 小問484</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><path d="M6.5 10v4.5a2 2 0 0 0 2 2H14"/><circle cx="17.5" cy="7" r="3"/></svg>図解</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg>音声講義</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="12" r="4"/><path d="M14 8l6 8M20 8l-6 8"/></svg>全問解説</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 3h4"/></svg>本番形式</li></ul>
   <a class="btn" id="go" href="https://dentsu-telemetry.omegamon-watch.workers.dev/go?s=site">App Store で見る<small>要点の一部と過去問1回分(20問)は無料</small></a>
-  <p class="zuhint">Android 版は準備中です。公開したら、このページから Google Play へ進めるようにします。</p>
   <div class="zus"><figure><img src="/zu/dentsu_1.jpg" alt="電通主任アプリの画面: 要点は図から: WDM の装置と方式(伝送交換)" width="640" height="1391" loading="lazy"><figcaption>要点は図から: WDM の装置と方式(伝送交換)</figcaption></figure><figure><img src="/zu/dentsu_2.jpg" alt="電通主任アプリの画面: 本番と同じ形で解いて、空欄ごとに採点" width="640" height="1391" loading="lazy"><figcaption>本番と同じ形で解いて、空欄ごとに採点</figcaption></figure><figure><img src="/zu/dentsu_3.jpg" alt="電通主任アプリの画面: 音声講義: 節ごとに耳で聞ける(速さも変えられる)" width="640" height="1391" loading="lazy"><figcaption>音声講義: 節ごとに耳で聞ける(速さも変えられる)</figcaption></figure></div>
   <p class="zuhint">アプリの画面(横に送れます)</p>
   <div class="card">
@@ -179,7 +179,7 @@
 </div>
 <script>
   document.getElementById("go").href = window.APP_GO;
-  if (/Android/.test(navigator.userAgent)) { var g = document.getElementById("go"); g.removeAttribute("href"); g.innerHTML = "Android 版は準備中です<small>iPhone 版は App Store で公開中</small>"; }
+  if (/Android/.test(navigator.userAgent)) document.getElementById("go").innerHTML = "Google Play で見る<small>要点の一部と過去問1回分(20問)は無料</small>";
 </script>
 </body>
 </html>
