@@ -34,3 +34,18 @@
 - お問い合わせ: contact@warakukulab.com
 
 (この案内は 2026-12-25 時点の内容です)
+
+## 過去問の解答と解説
+
+- [宅建 令和7年度 権利関係 解答と解説](https://warakukulab.com/takken-kakomon-r07-kenri): 全14問の問題文・選択肢・正答・理由
+- [宅建 令和7年度 法令上の制限・税・価格 解答と解説](https://warakukulab.com/takken-kakomon-r07-hourei): 全11問の問題文・選択肢・正答・理由
+- [宅建 令和7年度 宅建業法 解答と解説](https://warakukulab.com/takken-kakomon-r07-gyouhou): 全20問の問題文・選択肢・正答・理由
+- [宅建 令和7年度 免除科目(5問免除の範囲) 解答と解説](https://warakukulab.com/takken-kakomon-r07-menjo): 全5問の問題文・選択肢・正答・理由
+- [不動産鑑定士 短答式 令和8年 行政法規 解答と解説](https://warakukulab.com/kantei-kakomon-r08-gyosei): 全40問の問題文・選択肢・正答・理由
+- [土地家屋調査士 令和7年度 午後の部 択一(多肢択一式) 解答と解説](https://warakukulab.com/chousashi-kakomon-r07-takuitsu): 全20問の問題文・選択肢・正答・理由
+- [測量士補 令和8年 解答と解説](https://warakukulab.com/sokuryo-kakomon-r08-zenmon): 28問の正答と、図を使わない21問の問題文・選択肢・理由
+- [航空無線通信士 令和8年2月期 法規 解答と解説](https://warakukulab.com/kouku-kakomon-r0802-hoki): 全20問の問題文・選択肢・正答・理由
+- [一陸特 令和8年10月期A 法規 解答と解説](https://warakukulab.com/ichiriku-kakomon-r0810a-hoki): 全12問の問題文・選択肢・正答・理由
+- [一陸特 令和8年10月期A 無線工学 解答と解説](https://warakukulab.com/ichiriku-kakomon-r0810a-kogaku): 24問の正答と、図を使わない14問の問題文・選択肢・理由
+- [一陸技 令和8年7月期 法規 解答と解説](https://warakukulab.com/rikugi-kakomon-r0807-ichi-hoki): 20問の正答と、図を使わない19問の問題文・選択肢・理由
+- [電気通信主任技術者 令和8年度第1回 電気通信システム 解答と解説](https://warakukulab.com/dentsu-kakomon-r0801): 全20問の問題文・選択肢・正答・理由
