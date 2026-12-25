@@ -49,3 +49,22 @@
 - [一陸特 令和8年10月期A 無線工学 解答と解説](https://warakukulab.com/ichiriku-kakomon-r0810a-kogaku): 24問の正答と、図を使わない14問の問題文・選択肢・理由
 - [一陸技 令和8年7月期 法規 解答と解説](https://warakukulab.com/rikugi-kakomon-r0807-ichi-hoki): 20問の正答と、図を使わない19問の問題文・選択肢・理由
 - [電気通信主任技術者 令和8年度第1回 電気通信システム 解答と解説](https://warakukulab.com/dentsu-kakomon-r0801): 全20問の問題文・選択肢・正答・理由
+
+## 試験日・合格率
+
+- [宅建試験の試験日【2027年度(令和9年度)】申込期間・時間・合格発表](https://warakukulab.com/takken-shiken)
+- [宅建の合格率・合格点の推移【2017〜2026年度】](https://warakukulab.com/takken-goukaku)
+- [不動産鑑定士試験の試験日【2027年(令和9年)】短答式・論文式の日程](https://warakukulab.com/kantei-shiken)
+- [不動産鑑定士 短答式の合格率・合格点の推移【2022〜2026年】](https://warakukulab.com/kantei-goukaku)
+- [土地家屋調査士試験の試験日【2027年度(令和9年度)】申請期間・筆記・口述の日程](https://warakukulab.com/chousashi-shiken)
+- [土地家屋調査士の合格率・合格点の推移【2022〜2025年度】](https://warakukulab.com/chousashi-goukaku)
+- [測量士補試験の試験日【2027年(令和9年)】願書の期間・合格発表・受験料](https://warakukulab.com/sokuryo-shiken)
+- [測量士補の合格率・合格点の推移【2022〜2026年】](https://warakukulab.com/sokuryo-goukaku)
+- [航空無線通信士の試験日【2027年】2月期・8月期の日程と申請期間](https://warakukulab.com/kouku-shiken)
+- [航空無線通信士の合格率は?合格点と申請者数の推移【2022〜2025年度】](https://warakukulab.com/kouku-goukaku)
+- [一陸特の試験日【2027年】2月期・6月期・10月期の日程と申請期間](https://warakukulab.com/ichiriku-shiken)
+- [一陸特の合格率は?合格点と申請者数の推移【2022〜2025年度】](https://warakukulab.com/ichiriku-goukaku)
+- [一陸技・二陸技の試験日【2027年】1月期・7月期の日程と申請期間](https://warakukulab.com/rikugi-shiken)
+- [一陸技・二陸技の合格率は?合格点と申請者数の推移【2022〜2025年度】](https://warakukulab.com/rikugi-goukaku)
+- [電気通信主任技術者試験の試験日【2027年】1月の日程・合否発表・次の申請](https://warakukulab.com/dentsu-shiken)
+- [電気通信主任技術者の合格率・合格点の推移【2022〜2026年】伝送交換・線路](https://warakukulab.com/dentsu-goukaku)
