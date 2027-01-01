@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://warakukulab.com/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://warakukulab.com/apps</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://warakukulab.com/apps</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://warakukulab.com/app</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://warakukulab.com/cba</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://warakukulab.com/cba-shiken</loc><lastmod>2026-12-25</lastmod></url>
@@ -11,9 +11,9 @@
   <url><loc>https://warakukulab.com/takken-app-hikaku</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://warakukulab.com/takken-kikinagashi</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://warakukulab.com/takken-app-2027</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://warakukulab.com/kantei</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://warakukulab.com/kantei</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://warakukulab.com/chousashi</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://warakukulab.com/sokuryo</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://warakukulab.com/sokuryo</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://warakukulab.com/ichiriku</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://warakukulab.com/kouku</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://warakukulab.com/rikugi</loc><lastmod>2026-11-25</lastmod></url>
@@ -21,6 +21,8 @@
   <url><loc>https://warakukulab.com/dentsu-kakomon-r0801</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://warakukulab.com/ichiriku-app-hikaku</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://warakukulab.com/kouku-app-hikaku</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://warakukulab.com/sokuryo-app-hikaku</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://warakukulab.com/kantei-app-hikaku</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://warakukulab.com/rikugi-app-hikaku</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://warakukulab.com/privacy</loc><lastmod>2026-11-25</lastmod></url>
 <url><loc>https://warakukulab.com/takken-kakomon</loc><lastmod>2026-12-25</lastmod></url>
@@ -44,12 +46,12 @@
   <url><loc>https://warakukulab.com/dentsu-kakomon</loc><lastmod>2026-12-25</lastmod></url>
 <url><loc>https://warakukulab.com/takken-shiken</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://warakukulab.com/takken-goukaku</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://warakukulab.com/kantei-shiken</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://warakukulab.com/kantei-goukaku</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://warakukulab.com/kantei-shiken</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://warakukulab.com/kantei-goukaku</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://warakukulab.com/chousashi-shiken</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://warakukulab.com/chousashi-goukaku</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://warakukulab.com/sokuryo-shiken</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://warakukulab.com/sokuryo-goukaku</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://warakukulab.com/sokuryo-shiken</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://warakukulab.com/sokuryo-goukaku</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://warakukulab.com/kouku-shiken</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://warakukulab.com/kouku-goukaku</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://warakukulab.com/ichiriku-shiken</loc><lastmod>2026-12-25</lastmod></url>
@@ -59,23 +61,23 @@
   <url><loc>https://warakukulab.com/dentsu-shiken</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://warakukulab.com/dentsu-goukaku</loc><lastmod>2026-12-25</lastmod></url>
 <url><loc>https://warakukulab.com/takken-nanido</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://warakukulab.com/kantei-nanido</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://warakukulab.com/kantei-nanido</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://warakukulab.com/chousashi-nanido</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://warakukulab.com/sokuryo-nanido</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://warakukulab.com/sokuryo-nanido</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://warakukulab.com/kouku-nanido</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://warakukulab.com/ichiriku-nanido</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://warakukulab.com/rikugi-nanido</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://warakukulab.com/dentsu-nanido</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://warakukulab.com/jikayou</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://warakukulab.com/ijishuuzen</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://warakukulab.com/kaitsuu3</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://warakukulab.com/rikutoku2</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://warakukulab.com/koukutoku</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://warakukulab.com/rikutoku3</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://warakukulab.com/kaitsuu4</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://warakukulab.com/kaitoku1</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://warakukulab.com/kaitoku2</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://warakukulab.com/kaitoku3</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://warakukulab.com/jikayou</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://warakukulab.com/ijishuuzen</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://warakukulab.com/kaitsuu3</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://warakukulab.com/rikutoku2</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://warakukulab.com/koukutoku</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://warakukulab.com/rikutoku3</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://warakukulab.com/kaitsuu4</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://warakukulab.com/kaitoku1</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://warakukulab.com/kaitoku2</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://warakukulab.com/kaitoku3</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://warakukulab.com/rikutoku2-shiken</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://warakukulab.com/rikutoku2-goukaku</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://warakukulab.com/rikutoku2-nanido</loc><lastmod>2026-12-30</lastmod></url>
