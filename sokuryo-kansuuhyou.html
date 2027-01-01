@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>測量士補の関数表の使い方【電卓なし】sin・cos・tan と√の引き方・過去問での出番｜Warakuku Lab</title>
+<meta name="description" content="測量士補試験は電卓が使えず、sin・cos・tan と√の値は問題冊子の巻末の関数表で引きます。90度をこえる角、表に無い√の直し方、角を逆に引く方法を例題で説明。過去5年でどの問題に使うかも数えました。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://warakukulab.com/sokuryo-kansuuhyou">
+<meta property="og:type" content="article">
+<meta property="og:title" content="測量士補の関数表の使い方【電卓なし】sin・cos・tan と√の引き方・過去問での出番">
+<meta property="og:description" content="測量士補試験は電卓が使えず、sin・cos・tan と√の値は問題冊子の巻末の関数表で引きます。90度をこえる角、表に無い√の直し方、角を逆に引く方法を例題で説明。過去5年でどの問題に使うかも数えました。">
+<meta property="og:url" content="https://warakukulab.com/sokuryo-kansuuhyou">
+<meta property="og:image" content="https://warakukulab.com/ogp.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e8613c'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial' font-size='38' font-weight='700' fill='%23fff' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#1b2a38; --sub:#5c6f80; --faint:#94a3b1;
+    --bg:#fbfaf7; --card:#ffffff;
+    --accent:#e8613c; --accent-soft:#fdeee9; --blue:#2f6fb8;
+    --green:#2e9e77; --green-soft:#e8f6f0;
+    --line:#eae5dc; --radius:20px;
+    --shadow:0 1px 2px rgba(32,48,63,.04), 0 8px 24px rgba(32,48,63,.06);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.9; font-size:16px;
+    -webkit-font-smoothing:antialiased; font-feature-settings:"palt";}
+  .wrap{max-width:800px; margin:0 auto; padding:0 24px;}
+
+  .nav{position:sticky; top:0; z-index:50; backdrop-filter:saturate(1.6) blur(14px);
+    background:rgba(251,250,247,.82); border-bottom:1px solid var(--line);}
+  .nav .inner{max-width:800px; margin:0 auto; padding:13px 24px; display:flex; align-items:center; justify-content:space-between;}
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink);}
+  .mark{width:32px; height:32px; border-radius:10px; display:grid; place-items:center;
+    background:linear-gradient(135deg,#f0764b,#e8613c 55%,#d94f6f); color:#fff; font-weight:800; font-size:16px;
+    box-shadow:0 4px 12px rgba(232,97,60,.3);}
+  .brand b{font-size:16px; font-weight:800;}
+  .nav a.back{color:var(--sub); text-decoration:none; font-size:13px; font-weight:600;}
+  .nav a.back:hover{color:var(--accent);}
+
+  header.head{padding:56px 0 8px; text-align:center;}
+  .eyebrow{display:inline-block; font-size:11px; font-weight:800; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--accent); background:var(--accent-soft); padding:6px 15px; border-radius:999px;}
+  h1{margin-top:20px; font-size:clamp(26px,5vw,36px); font-weight:800; letter-spacing:-.02em;}
+  .updated{margin-top:12px; color:var(--faint); font-size:13px;}
+
+  .summary{margin:34px 0 8px; background:var(--green-soft); border:1px solid rgba(46,158,119,.22);
+    border-radius:var(--radius); padding:22px 24px;}
+  .summary h2{font-size:15px; color:var(--green); margin-bottom:10px; display:flex; align-items:center; gap:8px;}
+  .summary ul{list-style:none; display:grid; gap:8px;}
+  .summary li{position:relative; padding-left:26px; font-size:14px; color:var(--ink);}
+  .summary li::before{content:"✓"; position:absolute; left:0; top:0; color:var(--green); font-weight:800;}
+
+  article{padding:22px 0 40px;}
+  section.item{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px 28px; margin-top:16px; box-shadow:var(--shadow);}
+  h2.sec{font-size:18px; font-weight:800; letter-spacing:-.01em; display:flex; align-items:baseline; gap:11px;}
+  h2.sec .n{font-size:13px; font-weight:800; color:var(--accent); font-variant-numeric:tabular-nums;}
+  section.item p{margin-top:12px; font-size:14.5px; color:#33465a;}
+  section.item p + p{margin-top:10px;}
+  section.item ul{margin:12px 0 0 4px; padding-left:20px;}
+  section.item li{font-size:14.5px; color:#33465a; margin-bottom:6px;}
+  strong{font-weight:700; color:var(--ink);}
+  a.link{color:var(--blue); text-decoration:none; border-bottom:1px solid rgba(47,111,184,.3);}
+  a.link:hover{color:var(--accent); border-bottom-color:rgba(232,97,60,.4);}
+  .note{margin-top:16px; font-size:12.5px; color:var(--faint); line-height:1.85;}
+
+  .contactbox{margin-top:16px; background:#faf8f4; border:1px dashed var(--line); border-radius:14px; padding:20px 24px;}
+  .contactbox b{display:block; font-size:14px; margin-bottom:4px;}
+  .contactbox a{color:var(--blue); text-decoration:none;}
+
+  footer{padding:44px 0 56px; text-align:center; color:var(--faint); font-size:12.5px; border-top:1px solid var(--line); margin-top:40px;}
+  footer a{color:var(--sub); text-decoration:none; margin:0 8px;}
+  footer a:hover{color:var(--accent);}
+</style>
+<style>
+  main h1{font-size:26px;line-height:1.5;margin:28px 0 12px} main h2{font-size:20px;margin:32px 0 10px}
+  main ul{padding-left:1.3em} main li{margin:4px 0} main a{color:var(--blue)} main p{margin:8px 0}
+  .note-s{color:var(--sub);font-size:14px;margin-top:28px}
+</style>
+<style>
+  main h3.q{font-size:16px;margin:18px 0 4px}
+  .upd{color:var(--faint);font-size:13px}
+  .lead{background:var(--green-soft);border:1px solid rgba(46,158,119,.22);border-radius:14px;padding:14px 18px;margin:14px 0}
+  table.t{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0} table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+  table.t th{background:#f4f1ea} table.nw th,table.nw td{white-space:nowrap;font-size:13.5px} .tw{overflow-x:auto}
+  details.ox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+  details.ox summary{cursor:pointer;list-style:none;font-size:15px} details.ox summary::-webkit-details-marker{display:none}
+  details.ox summary .no{color:var(--accent);font-weight:800;margin-right:6px}
+  details.ox summary .tap{display:block;margin-top:6px;color:var(--blue);font-size:13px}
+  details.ox[open] summary .tap{display:none}
+  details.ox .ans{margin-top:8px;font-size:14.5px;color:#33465a} details.ox .ans b.ok{color:var(--green)} details.ox .ans b.ng{color:var(--accent)}
+  .cta{display:block;text-align:center;background:var(--accent);color:#fff!important;text-decoration:none;border-radius:999px;padding:12px;margin:18px 0;font-weight:700}
+</style>
+<style>
+  main h1{font-size:24px} table.kv td{text-align:left;vertical-align:top;overflow-wrap:anywhere} table.kv td:first-child{font-weight:700;min-width:5.2em;word-break:keep-all;overflow-wrap:break-word} main ul li{overflow-wrap:anywhere} .crumb{font-size:12.5px;color:var(--sub);margin-top:16px} .crumb a{color:var(--sub)}
+  @media(max-width:520px){.wrap{padding:0 16px} .nav .inner{padding:12px 16px}}
+  main ol{padding-left:1.4em} main ol li{margin:5px 0;overflow-wrap:anywhere} main h3{font-size:16px;margin-top:14px} table.cp{width:100%} table.cp th,table.cp td{padding:6px 5px;font-size:13.5px;white-space:nowrap;text-align:center} table.cp td:first-child,table.cp th:first-child{white-space:normal} table.cp td:first-child{text-align:left;font-weight:700} main details{margin:10px 0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)} main summary{font-weight:700;cursor:pointer}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Warakuku Lab", "item": "https://warakukulab.com/"}, {"@type": "ListItem", "position": 2, "name": "測量士補 過去問アプリ 2027", "item": "https://warakukulab.com/sokuryo"}, {"@type": "ListItem", "position": 3, "name": "関数表の使い方", "item": "https://warakukulab.com/sokuryo-kansuuhyou"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "測量士補の関数表の使い方【電卓なし】sin・cos・tan と√の引き方・過去問での出番", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "inLanguage": "ja", "author": {"@type": "Organization", "name": "Warakuku Lab", "url": "https://warakukulab.com/"}, "publisher": {"@type": "Organization", "name": "Warakuku Lab", "url": "https://warakukulab.com/"}, "mainEntityOfPage": "https://warakukulab.com/sokuryo-kansuuhyou"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "測量士補試験で電卓は使えますか?", "acceptedAnswer": {"@type": "Answer", "text": "使えません。三角関数と平方根の値は、問題冊子の巻末の関数表で調べ、計算は筆算でします。"}}, {"@type": "Question", "name": "関数表は覚えないといけませんか?", "acceptedAnswer": {"@type": "Answer", "text": "覚える必要はありません。問題冊子に付いています。sin 30° = 0.5 のようによく出る値を覚えておくと、引く手間が減ります。"}}, {"@type": "Question", "name": "90度をこえる角は、どう引きますか?", "acceptedAnswer": {"@type": "Answer", "text": "90度以下の角に直して引き、符号を付けます。たとえば215°なら、215 − 180 = 35° を引いて、sin・cos ともマイナスにします。"}}, {"@type": "Question", "name": "関数表にない√は、どう求めますか?", "acceptedAnswer": {"@type": "Answer", "text": "100倍か100分の1にして、1〜100の数に直してから引きます。たとえば √0.45 は √45 ÷ 10 で、約0.671です。"}}]}]</script>
+</head>
+<body>
+<nav class="nav"><div class="inner"><a class="brand" href="/"><span class="mark">W</span><b>Warakuku Lab</b></a><a class="back" href="/sokuryo">測量士補のアプリへ</a></div></nav>
+<main class="wrap">
+<p class="crumb"><a href="/">Warakuku Lab</a> › <a href="/sokuryo">測量士補 過去問アプリ 2027</a> › 関数表の使い方</p>
+<h1>測量士補の関数表の使い方【電卓なし】sin・cos・tan と√の引き方・過去問での出番</h1>
+<p class="upd">測量士補試験・実施団体の公表資料をもとに作成・2027年1月2日 更新</p>
+<!--body--><div class="lead"><b>結論</b>: 測量士補試験では電卓が使えません。三角関数と平方根の値は、<b>問題冊子の最後に付いている関数表</b>から読みます。表にあるのは、平方根は1〜100、三角関数は0〜90度(1度きざみ)、どれも小数第5位までです。
+計算問題には毎回「関数の値が必要な場合は、巻末の関数表を使用すること」と書いてありますが、<b>令和4〜8年の53問のうち、表を引くのは18問</b>でした(当サイトの解き方)。</div>
+<h2>関数表の見方</h2>
+<p>左に<b>平方根</b>、右に<b>三角関数</b>の表があります。三角関数は、度の行と、sin・cos・tan の列が交わる数を読みます。令和4〜8年の冊子は、5年とも同じ形でした。</p><div class="tw"><table class="t cp"><tr><th>度</th><th>sin</th><th>cos</th><th>tan</th></tr><tr><td>34°</td><td>0.55919</td><td>0.82904</td><td>0.67451</td></tr><tr><td>35°</td><td>0.57358</td><td>0.81915</td><td>0.70021</td></tr><tr><td>36°</td><td>0.58779</td><td>0.80902</td><td>0.72654</td></tr></table></div><p>たとえば sin 35° は 0.57358、cos 35° は 0.81915 です。0〜45度と46〜90度で、表が左右に分かれています。表の下には、問題文に関数の値が書いてあるときは、その値を使うようにという注意も書かれています。</p>
+<h3>例題1: 斜めの距離から、高さの差を出す</h3>
+<p>斜めの距離が 250 m、高低角が 8° のとき、高さの差は何 m か。(例題の数値は当サイトで作成)</p><ol><li>高さの差は、斜めの距離 × sin。表の 8° の行の sin は 0.13917</li><li>250 × 0.13917 = <b>34.79 m</b></li><li>確かめ: 水平の距離は 250 × 0.99027 = 247.57 m。2つを2乗して足した平方根は 250 m に戻る</li></ol><h2>90度をこえる角の引き方</h2>
+<p>表は90度までなので、<b>90度以下の角に直して引き、符号を付けます</b>。方向角の計算で使います。</p><div class="tw"><table class="t cp"><tr><th>角 θ</th><th>引く角</th><th>sin</th><th>cos</th></tr><tr><td>0〜90°</td><td>θ</td><td>＋</td><td>＋</td></tr><tr><td>90〜180°</td><td>180° − θ</td><td>＋</td><td>−</td></tr><tr><td>180〜270°</td><td>θ − 180°</td><td>−</td><td>−</td></tr><tr><td>270〜360°</td><td>360° − θ</td><td>−</td><td>＋</td></tr></table></div><h3>例題2: 方向角 215° の点の座標</h3>
+<p>点Aからの方向角が 215°、距離が 400 m の点Bは、点Aから北と東へ何 m ずれるか。</p><ol><li>215° は180〜270° の間。引く角は 215 − 180 = <b>35°</b>、符号はどちらもマイナス</li><li>北(X)の向き: 400 × cos = −400 × 0.81915 = <b>−327.66 m</b></li><li>東(Y)の向き: 400 × sin = −400 × 0.57358 = <b>−229.43 m</b></li><li>どちらもマイナスなので、点Bは点Aの南西。方向角の向きと合う</li></ol><h2>表に無い数の√</h2>
+<p>平方根の表は1〜100だけです。それより小さい数や大きい数は、<b>100倍(2けた)ずつ動かして</b>1〜100の数に直します。100倍すると√は10倍、100で割ると√は10分の1になります。</p><div class="tw"><table class="t cp"><tr><th>求める数</th><th>直し方</th><th>表の値</th><th>答え</th></tr><tr><td>√0.45</td><td>√45 ÷ 10</td><td>6.70820 ÷ 10</td><td><b>0.671</b></td></tr><tr><td>√5,800</td><td>√58 × 10</td><td>7.61577 × 10</td><td><b>76.158</b></td></tr><tr><td>√750,000</td><td>√75 × 100</td><td>8.66025 × 100</td><td><b>866.025</b></td></tr></table></div><p>けたを動かすだけでは1〜100の整数にならない数は、<b>同じ数の2乗を外に出します</b>。たとえば √245 は、245 = 49 × 5 なので、7 × √5 = 7 × 2.23607 = 15.652 です。</p>
+<p>よくあるまちがいは、1けただけ動かすことです。√5.8 と √58 は、けたを直しても同じ数になりません。</p>
+<h2>値から角度を逆に引く</h2>
+<p>cos の値が先に分かって、角度を答える問題もあります。表の cos の列から、<b>いちばん近い数</b>を探します。</p>
+<h3>例題3: 3つの辺から角を出す</h3>
+<p>3つの辺が 9 m・19 m・14 m の三角形で、14 m の辺の向かいの角は約何度か。</p><ol><li>余弦定理: cos = (9² ＋ 19² − 14²) ÷ (2 × 9 × 19) = (81 ＋ 361 − 196) ÷ 342 = 0.7193</li><li>表の cos の列で近いのは、43° の 0.73135 と 44° の 0.71934。近いほうの <b>約 44°</b></li></ol><p>cos は、角が大きくなるほど値が小さくなります。sin・tan とは並びが逆なので、上下を取りちがえないようにします。</p>
+<h2>割り算をかけ算に変える</h2>
+<p>「÷ tan」は、<b>90度から引いた角の「× tan」</b>に直せます。5けたの数で割る筆算をしなくて済みます。</p>
+<p>例: 300 ÷ tan 40° は、300 × tan 50° = 300 × 1.19175 = <b>357.53</b>。300 ÷ 0.83910 を計算しても同じです。</p>
+<h2>過去5年で、関数表を引く問題は?</h2><div class="tw"><table class="t kv"><tr><th>年</th><th>sin・cos・tan を引く</th><th>√を引く</th></tr><tr><td>令和8年</td><td>R8-3・R8-26</td><td>R8-9・R8-12</td></tr><tr><td>令和7年</td><td>R7-13・R7-27</td><td>—</td></tr><tr><td>令和6年</td><td>R6-3・R6-6・R6-15・R6-26</td><td>—</td></tr><tr><td>令和5年</td><td>R5-3・R5-7・R5-12</td><td>R5-3・R5-9</td></tr><tr><td>令和4年</td><td>R4-7・R4-25・R4-27</td><td>R4-3</td></tr></table></div><p>R8-3 は、令和8年の3番のことです。計算問題53問のうち、三角関数を引くのが14問、√を引くのが5問、両方を引くのが1問でした。残りの35問は、表を引かず、ふつうの計算だけで解けます。「関数表を使用すること」と書いてあっても、使わない問題のほうが多いということです。</p>
+<p>三角関数を引く問題は、どれも1度きざみの表をそのまま読めば答えが選べました。分や秒の付いた角を、表の数と数の間を計算して求める問題は、この5年にはありません。</p>
+<p><b>数え方</b>: 国土地理院が公表した令和4〜8年の140問のうち、計算して答えを出す53問を、当サイトの解き方で分けました。解き方によっては、表を引かずに済むことも、逆に使うこともあります。√0.25 のように暗算で出る物は数えていません。</p>
+<h2>練習用の関数表</h2>
+<p>本番と同じ範囲・同じけた数の表です。値は当サイトが計算し、令和8年の冊子の関数表と全部の数を照合しました。電卓を使わずに過去問を解くときに使えます。</p>
+<details><summary>三角関数の表(0〜90度)を開く</summary><div class="tw"><table class="t cp"><tr><th>度</th><th>sin</th><th>cos</th><th>tan</th></tr><tr><td>0°</td><td>0.00000</td><td>1.00000</td><td>0.00000</td></tr><tr><td>1°</td><td>0.01745</td><td>0.99985</td><td>0.01746</td></tr><tr><td>2°</td><td>0.03490</td><td>0.99939</td><td>0.03492</td></tr><tr><td>3°</td><td>0.05234</td><td>0.99863</td><td>0.05241</td></tr><tr><td>4°</td><td>0.06976</td><td>0.99756</td><td>0.06993</td></tr><tr><td>5°</td><td>0.08716</td><td>0.99619</td><td>0.08749</td></tr><tr><td>6°</td><td>0.10453</td><td>0.99452</td><td>0.10510</td></tr><tr><td>7°</td><td>0.12187</td><td>0.99255</td><td>0.12278</td></tr><tr><td>8°</td><td>0.13917</td><td>0.99027</td><td>0.14054</td></tr><tr><td>9°</td><td>0.15643</td><td>0.98769</td><td>0.15838</td></tr><tr><td>10°</td><td>0.17365</td><td>0.98481</td><td>0.17633</td></tr><tr><td>11°</td><td>0.19081</td><td>0.98163</td><td>0.19438</td></tr><tr><td>12°</td><td>0.20791</td><td>0.97815</td><td>0.21256</td></tr><tr><td>13°</td><td>0.22495</td><td>0.97437</td><td>0.23087</td></tr><tr><td>14°</td><td>0.24192</td><td>0.97030</td><td>0.24933</td></tr><tr><td>15°</td><td>0.25882</td><td>0.96593</td><td>0.26795</td></tr><tr><td>16°</td><td>0.27564</td><td>0.96126</td><td>0.28675</td></tr><tr><td>17°</td><td>0.29237</td><td>0.95630</td><td>0.30573</td></tr><tr><td>18°</td><td>0.30902</td><td>0.95106</td><td>0.32492</td></tr><tr><td>19°</td><td>0.32557</td><td>0.94552</td><td>0.34433</td></tr><tr><td>20°</td><td>0.34202</td><td>0.93969</td><td>0.36397</td></tr><tr><td>21°</td><td>0.35837</td><td>0.93358</td><td>0.38386</td></tr><tr><td>22°</td><td>0.37461</td><td>0.92718</td><td>0.40403</td></tr><tr><td>23°</td><td>0.39073</td><td>0.92050</td><td>0.42447</td></tr><tr><td>24°</td><td>0.40674</td><td>0.91355</td><td>0.44523</td></tr><tr><td>25°</td><td>0.42262</td><td>0.90631</td><td>0.46631</td></tr><tr><td>26°</td><td>0.43837</td><td>0.89879</td><td>0.48773</td></tr><tr><td>27°</td><td>0.45399</td><td>0.89101</td><td>0.50953</td></tr><tr><td>28°</td><td>0.46947</td><td>0.88295</td><td>0.53171</td></tr><tr><td>29°</td><td>0.48481</td><td>0.87462</td><td>0.55431</td></tr><tr><td>30°</td><td>0.50000</td><td>0.86603</td><td>0.57735</td></tr><tr><td>31°</td><td>0.51504</td><td>0.85717</td><td>0.60086</td></tr><tr><td>32°</td><td>0.52992</td><td>0.84805</td><td>0.62487</td></tr><tr><td>33°</td><td>0.54464</td><td>0.83867</td><td>0.64941</td></tr><tr><td>34°</td><td>0.55919</td><td>0.82904</td><td>0.67451</td></tr><tr><td>35°</td><td>0.57358</td><td>0.81915</td><td>0.70021</td></tr><tr><td>36°</td><td>0.58779</td><td>0.80902</td><td>0.72654</td></tr><tr><td>37°</td><td>0.60182</td><td>0.79864</td><td>0.75355</td></tr><tr><td>38°</td><td>0.61566</td><td>0.78801</td><td>0.78129</td></tr><tr><td>39°</td><td>0.62932</td><td>0.77715</td><td>0.80978</td></tr><tr><td>40°</td><td>0.64279</td><td>0.76604</td><td>0.83910</td></tr><tr><td>41°</td><td>0.65606</td><td>0.75471</td><td>0.86929</td></tr><tr><td>42°</td><td>0.66913</td><td>0.74314</td><td>0.90040</td></tr><tr><td>43°</td><td>0.68200</td><td>0.73135</td><td>0.93252</td></tr><tr><td>44°</td><td>0.69466</td><td>0.71934</td><td>0.96569</td></tr><tr><td>45°</td><td>0.70711</td><td>0.70711</td><td>1.00000</td></tr><tr><td>46°</td><td>0.71934</td><td>0.69466</td><td>1.03553</td></tr><tr><td>47°</td><td>0.73135</td><td>0.68200</td><td>1.07237</td></tr><tr><td>48°</td><td>0.74314</td><td>0.66913</td><td>1.11061</td></tr><tr><td>49°</td><td>0.75471</td><td>0.65606</td><td>1.15037</td></tr><tr><td>50°</td><td>0.76604</td><td>0.64279</td><td>1.19175</td></tr><tr><td>51°</td><td>0.77715</td><td>0.62932</td><td>1.23490</td></tr><tr><td>52°</td><td>0.78801</td><td>0.61566</td><td>1.27994</td></tr><tr><td>53°</td><td>0.79864</td><td>0.60182</td><td>1.32704</td></tr><tr><td>54°</td><td>0.80902</td><td>0.58779</td><td>1.37638</td></tr><tr><td>55°</td><td>0.81915</td><td>0.57358</td><td>1.42815</td></tr><tr><td>56°</td><td>0.82904</td><td>0.55919</td><td>1.48256</td></tr><tr><td>57°</td><td>0.83867</td><td>0.54464</td><td>1.53986</td></tr><tr><td>58°</td><td>0.84805</td><td>0.52992</td><td>1.60033</td></tr><tr><td>59°</td><td>0.85717</td><td>0.51504</td><td>1.66428</td></tr><tr><td>60°</td><td>0.86603</td><td>0.50000</td><td>1.73205</td></tr><tr><td>61°</td><td>0.87462</td><td>0.48481</td><td>1.80405</td></tr><tr><td>62°</td><td>0.88295</td><td>0.46947</td><td>1.88073</td></tr><tr><td>63°</td><td>0.89101</td><td>0.45399</td><td>1.96261</td></tr><tr><td>64°</td><td>0.89879</td><td>0.43837</td><td>2.05030</td></tr><tr><td>65°</td><td>0.90631</td><td>0.42262</td><td>2.14451</td></tr><tr><td>66°</td><td>0.91355</td><td>0.40674</td><td>2.24604</td></tr><tr><td>67°</td><td>0.92050</td><td>0.39073</td><td>2.35585</td></tr><tr><td>68°</td><td>0.92718</td><td>0.37461</td><td>2.47509</td></tr><tr><td>69°</td><td>0.93358</td><td>0.35837</td><td>2.60509</td></tr><tr><td>70°</td><td>0.93969</td><td>0.34202</td><td>2.74748</td></tr><tr><td>71°</td><td>0.94552</td><td>0.32557</td><td>2.90421</td></tr><tr><td>72°</td><td>0.95106</td><td>0.30902</td><td>3.07768</td></tr><tr><td>73°</td><td>0.95630</td><td>0.29237</td><td>3.27085</td></tr><tr><td>74°</td><td>0.96126</td><td>0.27564</td><td>3.48741</td></tr><tr><td>75°</td><td>0.96593</td><td>0.25882</td><td>3.73205</td></tr><tr><td>76°</td><td>0.97030</td><td>0.24192</td><td>4.01078</td></tr><tr><td>77°</td><td>0.97437</td><td>0.22495</td><td>4.33148</td></tr><tr><td>78°</td><td>0.97815</td><td>0.20791</td><td>4.70463</td></tr><tr><td>79°</td><td>0.98163</td><td>0.19081</td><td>5.14455</td></tr><tr><td>80°</td><td>0.98481</td><td>0.17365</td><td>5.67128</td></tr><tr><td>81°</td><td>0.98769</td><td>0.15643</td><td>6.31375</td></tr><tr><td>82°</td><td>0.99027</td><td>0.13917</td><td>7.11537</td></tr><tr><td>83°</td><td>0.99255</td><td>0.12187</td><td>8.14435</td></tr><tr><td>84°</td><td>0.99452</td><td>0.10453</td><td>9.51436</td></tr><tr><td>85°</td><td>0.99619</td><td>0.08716</td><td>11.43005</td></tr><tr><td>86°</td><td>0.99756</td><td>0.06976</td><td>14.30067</td></tr><tr><td>87°</td><td>0.99863</td><td>0.05234</td><td>19.08114</td></tr><tr><td>88°</td><td>0.99939</td><td>0.03490</td><td>28.63625</td></tr><tr><td>89°</td><td>0.99985</td><td>0.01745</td><td>57.28996</td></tr><tr><td>90°</td><td>1.00000</td><td>0.00000</td><td>—</td></tr></table></div></details>
+<details><summary>平方根の表(1〜100)を開く</summary><div class="tw"><table class="t cp"><tr><th>数</th><th>√</th><th>数</th><th>√</th></tr><tr><td>1</td><td>1.00000</td><td><b>51</b></td><td>7.14143</td></tr><tr><td>2</td><td>1.41421</td><td><b>52</b></td><td>7.21110</td></tr><tr><td>3</td><td>1.73205</td><td><b>53</b></td><td>7.28011</td></tr><tr><td>4</td><td>2.00000</td><td><b>54</b></td><td>7.34847</td></tr><tr><td>5</td><td>2.23607</td><td><b>55</b></td><td>7.41620</td></tr><tr><td>6</td><td>2.44949</td><td><b>56</b></td><td>7.48331</td></tr><tr><td>7</td><td>2.64575</td><td><b>57</b></td><td>7.54983</td></tr><tr><td>8</td><td>2.82843</td><td><b>58</b></td><td>7.61577</td></tr><tr><td>9</td><td>3.00000</td><td><b>59</b></td><td>7.68115</td></tr><tr><td>10</td><td>3.16228</td><td><b>60</b></td><td>7.74597</td></tr><tr><td>11</td><td>3.31662</td><td><b>61</b></td><td>7.81025</td></tr><tr><td>12</td><td>3.46410</td><td><b>62</b></td><td>7.87401</td></tr><tr><td>13</td><td>3.60555</td><td><b>63</b></td><td>7.93725</td></tr><tr><td>14</td><td>3.74166</td><td><b>64</b></td><td>8.00000</td></tr><tr><td>15</td><td>3.87298</td><td><b>65</b></td><td>8.06226</td></tr><tr><td>16</td><td>4.00000</td><td><b>66</b></td><td>8.12404</td></tr><tr><td>17</td><td>4.12311</td><td><b>67</b></td><td>8.18535</td></tr><tr><td>18</td><td>4.24264</td><td><b>68</b></td><td>8.24621</td></tr><tr><td>19</td><td>4.35890</td><td><b>69</b></td><td>8.30662</td></tr><tr><td>20</td><td>4.47214</td><td><b>70</b></td><td>8.36660</td></tr><tr><td>21</td><td>4.58258</td><td><b>71</b></td><td>8.42615</td></tr><tr><td>22</td><td>4.69042</td><td><b>72</b></td><td>8.48528</td></tr><tr><td>23</td><td>4.79583</td><td><b>73</b></td><td>8.54400</td></tr><tr><td>24</td><td>4.89898</td><td><b>74</b></td><td>8.60233</td></tr><tr><td>25</td><td>5.00000</td><td><b>75</b></td><td>8.66025</td></tr><tr><td>26</td><td>5.09902</td><td><b>76</b></td><td>8.71780</td></tr><tr><td>27</td><td>5.19615</td><td><b>77</b></td><td>8.77496</td></tr><tr><td>28</td><td>5.29150</td><td><b>78</b></td><td>8.83176</td></tr><tr><td>29</td><td>5.38516</td><td><b>79</b></td><td>8.88819</td></tr><tr><td>30</td><td>5.47723</td><td><b>80</b></td><td>8.94427</td></tr><tr><td>31</td><td>5.56776</td><td><b>81</b></td><td>9.00000</td></tr><tr><td>32</td><td>5.65685</td><td><b>82</b></td><td>9.05539</td></tr><tr><td>33</td><td>5.74456</td><td><b>83</b></td><td>9.11043</td></tr><tr><td>34</td><td>5.83095</td><td><b>84</b></td><td>9.16515</td></tr><tr><td>35</td><td>5.91608</td><td><b>85</b></td><td>9.21954</td></tr><tr><td>36</td><td>6.00000</td><td><b>86</b></td><td>9.27362</td></tr><tr><td>37</td><td>6.08276</td><td><b>87</b></td><td>9.32738</td></tr><tr><td>38</td><td>6.16441</td><td><b>88</b></td><td>9.38083</td></tr><tr><td>39</td><td>6.24500</td><td><b>89</b></td><td>9.43398</td></tr><tr><td>40</td><td>6.32456</td><td><b>90</b></td><td>9.48683</td></tr><tr><td>41</td><td>6.40312</td><td><b>91</b></td><td>9.53939</td></tr><tr><td>42</td><td>6.48074</td><td><b>92</b></td><td>9.59166</td></tr><tr><td>43</td><td>6.55744</td><td><b>93</b></td><td>9.64365</td></tr><tr><td>44</td><td>6.63325</td><td><b>94</b></td><td>9.69536</td></tr><tr><td>45</td><td>6.70820</td><td><b>95</b></td><td>9.74679</td></tr><tr><td>46</td><td>6.78233</td><td><b>96</b></td><td>9.79796</td></tr><tr><td>47</td><td>6.85565</td><td><b>97</b></td><td>9.84886</td></tr><tr><td>48</td><td>6.92820</td><td><b>98</b></td><td>9.89949</td></tr><tr><td>49</td><td>7.00000</td><td><b>99</b></td><td>9.94987</td></tr><tr><td>50</td><td>7.07107</td><td><b>100</b></td><td>10.00000</td></tr></table></div></details>
+<p>単曲線・方向角・水準測量など、型ごとの解き方は<a href="/sokuryo-keisan">計算問題の解き方 一覧</a>にまとめています。何番に計算が出るかは<a href="/sokuryo-kamoku">試験科目と出題数</a>を見てください。</p>
+<h2>無料で解ける過去問</h2>
+<p>このサイトで、過去問の問題文・正答・解説を1問ずつ読めます。答えは押すまで開かないので、先に自分で解けます。</p>
+<ul>
+<li><a href="/sokuryo-kakomon-r08-zenmon">測量士補 令和8年 解答と解説(28問中21問)</a></li>
+</ul>
+<a class="cta" href="https://warakukulab.com/sokuryo?s=site_kansuuhyou">過去問と要点をスマホで: 測量士補 過去問アプリ 2027</a>
+<h2>よくある質問</h2><h3 class="q">Q. 測量士補試験で電卓は使えますか?</h3><p>A. 使えません。三角関数と平方根の値は、問題冊子の巻末の関数表で調べ、計算は筆算でします。</p><h3 class="q">Q. 関数表は覚えないといけませんか?</h3><p>A. 覚える必要はありません。問題冊子に付いています。sin 30° = 0.5 のようによく出る値を覚えておくと、引く手間が減ります。</p><h3 class="q">Q. 90度をこえる角は、どう引きますか?</h3><p>A. 90度以下の角に直して引き、符号を付けます。たとえば215°なら、215 − 180 = 35° を引いて、sin・cos ともマイナスにします。</p><h3 class="q">Q. 関数表にない√は、どう求めますか?</h3><p>A. 100倍か100分の1にして、1〜100の数に直してから引きます。たとえば √0.45 は √45 ÷ 10 で、約0.671です。</p>
+<!--/body--><h2>この記事の根拠</h2>
+<ul>
+<li><a href="https://www.gsi.go.jp/LAW/SHIKEN/past.html">試験問題・解答例及び実施結果(国土地理院)</a>(2027年1月2日に確認)</li>
+<li><a href="https://www.gsi.go.jp/common/000278974.pdf">令和8年 測量士補試験 問題(PDF・国土地理院)</a>(2027年1月2日に確認)</li>
+</ul>
+<p class="note-s">日程や手続きは変わることがあります。受験される方は、必ず実施団体の最新の案内を確認してください。</p>
+<h2>ほかのページ</h2>
+<ul>
+<li><a href="/sokuryo-shiken">測量士補の試験日</a></li>
+<li><a href="/sokuryo-goukaku">測量士補の合格率</a></li>
+<li><a href="/sokuryo-nanido">測量士補の難易度</a></li>
+<li><a href="/sokuryo-moushikomi">測量士補の願書・申し込み方法</a></li>
+<li><a href="/sokuryo-kamoku">測量士補の試験科目と出題数(番号ごとの分野)</a></li>
+<li><a href="/sokuryo-menjo">土地家屋調査士の午前の部の免除</a></li>
+<li><a href="/sokuryo-keisan">測量士補の計算問題の解き方</a></li>
+<li><a href="/sokuryo-app-hikaku">測量士補のアプリ おすすめの選び方と比較</a></li>
+<li><a href="/sokuryo-kakomon">測量士補 過去問の解答と解説の一覧</a></li>
+<li><a href="/sokuryo">測量士補 過去問アプリ 2027(iPhone・Android)</a></li>
+</ul>
+<p class="note-s">※当サイトは、試験を実施する国土地理院とは関係のない、非公式の学習教材です。</p>
+</main>
+<footer style="text-align:center;padding:40px 0;color:var(--sub);font-size:13px">© 2026 Warakuku Lab</footer>
+</body></html>
