@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一陸特の計算問題とデシベル(dB)の計算のしかた【令和8年の36問を分類】｜Warakuku Lab</title>
+<meta name="description" content="一陸特の無線工学は、令和8年の6組とも24問中6問が計算問題でした。36問をテーマ別に数え、電卓なしでデシベルを計算するやり方と、当サイトで作った例題6つ(回路・利得・EIRP・受信電力・雑音・レーダー)を載せています。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://warakukulab.com/ichiriku-keisan">
+<meta property="og:type" content="article">
+<meta property="og:title" content="一陸特の計算問題とデシベル(dB)の計算のしかた【令和8年の36問を分類】">
+<meta property="og:description" content="一陸特の無線工学は、令和8年の6組とも24問中6問が計算問題でした。36問をテーマ別に数え、電卓なしでデシベルを計算するやり方と、当サイトで作った例題6つ(回路・利得・EIRP・受信電力・雑音・レーダー)を載せています。">
+<meta property="og:url" content="https://warakukulab.com/ichiriku-keisan">
+<meta property="og:image" content="https://warakukulab.com/ogp.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e8613c'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial' font-size='38' font-weight='700' fill='%23fff' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#1b2a38; --sub:#5c6f80; --faint:#94a3b1;
+    --bg:#fbfaf7; --card:#ffffff;
+    --accent:#e8613c; --accent-soft:#fdeee9; --blue:#2f6fb8;
+    --green:#2e9e77; --green-soft:#e8f6f0;
+    --line:#eae5dc; --radius:20px;
+    --shadow:0 1px 2px rgba(32,48,63,.04), 0 8px 24px rgba(32,48,63,.06);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.9; font-size:16px;
+    -webkit-font-smoothing:antialiased; font-feature-settings:"palt";}
+  .wrap{max-width:800px; margin:0 auto; padding:0 24px;}
+
+  .nav{position:sticky; top:0; z-index:50; backdrop-filter:saturate(1.6) blur(14px);
+    background:rgba(251,250,247,.82); border-bottom:1px solid var(--line);}
+  .nav .inner{max-width:800px; margin:0 auto; padding:13px 24px; display:flex; align-items:center; justify-content:space-between;}
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink);}
+  .mark{width:32px; height:32px; border-radius:10px; display:grid; place-items:center;
+    background:linear-gradient(135deg,#f0764b,#e8613c 55%,#d94f6f); color:#fff; font-weight:800; font-size:16px;
+    box-shadow:0 4px 12px rgba(232,97,60,.3);}
+  .brand b{font-size:16px; font-weight:800;}
+  .nav a.back{color:var(--sub); text-decoration:none; font-size:13px; font-weight:600;}
+  .nav a.back:hover{color:var(--accent);}
+
+  header.head{padding:56px 0 8px; text-align:center;}
+  .eyebrow{display:inline-block; font-size:11px; font-weight:800; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--accent); background:var(--accent-soft); padding:6px 15px; border-radius:999px;}
+  h1{margin-top:20px; font-size:clamp(26px,5vw,36px); font-weight:800; letter-spacing:-.02em;}
+  .updated{margin-top:12px; color:var(--faint); font-size:13px;}
+
+  .summary{margin:34px 0 8px; background:var(--green-soft); border:1px solid rgba(46,158,119,.22);
+    border-radius:var(--radius); padding:22px 24px;}
+  .summary h2{font-size:15px; color:var(--green); margin-bottom:10px; display:flex; align-items:center; gap:8px;}
+  .summary ul{list-style:none; display:grid; gap:8px;}
+  .summary li{position:relative; padding-left:26px; font-size:14px; color:var(--ink);}
+  .summary li::before{content:"✓"; position:absolute; left:0; top:0; color:var(--green); font-weight:800;}
+
+  article{padding:22px 0 40px;}
+  section.item{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px 28px; margin-top:16px; box-shadow:var(--shadow);}
+  h2.sec{font-size:18px; font-weight:800; letter-spacing:-.01em; display:flex; align-items:baseline; gap:11px;}
+  h2.sec .n{font-size:13px; font-weight:800; color:var(--accent); font-variant-numeric:tabular-nums;}
+  section.item p{margin-top:12px; font-size:14.5px; color:#33465a;}
+  section.item p + p{margin-top:10px;}
+  section.item ul{margin:12px 0 0 4px; padding-left:20px;}
+  section.item li{font-size:14.5px; color:#33465a; margin-bottom:6px;}
+  strong{font-weight:700; color:var(--ink);}
+  a.link{color:var(--blue); text-decoration:none; border-bottom:1px solid rgba(47,111,184,.3);}
+  a.link:hover{color:var(--accent); border-bottom-color:rgba(232,97,60,.4);}
+  .note{margin-top:16px; font-size:12.5px; color:var(--faint); line-height:1.85;}
+
+  .contactbox{margin-top:16px; background:#faf8f4; border:1px dashed var(--line); border-radius:14px; padding:20px 24px;}
+  .contactbox b{display:block; font-size:14px; margin-bottom:4px;}
+  .contactbox a{color:var(--blue); text-decoration:none;}
+
+  footer{padding:44px 0 56px; text-align:center; color:var(--faint); font-size:12.5px; border-top:1px solid var(--line); margin-top:40px;}
+  footer a{color:var(--sub); text-decoration:none; margin:0 8px;}
+  footer a:hover{color:var(--accent);}
+</style>
+<style>
+  main h1{font-size:26px;line-height:1.5;margin:28px 0 12px} main h2{font-size:20px;margin:32px 0 10px}
+  main ul{padding-left:1.3em} main li{margin:4px 0} main a{color:var(--blue)} main p{margin:8px 0}
+  .note-s{color:var(--sub);font-size:14px;margin-top:28px}
+</style>
+<style>
+  main h3.q{font-size:16px;margin:18px 0 4px}
+  .upd{color:var(--faint);font-size:13px}
+  .lead{background:var(--green-soft);border:1px solid rgba(46,158,119,.22);border-radius:14px;padding:14px 18px;margin:14px 0}
+  table.t{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0} table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+  table.t th{background:#f4f1ea} table.nw th,table.nw td{white-space:nowrap;font-size:13.5px} .tw{overflow-x:auto}
+  details.ox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+  details.ox summary{cursor:pointer;list-style:none;font-size:15px} details.ox summary::-webkit-details-marker{display:none}
+  details.ox summary .no{color:var(--accent);font-weight:800;margin-right:6px}
+  details.ox summary .tap{display:block;margin-top:6px;color:var(--blue);font-size:13px}
+  details.ox[open] summary .tap{display:none}
+  details.ox .ans{margin-top:8px;font-size:14.5px;color:#33465a} details.ox .ans b.ok{color:var(--green)} details.ox .ans b.ng{color:var(--accent)}
+  .cta{display:block;text-align:center;background:var(--accent);color:#fff!important;text-decoration:none;border-radius:999px;padding:12px;margin:18px 0;font-weight:700}
+</style>
+<style>
+  main h1{font-size:24px} table.kv td{text-align:left;vertical-align:top;overflow-wrap:anywhere} table.kv td:first-child{font-weight:700;min-width:5.2em;word-break:keep-all;overflow-wrap:break-word} main ul li{overflow-wrap:anywhere} .crumb{font-size:12.5px;color:var(--sub);margin-top:16px} .crumb a{color:var(--sub)}
+  @media(max-width:520px){.wrap{padding:0 16px} .nav .inner{padding:12px 16px}}
+  main ol{padding-left:1.4em} main ol li{margin:5px 0;overflow-wrap:anywhere} main h3{font-size:16px;margin-top:14px} table.cp{width:100%} table.cp th,table.cp td{padding:6px 5px;font-size:13.5px;white-space:nowrap;text-align:center} table.cp td:first-child,table.cp th{white-space:normal} table.cp td:first-child{text-align:left;font-weight:700}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Warakuku Lab", "item": "https://warakukulab.com/"}, {"@type": "ListItem", "position": 2, "name": "一陸特 過去問アプリ 2027", "item": "https://warakukulab.com/ichiriku"}, {"@type": "ListItem", "position": 3, "name": "計算問題とデシベル", "item": "https://warakukulab.com/ichiriku-keisan"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "一陸特の計算問題とデシベル(dB)の計算のしかた【令和8年の36問を分類】", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "inLanguage": "ja", "author": {"@type": "Organization", "name": "Warakuku Lab", "url": "https://warakukulab.com/"}, "publisher": {"@type": "Organization", "name": "Warakuku Lab", "url": "https://warakukulab.com/"}, "mainEntityOfPage": "https://warakukulab.com/ichiriku-keisan"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "一陸特の計算問題は何問出ますか?", "acceptedAnswer": {"@type": "Answer", "text": "令和8年の6組(2月期・6月期・10月期の午前と午後)では、どの組も無線工学24問中6問でした。法規に計算問題はありませんでした。"}}, {"@type": "Question", "name": "一陸特の計算で電卓は使えますか?", "acceptedAnswer": {"@type": "Answer", "text": "使えません。問題文に「log₁₀2 = 0.3とする」のような値が書いてあるので、手で計算します。"}}, {"@type": "Question", "name": "20倍は何dBですか?", "acceptedAnswer": {"@type": "Answer", "text": "電力なら13dBです。10倍が10dB、2倍が3dBなので、足して13dBになります。電圧の比なら26dBです。"}}, {"@type": "Question", "name": "どの計算から練習すればよいですか?", "acceptedAnswer": {"@type": "Answer", "text": "令和8年の6組すべてに出ていた、抵抗の回路と雑音の計算からが入りやすいです。次に、デシベルの足し引きを練習します。"}}]}]</script>
+</head>
+<body>
+<nav class="nav"><div class="inner"><a class="brand" href="/"><span class="mark">W</span><b>Warakuku Lab</b></a><a class="back" href="/ichiriku">一陸特のアプリへ</a></div></nav>
+<main class="wrap">
+<p class="crumb"><a href="/">Warakuku Lab</a> › <a href="/ichiriku">一陸特 過去問アプリ 2027</a> › 計算問題とデシベル</p>
+<h1>一陸特の計算問題とデシベル(dB)の計算のしかた【令和8年の36問を分類】</h1>
+<p class="upd">第一級陸上特殊無線技士(一陸特)の国家試験・実施団体の公表資料をもとに作成・2027年1月2日 更新</p>
+<!--body--><div class="lead"><b>結論</b>: 令和8年の6組(3回の午前と午後)では、計算問題は<b>どの組も無線工学24問中6問</b>でした。<b>抵抗の回路と、雑音の計算は、6組すべてに1問ずつ</b>出ています。
+36問のうち16問は、問題文にデシベル(dB)か対数が出てきます。<b>2倍=3dB、10倍=10dB</b>の2つから作れるようにすると、電卓なしで解けます。</div>
+<h2>令和8年の計算問題36問の中身</h2><div class="tw"><table class="t cp"><tr><th>テーマ</th><th>10月</th><th>6月</th><th>2月</th><th>計</th></tr><tr><td>抵抗の回路(オームの法則)</td><td>2</td><td>2</td><td>2</td><td><b>6</b></td></tr><tr><td>受信機・増幅器の雑音</td><td>2</td><td>2</td><td>2</td><td><b>6</b></td></tr><tr><td>アンテナの長さ・実効長</td><td>—</td><td>2</td><td>2</td><td><b>4</b></td></tr><tr><td>デシベルの計算の正誤</td><td>—</td><td>2</td><td>—</td><td><b>2</b></td></tr><tr><td>抵抗減衰器の減衰量</td><td>2</td><td>—</td><td>—</td><td><b>2</b></td></tr><tr><td>電力増幅器の利得</td><td>2</td><td>—</td><td>—</td><td><b>2</b></td></tr><tr><td>等価等方輻射電力(EIRP)</td><td>2</td><td>—</td><td>—</td><td><b>2</b></td></tr><tr><td>マイクロ波回線の受信電力</td><td>—</td><td>—</td><td>2</td><td><b>2</b></td></tr><tr><td>共振回路</td><td>2</td><td>—</td><td>—</td><td><b>2</b></td></tr><tr><td>パルスの周期・衝撃係数</td><td>—</td><td>—</td><td>2</td><td><b>2</b></td></tr><tr><td>導波管の遮断周波数・波長</td><td>—</td><td>2</td><td>—</td><td><b>2</b></td></tr><tr><td>レーダーの最小探知距離</td><td>—</td><td>2</td><td>—</td><td><b>2</b></td></tr><tr><td>オシロスコープの読み取り</td><td>—</td><td>—</td><td>2</td><td><b>2</b></td></tr></table></div><p>数字は、午前と午後の2組を足した数です。抵抗の回路は、6組とも無線工学の〔3〕番でした。</p>
+<p>回ごとに見ると、同じ回の午前と午後は<b>同じテーマから1問ずつ</b>で、数字や求める値が違います。いっぽう、10月期に出た利得やEIRPは6月期と2月期には出ていません。1回分だけ解いて「計算はこの6つ」と決めずに、3回分のテーマを見ておくと安全です。</p>
+<p><b>数え方</b>: 日本無線協会が公表している令和8年2月期・6月期・10月期の無線工学144問を、当サイトが1問ずつ見て、計算が要る物を分けました。組は、午前(A)と午後(B)を別に数えています。この先の回も同じとは限りません。</p>
+<h2>デシベルは、2倍と10倍だけ覚える</h2><div class="tw"><table class="t cp"><tr><th>電力の倍率</th><th>dB</th><th>作り方</th></tr><tr><td>2倍</td><td><b>3dB</b></td><td>もとにする数</td></tr><tr><td>4倍</td><td><b>6dB</b></td><td>2×2 なので 3+3</td></tr><tr><td>5倍</td><td><b>7dB</b></td><td>10÷2 なので 10−3</td></tr><tr><td>8倍</td><td><b>9dB</b></td><td>2×2×2 なので 3+3+3</td></tr><tr><td>10倍</td><td><b>10dB</b></td><td>もとにする数</td></tr><tr><td>20倍</td><td><b>13dB</b></td><td>10×2 なので 10+3</td></tr><tr><td>50倍</td><td><b>17dB</b></td><td>100÷2 なので 20−3</td></tr><tr><td>100倍</td><td><b>20dB</b></td><td>10×10 なので 10+10</td></tr><tr><td>1,000倍</td><td><b>30dB</b></td><td>10×10×10</td></tr></table></div><p>倍率のかけ算は、デシベルでは足し算になります。割り算は引き算です。下がるときはマイナスが付き、2分の1は−3dB、4分の1は−6dBです。</p>
+<p>デシベルか対数が出る16問には、どれも「log₁₀2 = 0.3とする」と書いてあります。これが「2倍=3dB」のことです(10×0.3 = 3)。0.3は切りのよい数に丸めた値なので、多くは「最も近いもの」を選ぶ形です。</p>
+<h3>電圧の比のときは2倍になる</h3>
+<p>電力は電圧の2乗に比例するので、電圧の比をデシベルに直すときは20をかけます。電圧が2倍なら6dB、10倍なら20dBです。抵抗減衰器の問題は、回路図から電圧の比を出して解けます。そのとき電力の表をそのまま使うと半分の値になってしまいます。</p>
+<h2>電卓なしで解く例題</h2>
+<p>数字も文も当サイトで作りました。過去問の写しではありません。答えは、手計算とくわしい計算の2通りで合うことを確かめています。</p>
+<h3>例題1. 抵抗の回路</h3>
+<p><b>問</b>: 4Ωの抵抗と、並列につないだ3Ωと6Ωが直列になっている。全体に18Vを加えたとき、6Ωの抵抗に流れる電流は?</p>
+<ol><li>並列の部分をまとめる: (3×6)÷(3+6) = 2Ω</li><li>全体の抵抗: 4+2 = 6Ω。全体の電流: 18÷6 = 3A</li><li>並列の部分の電圧: 2×3 = 6V。6Ωの電流: 6÷6 = 1A</li></ol>
+<p><b>答え: 1A</b><br>確かめ: 4Ωの電圧 12Vと並列の部分の 6Vを足すと 18V。加えた電圧と同じです。</p>
+<h3>例題2. 増幅器の利得</h3>
+<p><b>問</b>: 入力0.5Wを増幅器に入れ、挿入損失2dBの整合器を通したら、出力が10Wになった。増幅器の利得は?</p>
+<ol><li>入口から出口までの倍率: 10÷0.5 = 20倍</li><li>20倍 = 10倍×2倍 なので、10+3 = 13dB</li><li>途中で2dB減っているので、増幅器はその分も上げている: 13+2 = 15dB</li></ol>
+<p><b>答え: 15dB</b><br>確かめ: 15dB上げて2dB下がると13dB = 20倍。0.5Wの20倍は10Wです。</p>
+<h3>例題3. EIRP(アンテナの利得)</h3>
+<p><b>問</b>: 送信電力20W、アンテナの絶対利得33dB。等価等方輻射電力は?</p>
+<ol><li>33dB = 30dB+3dB</li><li>30dBは1,000倍、3dBは2倍なので、2,000倍</li><li>20×2,000 = 40,000W = 40kW</li></ol>
+<p><b>答え: 40kW</b><br>確かめ: 20Wは13dBW(1Wをもとにしたデシベル)。13+33 = 46dBW = 40dB+6dB で、1万倍の4倍 = 4万W です。</p>
+<h3>例題4. 回線の受信電力</h3>
+<p><b>問</b>: 送信電力1W、送信と受信のアンテナの利得がどちらも38dB、途中の損失が130dB、フィルタの損失が送信側と受信側で1dBずつ。受信機に入る電力は?</p>
+<ol><li>1W = 1,000mW なので、1mWをもとにすると30dBm</li><li>足し引きだけで出す: 30+38+38−130−1−1 = −26dBm</li><li>−26dB = −20dB−6dB なので、1/100 の 1/4。1mW÷100÷4 = 0.0025mW</li></ol>
+<p><b>答え: 2.5μW</b><br>確かめ: アンテナの利得の合計は76dB、損失の合計は132dB。差の56dBだけ下がるので、30−56 = −26dBmで同じです。</p>
+<h3>例題5. 等価雑音温度</h3>
+<p><b>問</b>: 雑音指数10dB、周囲温度17℃の受信機の等価雑音温度は?</p>
+<ol><li>10dB = 10倍(ここを倍率に直すのを忘れやすい)</li><li>温度は絶対温度に直す: 17+273 = 290K</li><li>290×(10−1) = 2,610K</li></ol>
+<p><b>答え: 2,610K</b><br>確かめ: 1+2,610÷290 = 10倍。もとの雑音指数に戻ります。</p>
+<h3>例題6. レーダーの最小探知距離</h3>
+<p><b>問</b>: 送信パルス幅が0.4μs。最小探知距離は?</p>
+<ol><li>電波は1μsに300m進む。往復なので、半分の150mで考える</li><li>150×0.4 = 60m</li></ol>
+<p><b>答え: 60m</b><br>確かめ: 往復の120mを300mで割ると0.4μs。パルス幅と同じです。</p>
+<h2>まちがえやすい所</h2><ul>
+<li><b>デシベルと倍率をまぜて計算する</b>: 足し引きするのはデシベルどうし、かけ算するのは倍率どうしです</li>
+<li><b>雑音指数をデシベルのまま式に入れる</b>: 雑音温度の式に入れるのは、倍率に直した値です</li>
+<li><b>温度を℃のまま入れる</b>: 273を足して、絶対温度(K)にします</li>
+<li><b>レーダーの往復を忘れる</b>: 電波は行って帰ってくるので、片道は半分です</li>
+<li><b>単位のけた</b>: μ(マイクロ)は100万分の1、k(キロ)は1,000倍、M(メガ)は100万倍です</li>
+</ul><p>電卓は使えません。本番は無線工学と法規を合わせて3時間なので、計算の途中を余白に書いて、けたを見直す時間を残します(<a href="/ichiriku-toujitsu">当日の時間割と持ち物</a>)。</p>
+<p>計算問題を全部落としたときに何問要るかは<a href="/ichiriku-nanido">一陸特の難易度</a>に、公式の問題のPDFは<a href="/ichiriku-kakomon">過去問の一覧</a>にまとめています。</p>
+<h2>無料で解ける過去問</h2>
+<p>このサイトで、過去問の問題文・正答・解説を1問ずつ読めます。答えは押すまで開かないので、先に自分で解けます。</p>
+<ul>
+<li><a href="/ichiriku-kakomon-r0810a-hoki">一陸特 令和8年10月期A 法規 解答と解説(全12問)</a></li>
+<li><a href="/ichiriku-kakomon-r0810a-kogaku">一陸特 令和8年10月期A 無線工学 解答と解説(24問中14問)</a></li>
+</ul>
+<a class="cta" href="https://warakukulab.com/ichiriku?s=site_keisan">過去問と要点をスマホで: 一陸特 過去問アプリ 2027</a>
+<h2>よくある質問</h2><h3 class="q">Q. 一陸特の計算問題は何問出ますか?</h3><p>A. 令和8年の6組(2月期・6月期・10月期の午前と午後)では、どの組も無線工学24問中6問でした。法規に計算問題はありませんでした。</p><h3 class="q">Q. 一陸特の計算で電卓は使えますか?</h3><p>A. 使えません。問題文に「log₁₀2 = 0.3とする」のような値が書いてあるので、手で計算します。</p><h3 class="q">Q. 20倍は何dBですか?</h3><p>A. 電力なら13dBです。10倍が10dB、2倍が3dBなので、足して13dBになります。電圧の比なら26dBです。</p><h3 class="q">Q. どの計算から練習すればよいですか?</h3><p>A. 令和8年の6組すべてに出ていた、抵抗の回路と雑音の計算からが入りやすいです。次に、デシベルの足し引きを練習します。</p>
+<!--/body--><h2>この記事の根拠</h2>
+<ul>
+<li><a href="https://www.nichimu.or.jp/kshiken/siken/index.html">試験問題と解答(日本無線協会)</a>(2027年1月2日に確認)</li>
+<li><a href="https://www.nichimu.or.jp/vc-files/kshiken/pdf/R81001_toku.pdf">令和8年度 特殊無線技士 国家試験案内(PDF・日本無線協会)</a>(2027年1月2日に確認)</li>
+</ul>
+<p class="note-s">日程や手続きは変わることがあります。受験される方は、必ず実施団体の最新の案内を確認してください。</p>
+<h2>ほかのページ</h2>
+<ul>
+<li><a href="/ichiriku-shiken">一陸特の試験日</a></li>
+<li><a href="/ichiriku-goukaku">一陸特の合格率</a></li>
+<li><a href="/ichiriku-nanido">一陸特の難易度</a></li>
+<li><a href="/ichiriku-toujitsu">試験当日の持ち物・電卓・時間割</a></li>
+<li><a href="/ichiriku-happyou">解答の公表・自己採点・合格発表</a></li>
+<li><a href="/ichiriku-yousei">講習(養成課程)と国家試験の違い</a></li>
+<li><a href="/ichiriku-app-hikaku">一陸特のアプリの比べ方</a></li>
+<li><a href="/ichiriku-kakomon">一陸特 過去問の解答と解説の一覧</a></li>
+<li><a href="/ichiriku">一陸特 過去問アプリ 2027(iPhone・Android)</a></li>
+</ul>
+<p class="note-s">※当サイトは、試験を実施する公益財団法人日本無線協会・総務省とは関係のない、非公式の学習教材です。</p>
+</main>
+<footer style="text-align:center;padding:40px 0;color:var(--sub);font-size:13px">© 2026 Warakuku Lab</footer>
+</body></html>
