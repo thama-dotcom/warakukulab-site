@@ -74,7 +74,7 @@
   <p class="lead">知識ゼロから、第三級海上特殊無線技士(三海特)の国家試験(日本無線協会)を学ぶためのアプリです。</p>
   <p class="lead">第三級の範囲だけにしぼっています。</p>
   <p class="lead">どの要点も「先に図、あとに短い言葉」。図で全体像をつかんでから読めます。広告はありません。</p>
-  <a class="btn" href="https://play.google.com/store/apps/details?id=com.warakukulab.kaitoku3">Google Play で見る<small>Android の方</small></a>
+  <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=com.warakukulab.kaitoku3&amp;referrer=utm_source%3Dwarakukulab%26utm_medium%3Dlink%26utm_campaign%3Dsite">Google Play で見る<small>Android の方</small></a>
   <p class="note">iPhone 版は準備中です。公開されたら、このページに入口を足します。</p>
 
   <div class="card">
@@ -132,5 +132,11 @@
   <p class="note"><a href="/kaitoku3-shiken">試験日と申請</a> ・ <a href="/kaitoku3-goukaku">合格率</a> ・ <a href="/kaitoku3-nanido">難易度と勉強時間</a></p>
   <p class="note">値段は App Store・Google Play の画面でお確かめください。<br><a href="/privacy">プライバシーポリシー</a> ・ <a href="/apps">ほかのアプリ</a></p>
 </div>
+<script>
+  (function(){
+    var m = location.search.match(/[?&]s=([a-z0-9_-]{1,40})/i), a = document.getElementById("play");
+    if (m && a) a.href = a.href.replace(/utm_campaign%3D[a-z0-9_-]+/i, "utm_campaign%3D" + m[1].toLowerCase());
+  })();
+</script>
 </body>
 </html>
