@@ -95,6 +95,11 @@
 - [一陸技・二陸技の過去問【令和8年の公式PDF一覧】と解答・解説](https://warakukulab.com/rikugi-kakomon)
 - [電気通信主任技術者試験の試験日【2027年】1月の日程・合否発表・次の申請](https://warakukulab.com/dentsu-shiken)
 - [電気通信主任技術者の合格率・合格点の推移【2022〜2026年】伝送交換・線路](https://warakukulab.com/dentsu-goukaku)
+- [電気通信主任技術者の科目合格はいつまで有効?【期限の早見表】科目免除の資格と条件](https://warakukulab.com/dentsu-menjo)
+- [電気通信主任技術者の解答はいつ出る?合格発表は2月22日【2027年1月の試験】自己採点と資格者証](https://warakukulab.com/dentsu-happyou)
+- [電気通信主任技術者の持ち物・時間割・試験会場【2027年1月31日】時計と遅刻の決まり](https://warakukulab.com/dentsu-toujitsu)
+- [電気通信主任技術者「伝送交換」と「線路」の違い【比較表】どっちを受ける?科目・合格率・免除](https://warakukulab.com/dentsu-chigai)
+- [電気通信主任技術者の過去問【公式PDF 4回分の一覧】と解答・解説](https://warakukulab.com/dentsu-kakomon)
 - [二陸特の試験日はいつ?2027年も通年で受けられるCBTの申請・手数料・合格点](https://warakukulab.com/rikutoku2-shiken): 二陸特(第二級陸上特殊無線技士)の試験は、決まった試験日がなく年間を通して受けられるCBT方式です。申請から受験までの日数、手数料6,900円、会場、当日の流れ、科目と合格点を日本無線協会の案内からまとめました。
 - [二陸特の合格率は84.8%【令和7年度】受験者数・合格者数・合格点](https://warakukulab.com/rikutoku2-goukaku): 二陸特(第二級陸上特殊無線技士)の令和7年度の合格率は84.8%(受験者5,353人・合格者4,540人)。総務省の統計の数字と、科目ごとの合格点をまとめました。
 - [三陸特の試験日はいつ?2027年も通年で受けられるCBTの申請・手数料・合格点](https://warakukulab.com/rikutoku3-shiken): 三陸特(第三級陸上特殊無線技士)の試験は、決まった試験日がなく年間を通して受けられるCBT方式です。申請から受験までの日数、手数料6,900円、会場、当日の流れ、科目と合格点を日本無線協会の案内からまとめました。
