@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>航空無線通信士の電気通信術【送話と受話の採点基準】何字まちがえると落ちる?通話表つき｜Warakuku Lab</title>
+<meta name="description" content="航空無線通信士の電気通信術は、送話と受話がそれぞれ100点満点で80点。誤字は1字3点の減点なので、まちがいは6字までが目安です。採点の表、AからZの欧文通話表、送話の言い方、100字の練習用の文字をまとめました。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://warakukulab.com/kouku-tsushinjutsu">
+<meta property="og:type" content="article">
+<meta property="og:title" content="航空無線通信士の電気通信術【送話と受話の採点基準】何字まちがえると落ちる?通話表つき">
+<meta property="og:description" content="航空無線通信士の電気通信術は、送話と受話がそれぞれ100点満点で80点。誤字は1字3点の減点なので、まちがいは6字までが目安です。採点の表、AからZの欧文通話表、送話の言い方、100字の練習用の文字をまとめました。">
+<meta property="og:url" content="https://warakukulab.com/kouku-tsushinjutsu">
+<meta property="og:image" content="https://warakukulab.com/ogp.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e8613c'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial' font-size='38' font-weight='700' fill='%23fff' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#1b2a38; --sub:#5c6f80; --faint:#94a3b1;
+    --bg:#fbfaf7; --card:#ffffff;
+    --accent:#e8613c; --accent-soft:#fdeee9; --blue:#2f6fb8;
+    --green:#2e9e77; --green-soft:#e8f6f0;
+    --line:#eae5dc; --radius:20px;
+    --shadow:0 1px 2px rgba(32,48,63,.04), 0 8px 24px rgba(32,48,63,.06);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.9; font-size:16px;
+    -webkit-font-smoothing:antialiased; font-feature-settings:"palt";}
+  .wrap{max-width:800px; margin:0 auto; padding:0 24px;}
+
+  .nav{position:sticky; top:0; z-index:50; backdrop-filter:saturate(1.6) blur(14px);
+    background:rgba(251,250,247,.82); border-bottom:1px solid var(--line);}
+  .nav .inner{max-width:800px; margin:0 auto; padding:13px 24px; display:flex; align-items:center; justify-content:space-between;}
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink);}
+  .mark{width:32px; height:32px; border-radius:10px; display:grid; place-items:center;
+    background:linear-gradient(135deg,#f0764b,#e8613c 55%,#d94f6f); color:#fff; font-weight:800; font-size:16px;
+    box-shadow:0 4px 12px rgba(232,97,60,.3);}
+  .brand b{font-size:16px; font-weight:800;}
+  .nav a.back{color:var(--sub); text-decoration:none; font-size:13px; font-weight:600;}
+  .nav a.back:hover{color:var(--accent);}
+
+  header.head{padding:56px 0 8px; text-align:center;}
+  .eyebrow{display:inline-block; font-size:11px; font-weight:800; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--accent); background:var(--accent-soft); padding:6px 15px; border-radius:999px;}
+  h1{margin-top:20px; font-size:clamp(26px,5vw,36px); font-weight:800; letter-spacing:-.02em;}
+  .updated{margin-top:12px; color:var(--faint); font-size:13px;}
+
+  .summary{margin:34px 0 8px; background:var(--green-soft); border:1px solid rgba(46,158,119,.22);
+    border-radius:var(--radius); padding:22px 24px;}
+  .summary h2{font-size:15px; color:var(--green); margin-bottom:10px; display:flex; align-items:center; gap:8px;}
+  .summary ul{list-style:none; display:grid; gap:8px;}
+  .summary li{position:relative; padding-left:26px; font-size:14px; color:var(--ink);}
+  .summary li::before{content:"✓"; position:absolute; left:0; top:0; color:var(--green); font-weight:800;}
+
+  article{padding:22px 0 40px;}
+  section.item{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px 28px; margin-top:16px; box-shadow:var(--shadow);}
+  h2.sec{font-size:18px; font-weight:800; letter-spacing:-.01em; display:flex; align-items:baseline; gap:11px;}
+  h2.sec .n{font-size:13px; font-weight:800; color:var(--accent); font-variant-numeric:tabular-nums;}
+  section.item p{margin-top:12px; font-size:14.5px; color:#33465a;}
+  section.item p + p{margin-top:10px;}
+  section.item ul{margin:12px 0 0 4px; padding-left:20px;}
+  section.item li{font-size:14.5px; color:#33465a; margin-bottom:6px;}
+  strong{font-weight:700; color:var(--ink);}
+  a.link{color:var(--blue); text-decoration:none; border-bottom:1px solid rgba(47,111,184,.3);}
+  a.link:hover{color:var(--accent); border-bottom-color:rgba(232,97,60,.4);}
+  .note{margin-top:16px; font-size:12.5px; color:var(--faint); line-height:1.85;}
+
+  .contactbox{margin-top:16px; background:#faf8f4; border:1px dashed var(--line); border-radius:14px; padding:20px 24px;}
+  .contactbox b{display:block; font-size:14px; margin-bottom:4px;}
+  .contactbox a{color:var(--blue); text-decoration:none;}
+
+  footer{padding:44px 0 56px; text-align:center; color:var(--faint); font-size:12.5px; border-top:1px solid var(--line); margin-top:40px;}
+  footer a{color:var(--sub); text-decoration:none; margin:0 8px;}
+  footer a:hover{color:var(--accent);}
+</style>
+<style>
+  main h1{font-size:26px;line-height:1.5;margin:28px 0 12px} main h2{font-size:20px;margin:32px 0 10px}
+  main ul{padding-left:1.3em} main li{margin:4px 0} main a{color:var(--blue)} main p{margin:8px 0}
+  .note-s{color:var(--sub);font-size:14px;margin-top:28px}
+</style>
+<style>
+  main h3.q{font-size:16px;margin:18px 0 4px}
+  .upd{color:var(--faint);font-size:13px}
+  .lead{background:var(--green-soft);border:1px solid rgba(46,158,119,.22);border-radius:14px;padding:14px 18px;margin:14px 0}
+  table.t{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0} table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+  table.t th{background:#f4f1ea} table.nw th,table.nw td{white-space:nowrap;font-size:13.5px} .tw{overflow-x:auto}
+  details.ox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+  details.ox summary{cursor:pointer;list-style:none;font-size:15px} details.ox summary::-webkit-details-marker{display:none}
+  details.ox summary .no{color:var(--accent);font-weight:800;margin-right:6px}
+  details.ox summary .tap{display:block;margin-top:6px;color:var(--blue);font-size:13px}
+  details.ox[open] summary .tap{display:none}
+  details.ox .ans{margin-top:8px;font-size:14.5px;color:#33465a} details.ox .ans b.ok{color:var(--green)} details.ox .ans b.ng{color:var(--accent)}
+  .cta{display:block;text-align:center;background:var(--accent);color:#fff!important;text-decoration:none;border-radius:999px;padding:12px;margin:18px 0;font-weight:700}
+</style>
+<style>
+  main h1{font-size:24px} table.kv td{text-align:left;vertical-align:top;overflow-wrap:anywhere} table.kv td:first-child{font-weight:700;min-width:5.2em;word-break:keep-all;overflow-wrap:break-word} main ul li{overflow-wrap:anywhere} .crumb{font-size:12.5px;color:var(--sub);margin-top:16px} .crumb a{color:var(--sub)}
+  @media(max-width:520px){.wrap{padding:0 16px} .nav .inner{padding:12px 16px}}
+  main ol{padding-left:1.4em} main ol li{margin:5px 0;overflow-wrap:anywhere} main h3{font-size:16px;margin-top:14px} table.cp{width:100%} table.cp th,table.cp td{padding:6px 5px;font-size:13.5px;text-align:center} table.cp td:first-child{text-align:left;font-weight:700} table.w2 td:nth-child(2){text-align:left} table.w2 td:last-child,table.w2 td:first-child{white-space:nowrap} table.nw th,table.nw td:nth-child(n+2){white-space:nowrap} table.hyo td{text-align:left;line-height:1.45} .rs{font-family:ui-monospace,Consolas,monospace;font-size:18px;line-height:2;letter-spacing:.08em} .rs span{white-space:nowrap;margin-right:.5em}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Warakuku Lab", "item": "https://warakukulab.com/"}, {"@type": "ListItem", "position": 2, "name": "航空無線通信士 過去問アプリ", "item": "https://warakukulab.com/kouku"}, {"@type": "ListItem", "position": 3, "name": "電気通信術の採点と通話表", "item": "https://warakukulab.com/kouku-tsushinjutsu"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "航空無線通信士の電気通信術【送話と受話の採点基準】何字まちがえると落ちる?通話表つき", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "inLanguage": "ja", "author": {"@type": "Organization", "name": "Warakuku Lab", "url": "https://warakukulab.com/"}, "publisher": {"@type": "Organization", "name": "Warakuku Lab", "url": "https://warakukulab.com/"}, "mainEntityOfPage": "https://warakukulab.com/kouku-tsushinjutsu"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "電気通信術は何字まちがえると落ちますか?", "acceptedAnswer": {"@type": "Answer", "text": "誤字は1字3点の減点です。ほかに減点がなければ、6字(18点)までなら80点に届き、7字(21点)で届かなくなります。"}}, {"@type": "Question", "name": "送話が100点なら、受話は80点未満でもよいですか?", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。送話と受話のそれぞれで80点が要ります。"}}, {"@type": "Question", "name": "50字だけ送ればよいのですか?", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。規則では、1分間に50字の速さで約2分間です。合わせておよそ100字になります。"}}, {"@type": "Question", "name": "電気通信術の過去問は公開されていますか?", "acceptedAnswer": {"@type": "Answer", "text": "公開されていません。日本無線協会のホームページに載っている問題は、無線工学・法規・英語です。"}}]}]</script>
+</head>
+<body>
+<nav class="nav"><div class="inner"><a class="brand" href="/"><span class="mark">W</span><b>Warakuku Lab</b></a><a class="back" href="/kouku">航空無線通信士のアプリへ</a></div></nav>
+<main class="wrap">
+<p class="crumb"><a href="/">Warakuku Lab</a> › <a href="/kouku">航空無線通信士 過去問アプリ</a> › 電気通信術の採点と通話表</p>
+<h1>航空無線通信士の電気通信術【送話と受話の採点基準】何字まちがえると落ちる?通話表つき</h1>
+<p class="upd">航空無線通信士(航空通)の国家試験・実施団体の公表資料をもとに作成・2027年1月2日 更新</p>
+<!--body--><div class="lead"><b>結論</b>: 送話(読み上げる)と受話(聞いて書く)の<b>両方で80点</b>が要ります。どちらか片方だけでは不合格です。
+100点から引いていく採点で、誤字は1字3点。ほかに減点がなければ、<b>まちがいは6字まで</b>です。受話で聞き取れなかった字は、<b>空けておくと1字1点</b>の減点で済みます。</div>
+<h2>試験でする事</h2><div class="tw"><table class="t kv"><tr><th></th><th>する事</th></tr><tr><td>送話</td><td>紙に書かれたアルファベットを、「アルファ」「ブラボー」のような通話表の言葉にして、1字ずつ声で送る</td></tr><tr><td>受話</td><td>通話表の言葉で流れてくるアルファベットを聞いて、用紙に書く</td></tr><tr><td>文の中身</td><td>欧文暗語(意味のつながらない文字の並び)</td></tr><tr><td>速さ</td><td>1分間に50字の速さの欧文を、約2分間(合わせておよそ100字)</td></tr></table></div><p>日本無線協会の表には「50字 約2分」と書かれています。これは全部で50字という意味ではなく、1分に50字の速さです。無線従事者規則にそう書かれています。1字にかけられるのは1.2秒、5字で6秒です。</p>
+<h2>採点基準: 何をすると何点引かれる?</h2>
+<h3>送話</h3><div class="tw"><table class="t cp"><tr><th>まちがいの種類</th><th>減点</th></tr><tr><td>誤字・脱字・冗字</td><td>1字ごとに3点</td></tr><tr><td>不明瞭</td><td>1字ごとに1点</td></tr><tr><td>未送信</td><td>2字までごとに1点</td></tr><tr><td>訂正</td><td>3回までごとに1点</td></tr><tr><td>品位</td><td>15点以内</td></tr></table></div><h3>受話</h3><div class="tw"><table class="t cp"><tr><th>まちがいの種類</th><th>減点</th></tr><tr><td>誤字・冗字</td><td>1字ごとに3点</td></tr><tr><td>脱字・不明瞭</td><td>1字ごとに1点</td></tr><tr><td>抹消・訂正</td><td>3字までごとに1点</td></tr><tr><td>品位</td><td>15点以内</td></tr></table></div><p>冗字は余分に入れた字、脱字はぬけた字です。「品位」で何が見られるかは、協会の表に説明がありません。送話の調子や、受話の字の読みやすさとみられます(推測)。</p>
+<h3>点数の例</h3><div class="tw"><table class="t cp"><tr><th>例</th><th>減点</th><th>点</th><th>判定</th></tr><tr><td>送話で6字まちがえた</td><td>18点</td><td>82点</td><td><b>届く</b></td></tr><tr><td>送話で7字まちがえた</td><td>21点</td><td>79点</td><td>足りない</td></tr><tr><td>送話で最後の20字が残った</td><td>10点</td><td>90点</td><td><b>届く</b></td></tr><tr><td>受話で5字を書きまちがえた</td><td>15点</td><td>85点</td><td><b>届く</b></td></tr><tr><td>受話で10字が書けず空いた</td><td>10点</td><td>90点</td><td><b>届く</b></td></tr><tr><td>受話で4字まちがい、9字空いた</td><td>21点</td><td>79点</td><td>足りない</td></tr></table></div><p>品位の減点は入れていません。品位でも引かれると、まちがえられる字はその分だけ減ります。</p>
+<h3>送話と受話で、「ぬけた字」の重さが違う</h3>
+<p>送話で字を飛ばすと、誤字と同じ3点です。受話で書けなかった字は1点です。受話で迷った字を当てずっぽうで書くと、外れたときに3点引かれます。<b>自信がない字は空けて、次の字を聞く</b>ほうが傷が浅くなります。止まって考えると、そのあとの字も続けて落とします。</p>
+<h2>欧文通話表(AからZ)</h2>
+<p>試験で使うのは、無線局運用規則の別表第五号にある表です。「発音」は規則に載っている英語式の書き方、かなは当サイトが付けた読みの目安です。</p><div class="tw"><table class="t cp hyo"><tr><th>字</th><th>言葉</th><th>発音</th></tr><tr><td>A</td><td>ALFA<br>アルファ</td><td>AL FAH</td></tr><tr><td>B</td><td>BRAVO<br>ブラボー</td><td>BRAH VOH</td></tr><tr><td>C</td><td>CHARLIE<br>チャーリー</td><td>CHAR LEE<br>または SHAR LEE</td></tr><tr><td>D</td><td>DELTA<br>デルタ</td><td>DELL TAH</td></tr><tr><td>E</td><td>ECHO<br>エコー</td><td>ECK OH</td></tr><tr><td>F</td><td>FOXTROT<br>フォックストロット</td><td>FOKS TROT</td></tr><tr><td>G</td><td>GOLF<br>ゴルフ</td><td>GOLF</td></tr><tr><td>H</td><td>HOTEL<br>ホテル</td><td>HOH TELL</td></tr><tr><td>I</td><td>INDIA<br>インディア</td><td>IN DEE AH</td></tr><tr><td>J</td><td>JULIETT<br>ジュリエット</td><td>JEW LEE ETT</td></tr><tr><td>K</td><td>KILO<br>キロ</td><td>KEY LOH</td></tr><tr><td>L</td><td>LIMA<br>リマ</td><td>LEE MAH</td></tr><tr><td>M</td><td>MIKE<br>マイク</td><td>MIKE</td></tr><tr><td>N</td><td>NOVEMBER<br>ノベンバー</td><td>NO VEM BER</td></tr><tr><td>O</td><td>OSCAR<br>オスカー</td><td>OSS CAH</td></tr><tr><td>P</td><td>PAPA<br>パパ</td><td>PAH PAH</td></tr><tr><td>Q</td><td>QUEBEC<br>ケベック</td><td>KEH BECK</td></tr><tr><td>R</td><td>ROMEO<br>ロメオ</td><td>ROW ME OH</td></tr><tr><td>S</td><td>SIERRA<br>シエラ</td><td>SEE AIR RAH</td></tr><tr><td>T</td><td>TANGO<br>タンゴ</td><td>TANG GO</td></tr><tr><td>U</td><td>UNIFORM<br>ユニフォーム</td><td>YOU NEE FORM<br>または OO NEE FORM</td></tr><tr><td>V</td><td>VICTOR<br>ビクター</td><td>VIK TAH</td></tr><tr><td>W</td><td>WHISKEY<br>ウイスキー</td><td>WISS KEY</td></tr><tr><td>X</td><td>X-RAY<br>エックスレイ</td><td>ECKS RAY</td></tr><tr><td>Y</td><td>YANKEE<br>ヤンキー</td><td>YANG KEY</td></tr><tr><td>Z</td><td>ZULU<br>ズールー</td><td>ZOO LOO</td></tr></table></div><p>つづりは ALFA(PHではなくF)、JULIETT(Tが2つ)です。まちがえやすい組は、MとN(マイク・ノベンバー)、BとV(ブラボー・ビクター)です。</p>
+<h3>航空で使う数字の言い方</h3>
+<p>同じ表に、数字の言い方もあります。協会が公表している受話の書き方の例は、アルファベットだけです。数字は管制の言葉として法規や英語にも出てくるので、いっしょに覚えておくと役に立ちます。</p><div class="tw"><table class="t cp"><tr><th>数字</th><th>言葉</th><th>発音</th></tr><tr><td>0</td><td>ZERO</td><td>ZE-RO</td></tr><tr><td>1</td><td>ONE</td><td>WUN</td></tr><tr><td>2</td><td>TWO</td><td>TOO</td></tr><tr><td>3</td><td>THREE</td><td>TREE</td></tr><tr><td>4</td><td>FOUR</td><td>FOW-er</td></tr><tr><td>5</td><td>FIVE</td><td>FIFE</td></tr><tr><td>6</td><td>SIX</td><td>SIX</td></tr><tr><td>7</td><td>SEVEN</td><td>SEV-en</td></tr><tr><td>8</td><td>EIGHT</td><td>AIT</td></tr><tr><td>9</td><td>NINE</td><td>NIN-er</td></tr></table></div><h2>送話の順番</h2><ol><li>「始めます」と言う</li><li>「本文」と言う</li><li>本文を、通話表の言葉で1字ずつ送る</li><li>「おわり」と言う</li></ol><p>まちがえたら、「訂正」と言ってから、直したい字の2、3字前に戻って言い直します。たとえば K・D・R・T・V と送る途中で T をまちがえたら、「訂正」と言って、K か D から送り直します。訂正の減点は3回までごとに1点なので、<b>言い直したほうが、まちがえたままより軽く済みます</b>。</p>
+<h2>受話の用紙と筆記用具</h2><ul>
+<li>協会が出している書き方の例は、5字ずつに区切り、1行に4つ(20字)を左から右へ書く例です</li>
+<li>受話では、赤色でないボールペンや万年筆も使えます。ほかの3科目はHBかBの鉛筆かシャープペンシルです</li>
+<li>大文字で、ほかの字と見分けがつくように書きます。UとV、DとO、IとJは、急ぐと似てきます</li>
+</ul><h2>2分の練習用の文字(100字)</h2>
+<p>当サイトで作った、意味のない並びです。AからZが3回以上ずつ入っています。</p>
+<p class="rs"><span>JCRQZ</span> <span>QTVLG</span> <span>DPNTI</span> <span>NXOYF</span> <span>HMERY</span> <span>KYXAK</span> <span>VXGKL</span> <span>PUODO</span> <span>ADEIC</span> <span>QXFPE</span> <span>ZRWCM</span> <span>UDWQT</span> <span>ZEYBP</span> <span>SLNMS</span> <span>JHCRU</span> <span>FMUTB</span> <span>SJGFV</span> <span>BIKHV</span> <span>LZWHA</span> <span>IBSJN</span></p>
+<ul>
+<li>送話: 時計を見ながら声に出し、<b>2分で最後まで</b>届くかを見る。半分の50字で1分が目安です</li>
+<li>受話: 自分の声を録音して、次の日に聞きながら紙に書く。上の文字と1字ずつ比べて、3点と1点で採点する</li>
+<li>先に表を見ないで言えるようにする。字を見てから言葉が出るまでの時間が、そのまま遅れになります</li>
+</ul><h2>いつ・どこで受ける?</h2>
+<p>2027年2月期は、東京以外の試験地が<b>2月25日(木)の15:40から</b>、東京が<b>2月26日(金)の9:30か13:00から</b>です。東京の人は時刻を選べません。電気通信術と英語は、試験が始まったあとは試験室に入れません。1日の流れは<a href="/kouku-toujitsu">当日の時間割と持ち物</a>にまとめています。</p>
+<p>送話と受話のどちらが先か、1人ずつか何人か一緒かは、試験案内に書かれていません(2027年1月2日に確認)。</p>
+<h2>電気通信術が免除になる人</h2>
+<p>航空特殊無線技士の資格を持っている人は、申請すると電気通信術が免除されます。前に航空無線通信士の電気通信術で合格点を取った人も、3年以内なら免除です。くわしくは<a href="/kouku-menjo">科目合格と科目免除</a>にあります。</p>
+<p>当サイトのアプリに、電気通信術の練習は入っていません。欧文通話表は、法規の要点に載せています。</p>
+<h2>無料で解ける過去問</h2>
+<p>このサイトで、過去問の問題文・正答・解説を1問ずつ読めます。答えは押すまで開かないので、先に自分で解けます。</p>
+<ul>
+<li><a href="/kouku-kakomon-r0802-hoki">航空無線通信士 令和8年2月期 法規 解答と解説(全20問)</a></li>
+</ul>
+<a class="cta" href="https://warakukulab.com/kouku?s=site_tsushinjutsu">過去問と要点をスマホで: 航空無線通信士 過去問アプリ</a>
+<h2>よくある質問</h2><h3 class="q">Q. 電気通信術は何字まちがえると落ちますか?</h3><p>A. 誤字は1字3点の減点です。ほかに減点がなければ、6字(18点)までなら80点に届き、7字(21点)で届かなくなります。</p><h3 class="q">Q. 送話が100点なら、受話は80点未満でもよいですか?</h3><p>A. いいえ。送話と受話のそれぞれで80点が要ります。</p><h3 class="q">Q. 50字だけ送ればよいのですか?</h3><p>A. いいえ。規則では、1分間に50字の速さで約2分間です。合わせておよそ100字になります。</p><h3 class="q">Q. 電気通信術の過去問は公開されていますか?</h3><p>A. 公開されていません。日本無線協会のホームページに載っている問題は、無線工学・法規・英語です。</p>
+<!--/body--><h2>この記事の根拠</h2>
+<ul>
+<li><a href="https://www.nichimu.or.jp/vc-files/denpa/pdf/h04.pdf">表4 電気通信術の採点基準(PDF・日本無線協会)</a>(2027年1月2日に確認)</li>
+<li><a href="https://laws.e-gov.go.jp/law/325M50080000017">無線局運用規則 別表第五号(e-Gov 法令検索)</a>(2027年1月2日に確認)</li>
+<li><a href="https://www.nichimu.or.jp/kshiken/">国家試験 受験案内(日本無線協会)</a>(2027年1月2日に確認)</li>
+<li><a href="https://www.nichimu.or.jp/vc-files/kshiken/pdf/R81001_4kai-ku.pdf">令和8年度 航空無線通信士 国家試験案内(PDF・日本無線協会)</a>(2027年1月2日に確認)</li>
+<li><a href="https://laws.e-gov.go.jp/law/402M50001000018">無線従事者規則(e-Gov 法令検索)</a>(2027年1月2日に確認)</li>
+<li><a href="https://www.nichimu.or.jp/vc-files/denpa/pdf/h02.pdf">表2 国家試験の合格基準(PDF・日本無線協会)</a>(2027年1月2日に確認)</li>
+<li><a href="https://www.nichimu.or.jp/vc-files/denpa/pdf/h03.pdf">表3 電気通信術の試験方法(PDF・日本無線協会)</a>(2027年1月2日に確認)</li>
+<li><a href="https://www.nichimu.or.jp/vc-files/kshiken/pdf/05faq0203-4.pdf">欧文受話の書き方の一例(PDF・日本無線協会)</a>(2027年1月2日に確認)</li>
+<li><a href="https://www.nichimu.or.jp/kshiken/jyukenchui/index.html">受験における注意(日本無線協会)</a>(2027年1月2日に確認)</li>
+</ul>
+<p class="note-s">日程や手続きは変わることがあります。受験される方は、必ず実施団体の最新の案内を確認してください。</p>
+<h2>ほかのページ</h2>
+<ul>
+<li><a href="/kouku-shiken">航空無線通信士の試験日</a></li>
+<li><a href="/kouku-goukaku">航空無線通信士の合格率</a></li>
+<li><a href="/kouku-nanido">航空無線通信士の難易度</a></li>
+<li><a href="/kouku-eigo">英語(筆記と会話)の配点と足切り</a></li>
+<li><a href="/kouku-menjo">科目合格の期限・科目免除・航空特との違い</a></li>
+<li><a href="/kouku-happyou">解答の公表・自己採点・合格発表</a></li>
+<li><a href="/kouku-toujitsu">試験当日の時間割と持ち物</a></li>
+<li><a href="/kouku-app-hikaku">航空無線通信士のアプリの比べ方</a></li>
+<li><a href="/kouku-kakomon">航空無線通信士 過去問の解答と解説の一覧</a></li>
+<li><a href="/kouku">航空無線通信士 過去問アプリ(iPhone・Android)</a></li>
+</ul>
+<p class="note-s">※当サイトは、試験を実施する公益財団法人日本無線協会・総務省とは関係のない、非公式の学習教材です。</p>
+</main>
+<footer style="text-align:center;padding:40px 0;color:var(--sub);font-size:13px">© 2026 Warakuku Lab</footer>
+</body></html>
