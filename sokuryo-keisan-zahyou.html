@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>測量士補 方向角・座標・基線ベクトルの計算の解き方｜Warakuku Lab</title>
+<meta name="description" content="測量士補の方向角・座標・基線ベクトル・セミ・ダイナミック補正の計算を、図と例題で解説。90°を超える方向角の符号、角のつなぎ方、斜距離の出し方、元期と今期の直し方、過去問の番号。">
+<link rel="canonical" href="https://warakukulab.com/sokuryo-keisan-zahyou">
+<meta property="og:type" content="article">
+<meta property="og:title" content="測量士補 方向角・座標・基線ベクトルの計算の解き方">
+<meta property="og:description" content="測量士補の方向角・座標・基線ベクトル・セミ・ダイナミック補正の計算を、図と例題で解説。90°を超える方向角の符号、角のつなぎ方、斜距離の出し方、元期と今期の直し方、過去問の番号。">
+<meta property="og:url" content="https://warakukulab.com/sokuryo-keisan-zahyou">
+<meta property="og:image" content="https://warakukulab.com/ogp.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fbfaf7">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "数学と違って、X に cos を使うのはなぜ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "方向角を北(X 軸)から測るからです。角の「となりの辺」が X なので cos、「向かいの辺」が Y なので sin になります。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "√220000 のような大きな数は、どう引く?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "0 を4つ外に出すと 100 になります。√220000 = √22 × 100 です。表で √22 を引いて、小数点を右へ2つ動かします。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "基線ベクトルの X・Y は、北・東と同じ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "違います。基線ベクトルの X・Y・Z は、地球の重心を原点にした3本の軸の向きです。計算は足し引きと2乗だけなので、軸の向きは考えなくて大丈夫です。"
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "トップ",
+   "item": "https://warakukulab.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "測量士補",
+   "item": "https://warakukulab.com/sokuryo"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "計算問題の解き方",
+   "item": "https://warakukulab.com/sokuryo-keisan"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "方向角・座標・基線ベクトル",
+   "item": "https://warakukulab.com/sokuryo-keisan-zahyou"
+  }
+ ]
+}
+</script>
+<style>
+  :root{ --ink:#1b2a38; --sub:#5c6f80; --faint:#94a3b1; --bg:#fbfaf7; --card:#fff; --line:#eae5dc; --accent:#2a8f8a; }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.85; font-size:16px; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:620px; margin:0 auto; padding:36px max(16px, env(safe-area-inset-right)) 56px max(16px, env(safe-area-inset-left));}
+  h1{font-size:21px; line-height:1.45; font-weight:800;}
+  h2{font-size:17px; margin-top:30px; line-height:1.5;}
+  .sub{color:var(--sub); font-size:13px; margin-top:4px;}
+  .lead{margin-top:14px; font-size:15px;}
+  .box{margin-top:14px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px; font-size:14.5px; color:#33465a;}
+  .box b{color:var(--ink);}
+  ol.pt{margin-top:10px; padding-left:1.3em; font-size:14.5px; color:#33465a;}
+  ol.pt li{margin:8px 0;} ol.pt b{color:var(--ink); display:block;}
+  .app{margin-top:14px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 16px 14px;}
+  .app.me{border-color:var(--accent);}
+  .hd{display:flex; gap:12px; align-items:center;}
+  .hd img{width:56px; height:56px; border-radius:13px; flex:none; border:1px solid var(--line);}
+  .hd b{font-size:15px; line-height:1.45; display:block;}
+  .hd span{font-size:12.5px; color:var(--sub);}
+  .tag{display:inline-block; font-size:11.5px; border:1px solid var(--accent); color:var(--accent); border-radius:99px; padding:0 8px; margin-top:2px;}
+  dl{margin-top:10px; font-size:13.5px; display:grid; grid-template-columns:7.2em 1fr; gap:3px 10px; color:#33465a;}
+  dt{color:var(--sub);} dd{min-width:0; overflow-wrap:anywhere;}
+  .src{font-size:12px; margin-top:8px;} .src a{color:var(--sub);}
+  .faq h3{font-size:15px; margin-top:16px; line-height:1.6;} .faq p{font-size:14.5px; color:#33465a; margin-top:2px;}
+  .btn{display:block; margin-top:16px; text-align:center; background:var(--ink); color:#fff; text-decoration:none; font-weight:700; font-size:15px; padding:13px 18px; border-radius:999px;}
+  .note{margin-top:26px; font-size:12px; color:var(--faint); line-height:1.8;} .note a{color:var(--sub);}
+  .zus{display:flex; gap:12px; overflow-x:auto; margin-top:16px; padding-bottom:8px; -webkit-overflow-scrolling:touch; scroll-snap-type:x mandatory;}
+  .zus figure{margin:0; flex:none; width:min(300px, 82vw); scroll-snap-align:start;}
+  .zus img{display:block; width:100%; height:auto; border-radius:14px; border:1px solid var(--line); background:#fff;}
+  .zus figcaption, .shot1 figcaption{font-size:12.5px; color:var(--sub); margin-top:5px; line-height:1.55;}
+  .zuhint{font-size:12px; color:var(--faint); margin-top:2px;}
+  .feat{list-style:none; display:flex; flex-wrap:wrap; gap:6px; margin:14px 0 0; padding:0;}
+  .feat li{display:flex; align-items:center; gap:5px; font-size:12.5px; line-height:1.3; color:#2b3d4f; background:#eef3f6; border:1px solid #dbe4ea; border-radius:999px; padding:4px 10px 4px 7px;}
+  .feat svg{width:16px; height:16px; fill:none; stroke:#3d6478; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none;}
+  .hero2{display:flex; gap:14px; align-items:center;}
+  .hero2 .appic{width:72px; height:72px; border-radius:17px; border:1px solid var(--line); flex:none;}
+  .crumb{font-size:12.5px; color:var(--sub); margin-bottom:10px;} .crumb a{color:var(--sub);} .lead + .lead{margin-top:8px;}
+  h3.k{font-size:15.5px; margin-top:22px; line-height:1.55;} p.t{font-size:14.5px; margin-top:8px; color:#33465a;} p.t b{color:var(--ink);}
+  .zu{margin-top:12px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 8px 8px;} .zu svg{display:block; width:100%; height:auto;} .zu figcaption{font-size:12.5px; color:var(--sub); text-align:center; line-height:1.6;}
+  .siki{margin-top:10px; background:#eef7f6; border:1px solid #cfe6e3; border-radius:12px; padding:10px 14px; font-size:15px; font-weight:700; line-height:1.9;} .siki small{font-weight:500; color:var(--sub); font-size:12.5px;}
+  ol.st{list-style:none; margin-top:8px; counter-reset:s;} ol.st li{counter-increment:s; position:relative; padding:7px 0 7px 32px; font-size:14.5px; line-height:1.75; border-bottom:1px dashed var(--line);} ol.st li:last-child{border-bottom:0;}
+  ol.st li::before{content:counter(s); position:absolute; left:0; top:9px; width:22px; height:22px; border-radius:50%; background:var(--accent); color:#fff; font-size:12.5px; font-weight:700; text-align:center; line-height:22px;}
+  .rei{margin-top:12px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px;} .rei > b{font-size:13px; color:var(--accent);} .rei p{font-size:14.5px; margin-top:4px;}
+  details{margin-top:10px; background:rgba(0,0,0,.035); border-radius:10px; padding:8px 12px;} summary{cursor:pointer; font-weight:700; font-size:14.5px;} .ken{font-size:13.5px; color:#33465a; margin-top:6px; line-height:1.8;} .kotae{font-size:15.5px; margin-top:8px;}
+  ul.ng{list-style:none; margin-top:8px;} ul.ng li{font-size:14.5px; line-height:1.75; padding:7px 0; border-bottom:1px dashed var(--line);} ul.ng li:last-child{border-bottom:0;} ul.ng s{text-decoration:none; color:#a4472f;} ul.ng b{color:#1f6f6b;}
+  .tw{overflow-x:auto; margin-top:12px; border:1px solid var(--line); border-radius:12px; background:var(--card);} table{border-collapse:collapse; width:100%; font-size:13.5px; line-height:1.6;} th,td{padding:7px 9px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line);} tr:last-child td{border-bottom:0;} th{background:#f1eee7; white-space:nowrap;} td.c,th.c{text-align:center; white-space:nowrap;} table a{color:var(--ink);} td.hi{background:#dff0ee; font-weight:700;}
+  p.t a{color:var(--accent);} ul.ln{list-style:none; margin-top:8px;} ul.ln li{font-size:14.5px; padding:5px 0;} ul.ln a{color:var(--ink);} .btn small{display:block; font-weight:500; font-size:12px; opacity:.8;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb" aria-label="現在地"><a href="/">トップ</a> › <a href="/sokuryo">測量士補</a> › <a href="/sokuryo-keisan">計算問題の解き方</a> › 方向角・座標・基線ベクトル</nav>
+<h1>測量士補 方向角・座標・基線ベクトルの計算の解き方</h1>
+<p class="lead">測量士補試験の方向角・座標・基線ベクトルの計算を、4つの型に分けました。型ごとに、式・例題・検算を載せています。</p>
+<div class="box"><b>結論</b><br>方向角・座標・基線ベクトルの計算は、令和4〜8年で<b>7問</b>。型は4つで、<b>基線ベクトル</b>がいちばん多く3問です。どれも、<b>向き(符号)を先に決めてから</b>足し引きします。</div>
+<h2>方向角とは?</h2>
+<p class="t"><b>方向角</b>は、<b>北(X 軸)を 0° として、右回り</b>に測った向きです。東が 90°、南が 180°、西が 270° です。</p>
+<h2>型1: 方向角と距離から座標を出す</h2>
+<figure class="zu"><svg viewBox="0 0 340 236" role="img" aria-label="方向角128度の向きへ進むと、南と東へ動く図。Xは北がプラス、Yは東がプラス" xmlns="http://www.w3.org/2000/svg"><line x1="110.0" y1="214.0" x2="110.0" y2="14.0" stroke="#5c6f80" stroke-width="1.8" stroke-linecap="round"/><polygon points="110.0,14.0 114.1,23.1 105.9,23.1" fill="#5c6f80" stroke="#5c6f80" stroke-width="1" stroke-linejoin="round"/><line x1="24.0" y1="90.0" x2="322.0" y2="90.0" stroke="#5c6f80" stroke-width="1.8" stroke-linecap="round"/><polygon points="322.0,90.0 312.9,94.1 312.9,85.9" fill="#5c6f80" stroke="#5c6f80" stroke-width="1" stroke-linejoin="round"/><line x1="110.0" y1="90.0" x2="110.0" y2="182.3" stroke="#3f72af" stroke-width="4" stroke-linecap="round"/><line x1="110.0" y1="182.3" x2="228.2" y2="182.3" stroke="#2a8f8a" stroke-width="4" stroke-linecap="round"/><polyline points="110.0,50.0 112.2,50.1 114.5,50.2 116.7,50.6 118.9,51.0 121.0,51.5 123.2,52.2 125.2,53.0 127.3,53.9 129.3,54.9 131.2,56.1 133.1,57.3 134.8,58.7 136.6,60.1 138.2,61.6 139.7,63.2 141.2,64.9 142.5,66.7 143.8,68.6 144.9,70.5 146.0,72.5 146.9,74.5 147.7,76.6 148.4,78.7 148.9,80.9 149.4,83.1 149.7,85.3 149.9,87.5 150.0,89.7 150.0,92.0 149.8,94.2 149.5,96.4 149.1,98.6 148.5,100.8 147.9,102.9 147.1,105.0 146.2,107.0 145.2,109.0 144.1,111.0 142.8,112.8 141.5,114.6" fill="none" stroke="#c2553b" stroke-width="2.5" stroke-linejoin="round"/><line x1="110.0" y1="90.0" x2="223.5" y2="178.7" stroke="#1b2a38" stroke-width="3" stroke-linecap="round"/><polygon points="223.5,178.7 213.8,176.2 218.8,169.8" fill="#1b2a38" stroke="#1b2a38" stroke-width="1" stroke-linejoin="round"/><circle cx="110.0" cy="90.0" r="5" fill="#1b2a38"/><circle cx="228.2" cy="182.3" r="5" fill="#1b2a38"/><text x="110.0" y="12.0" fill="#5c6f80" font-size="12" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">X(北)</text><text x="322.0" y="82.0" fill="#5c6f80" font-size="12" text-anchor="end" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">Y(東)</text><text x="156.0" y="66.0" fill="#c2553b" font-size="13" text-anchor="start" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">方向角 128°</text><text x="98.0" y="84.0" fill="#1b2a38" font-size="14" text-anchor="end" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">A</text><text x="240.2" y="187.3" fill="#1b2a38" font-size="14" text-anchor="start" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">B</text><text x="102.0" y="142.0" fill="#3f72af" font-size="13" text-anchor="end" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">南へ</text><text x="170.0" y="202.3" fill="#2a8f8a" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">東へ</text><text x="188.0" y="124.0" fill="#1b2a38" font-size="13" text-anchor="start" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">距離</text></svg><figcaption>数学のグラフと違い、縦が X・横が Y</figcaption></figure>
+<div class="siki">X の動き = 距離 × cos(方向角)<br>Y の動き = 距離 × sin(方向角)</div>
+<p class="t">関数表は 0〜90° だけなので、90° を超えたら直して引き、符号を付けます。</p>
+<div class="tw"><table><tr><th>方向角</th><th>表を引く角</th><th class=c>X</th><th class=c>Y</th></tr><tr><td>0〜90°</td><td>そのまま</td><td class=c>+</td><td class=c>+</td></tr><tr><td>90〜180°</td><td>180 − 方向角</td><td class=c>−</td><td class=c>+</td></tr><tr><td>180〜270°</td><td>方向角 − 180</td><td class=c>−</td><td class=c>−</td></tr><tr><td>270〜360°</td><td>360 − 方向角</td><td class=c>+</td><td class=c>−</td></tr></table></div>
+<div class="rei"><b>例題(数値は当サイトで作成)</b><p>点 A の座標は X = +350.00 m、Y = −420.00 m。点 B は、A から方向角 128°、距離 600.00 m の所にある。B の座標は何 m か。</p><details><summary>解き方と答えを見る</summary><ol class="st"><li>90°〜180° なので<b>南東</b>へ進む → X は減り、Y は増える</li><li>表を引く角 = 180 − 128 = <b>52°</b>。cos 52° = 0.61566、sin 52° = 0.78801</li><li>X の動き = −(600 × 0.61566) = <b>−369.40 m</b></li><li>Y の動き = +(600 × 0.78801) = <b>+472.81 m</b></li><li>X = 350.00 − 369.40 = <b>−19.40</b>、Y = −420.00 + 472.81 = <b>+52.81</b></li></ol><p class="kotae">答え: <b>X = −19.40 m、Y = +52.81 m</b></p><p class="ken">検算: 動いた分を2乗して足すと、距離の2乗になる。369.40² + 472.81² ≒ 360,006 で、600² = 360,000 とほぼ同じ。</p></details></div>
+<h2>型2: 観測した角をつないで方向角を出す</h2>
+<div class="siki">最初の線 = 既知の方向角 + 観測した角<br>次の線 = 前の方向角 + 180° + 観測した角<br><small>360° を超えたら 360° を引く</small></div>
+<div class="rei"><b>例題(数値は当サイトで作成)</b><p>既知点 C から既知点 B への方向角は 205°40′30″。C で B から右回りに新点1まで測った角①は 72°15′50″、新点1で C から右回りに新点2まで測った角②は 148°20′10″ だった。新点1から新点2への方向角はいくらか。</p><figure class="zu"><svg viewBox="0 0 340 216" role="img" aria-label="既知点Cから既知点Bの向きをもとに、右回りに角を足して新点1、新点2への方向角を出す図" xmlns="http://www.w3.org/2000/svg"><line x1="272.0" y1="92.0" x2="272.0" y2="22.0" stroke="#5c6f80" stroke-width="1.8" stroke-linecap="round"/><polygon points="272.0,22.0 276.1,31.1 267.9,31.1" fill="#5c6f80" stroke="#5c6f80" stroke-width="1" stroke-linejoin="round"/><line x1="272.0" y1="92.0" x2="232.1" y2="174.9" stroke="#1b2a38" stroke-width="2.5" stroke-linecap="round"/><line x1="272.0" y1="92.0" x2="151.2" y2="75.1" stroke="#3f72af" stroke-width="3" stroke-linecap="round"/><polygon points="151.2,75.1 160.8,72.4 159.6,80.4" fill="#3f72af" stroke="#3f72af" stroke-width="1" stroke-linejoin="round"/><line x1="145.2" y1="74.3" x2="55.5" y2="113.8" stroke="#2a8f8a" stroke-width="3" stroke-linecap="round"/><polygon points="55.5,113.8 62.2,106.3 65.5,113.8" fill="#2a8f8a" stroke="#2a8f8a" stroke-width="1" stroke-linejoin="round"/><polyline points="257.3,122.6 256.3,122.2 255.4,121.7 254.4,121.1 253.5,120.5 252.6,120.0 251.8,119.3 250.9,118.7 250.1,118.0 249.3,117.3 248.5,116.6 247.7,115.8 247.0,115.0 246.3,114.2 245.6,113.4 244.9,112.6 244.3,111.7 243.7,110.8 243.1,109.9 242.6,109.0 242.0,108.1 241.5,107.1 241.1,106.1 240.7,105.2 240.3,104.2 239.9,103.2 239.5,102.1 239.2,101.1 239.0,100.1 238.7,99.0 238.5,98.0 238.4,96.9 238.2,95.9 238.1,94.8 238.0,93.7 238.0,92.6 238.0,91.6 238.0,90.5 238.1,89.4 238.2,88.4 238.3,87.3" fill="none" stroke="#c2553b" stroke-width="3" stroke-linejoin="round"/><polyline points="174.9,78.5 174.6,80.4 174.2,82.3 173.6,84.1 172.9,85.9 172.1,87.7 171.2,89.4 170.1,91.1 169.0,92.6 167.8,94.1 166.4,95.5 165.0,96.9 163.5,98.1 161.9,99.2 160.3,100.3 158.6,101.2 156.8,102.0 155.0,102.7 153.1,103.3 151.3,103.7 149.3,104.0 147.4,104.2 145.5,104.3 143.5,104.3 141.6,104.1 139.7,103.8 137.8,103.4 135.9,102.8 134.1,102.2 132.3,101.4 130.6,100.5 128.9,99.5 127.3,98.4 125.8,97.2 124.4,95.9 123.0,94.5 121.8,93.0 120.6,91.5 119.6,89.8 118.6,88.1 117.8,86.4" fill="none" stroke="#c2553b" stroke-width="3" stroke-linejoin="round"/><circle cx="272.0" cy="92.0" r="5" fill="#1b2a38"/><circle cx="232.1" cy="174.9" r="5" fill="#1b2a38"/><circle cx="145.2" cy="74.3" r="5" fill="#1b2a38"/><circle cx="50.0" cy="116.2" r="5" fill="#1b2a38"/><text x="272.0" y="16.0" fill="#5c6f80" font-size="12" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">北(X)</text><text x="286.0" y="98.0" fill="#1b2a38" font-size="14" text-anchor="start" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">C</text><text x="242.1" y="188.9" fill="#1b2a38" font-size="14" text-anchor="start" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">B</text><text x="145.2" y="62.3" fill="#3f72af" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">新点1</text><text x="50.0" y="138.2" fill="#2a8f8a" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">新点2</text><text x="226.0" y="138.0" fill="#c2553b" font-size="13" text-anchor="end" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">角①</text><text x="151.2" y="124.3" fill="#c2553b" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">角②</text></svg><figcaption>赤 = 観測した角。後ろの点の向きから右回り</figcaption></figure><details><summary>解き方と答えを見る</summary><ol class="st"><li>C → 新点1 = 205°40′30″ + 72°15′50″ = <b>277°56′20″</b></li><li>新点1から C をふり返る向き = 277°56′20″ + 180° = 457°56′20″</li><li>角②を足す: 457°56′20″ + 148°20′10″ = 606°16′30″</li><li>360° を引く: <b>246°16′30″</b></li></ol><p class="kotae">答え: <b>246°16′30″</b></p><p class="ken">検算: ふり返らずに、277°56′20″ −(180° − 148°20′10″)= 277°56′20″ − 31°39′50″ = 246°16′30″ でも同じ。</p></details></div>
+<h2>型3: 基線ベクトル(GNSS)</h2>
+<p class="t"><b>基線ベクトル</b>は、2点の差を (ΔX, ΔY, ΔZ) の3つの数で表したものです。</p>
+<div class="siki">逆向き = 符号を3つとも変える<br>斜距離 = √(ΔX² + ΔY² + ΔZ²)</div>
+<div class="rei"><b>例題(数値は当サイトで作成)</b><p>GNSS 測量で、下の表の基線ベクトルを得た。A から C までの斜距離は何 m か。</p><div class="tw"><table><tr><th>区間</th><th class=c>ΔX(m)</th><th class=c>ΔY(m)</th><th class=c>ΔZ(m)</th></tr><tr><td>A → B</td><td class=c>+180</td><td class=c>−260</td><td class=c>+90</td></tr><tr><td>C → B</td><td class=c>−120</td><td class=c>+40</td><td class=c>−110</td></tr></table></div><figure class="zu"><svg viewBox="0 0 340 176" role="img" aria-label="基線ベクトルの三角形。AからBへの矢印と、CからBへの矢印を使って、AからCへの矢印を求める" xmlns="http://www.w3.org/2000/svg"><line x1="44.0" y1="128.0" x2="170.4" y2="34.2" stroke="#3f72af" stroke-width="3" stroke-linecap="round"/><polygon points="170.4,34.2 165.5,42.9 160.6,36.3" fill="#3f72af" stroke="#3f72af" stroke-width="1" stroke-linejoin="round"/><line x1="298.0" y1="138.0" x2="181.2" y2="34.6" stroke="#2a8f8a" stroke-width="3" stroke-linecap="round"/><polygon points="181.2,34.6 190.8,37.6 185.4,43.7" fill="#2a8f8a" stroke="#2a8f8a" stroke-width="1" stroke-linejoin="round"/><line x1="44.0" y1="128.0" x2="291.0" y2="137.7" stroke="#c2553b" stroke-width="3.5" stroke-linecap="round"/><polygon points="291.0,137.7 281.7,141.4 282.0,133.3" fill="#c2553b" stroke="#c2553b" stroke-width="1" stroke-linejoin="round"/><circle cx="44.0" cy="128.0" r="5" fill="#1b2a38"/><circle cx="176.0" cy="30.0" r="5" fill="#1b2a38"/><circle cx="298.0" cy="138.0" r="5" fill="#1b2a38"/><text x="30.0" y="134.0" fill="#1b2a38" font-size="15" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">A</text><text x="176.0" y="20.0" fill="#1b2a38" font-size="15" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">B</text><text x="314.0" y="144.0" fill="#1b2a38" font-size="15" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">C</text><text x="98.0" y="70.0" fill="#3f72af" font-size="13" text-anchor="end" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">A → B</text><text x="250.0" y="74.0" fill="#2a8f8a" font-size="13" text-anchor="start" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">C → B</text><text x="170.0" y="158.0" fill="#c2553b" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">A → C を求める</text></svg><figcaption>C → B は逆向きなので、符号を全部変えて使う</figcaption></figure><details><summary>解き方と答えを見る</summary><ol class="st"><li>A → C =(A → B)−(C → B)を、成分ごとに計算する</li><li>ΔX: 180 −(−120)= <b>+300</b>、ΔY: −260 − 40 = <b>−300</b>、ΔZ: 90 −(−110)= <b>+200</b></li><li>2乗して足す: 90000 + 90000 + 40000 = <b>220000</b></li><li>√220000 = √22 × 100 = 4.69042 × 100 = <b>469.042 m</b></li></ol><p class="kotae">答え: <b>469.042 m</b></p><p class="ken">検算: A → C に C → B を足すと、A → B に戻る。300 − 120 = 180、−300 + 40 = −260、200 − 110 = 90。</p></details></div>
+<p class="t">A → B と A → C の表から B → C を求める問題なら、<b>(A → C)−(A → B)</b>です。どちらも、矢印をつないだ図をかくと迷いません。</p>
+<h2>型4: セミ・ダイナミック補正</h2>
+<p class="t">地面は少しずつ動くので、昔の座標(<b>元期</b>)と測った時の座標(<b>今期</b>)を行き来させる計算です。</p>
+<figure class="zu"><svg viewBox="0 0 340 200" role="img" aria-label="元期と今期の行き来の図。既知点を今期に直し、基線ベクトルを足し、新点を元期に戻す" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="128" width="106" height="40" fill="#fff" stroke="#3f72af" rx="3"/><text x="65.0" y="153.0" fill="#3f72af" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">A の元期</text><rect x="12" y="28" width="106" height="40" fill="#fff" stroke="#c2553b" rx="3"/><text x="65.0" y="53.0" fill="#c2553b" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">A の今期</text><rect x="222" y="28" width="106" height="40" fill="#fff" stroke="#c2553b" rx="3"/><text x="275.0" y="53.0" fill="#c2553b" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">新点の今期</text><rect x="222" y="128" width="106" height="40" fill="#fff" stroke="#3f72af" rx="3"/><text x="275.0" y="153.0" fill="#3f72af" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">新点の元期</text><line x1="65.0" y1="126.0" x2="65.0" y2="70.0" stroke="#1b2a38" stroke-width="3" stroke-linecap="round"/><polygon points="65.0,70.0 69.1,79.1 60.9,79.1" fill="#1b2a38" stroke="#1b2a38" stroke-width="1" stroke-linejoin="round"/><line x1="120.0" y1="48.0" x2="220.0" y2="48.0" stroke="#1b2a38" stroke-width="3" stroke-linecap="round"/><polygon points="220.0,48.0 210.9,52.1 210.9,43.9" fill="#1b2a38" stroke="#1b2a38" stroke-width="1" stroke-linejoin="round"/><line x1="275.0" y1="70.0" x2="275.0" y2="126.0" stroke="#1b2a38" stroke-width="3" stroke-linecap="round"/><polygon points="275.0,126.0 270.9,116.9 279.1,116.9" fill="#1b2a38" stroke="#1b2a38" stroke-width="1" stroke-linejoin="round"/><text x="74.0" y="104.0" fill="#1b2a38" font-size="12" text-anchor="start" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">+ A の補正量</text><text x="170.0" y="38.0" fill="#1b2a38" font-size="12" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">+ 基線</text><text x="266.0" y="104.0" fill="#1b2a38" font-size="12" text-anchor="end" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">− 新点の補正量</text><text x="170.0" y="190.0" fill="#5c6f80" font-size="12" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">元期 = 成果表の座標、今期 = 測った時の座標</text></svg><figcaption>上り(元期 → 今期)は足す、下り(今期 → 元期)は引く</figcaption></figure>
+<div class="rei"><b>例題(数値は当サイトで作成)</b><p>既知点 A の元期の Y 座標は +12,000.000 m、A の補正量(元期 → 今期)は −0.030 m。今期に測った A から新点への基線ベクトルの Y 成分は +3,500.020 m、新点の補正量は +0.015 m だった。新点の元期の Y 座標は何 m か。</p><details><summary>解き方と答えを見る</summary><ol class="st"><li>A の今期 = 12,000.000 +(−0.030)= <b>11,999.970</b></li><li>新点の今期 = 11,999.970 + 3,500.020 = <b>15,499.990</b></li><li>新点の元期 = 15,499.990 − 0.015 = <b>15,499.975</b></li></ol><p class="kotae">答え: <b>+15,499.975 m</b></p><p class="ken">検算: まとめて計算しても同じ。補正のぶんは −0.030 − 0.015 = −0.045。12,000.000 + 3,500.020 − 0.045 = 15,499.975 m。</p></details></div>
+<h2>まちがえやすい所</h2>
+<ul class="ng"><li><s>× X を横、Y を縦にとる</s><br><b>○ X は北(縦)、Y は東(横)</b></li><li><s>× X に sin をかける</s><br><b>○ X は cos、Y は sin</b></li><li><s>× 矢印の向きを見ずに足す</s><br><b>○ C → B を逆にたどるなら、符号を3つとも変える</b></li><li><s>× 今期から元期に戻すのに、補正量を足す</s><br><b>○ 戻すときは引く。使うのは新点の補正量</b></li></ul>
+<h2>同じ型の過去問</h2>
+<div class="tw"><table><tr><th>型</th><th>この型の過去問</th></tr><tr><td>型1 座標</td><td>令和6年 No.6</td></tr><tr><td>型2 方向角をつなぐ</td><td>令和7年 No.7</td></tr><tr><td>型3 基線ベクトル</td><td>令和4年 No.9<br>令和5年 No.9<br><a href="/sokuryo-kakomon-r08-zenmon#q9">令和8年 No.9</a></td></tr><tr><td>型4 セミ・ダイナミック補正</td><td>令和6年 No.8<br>令和7年 No.9</td></tr></table></div><p class="t">番号の下線は、問題と解説を載せたページへのリンクです。ほかの問題と正答は、<a href="https://www.gsi.go.jp/LAW/SHIKEN/past.html">国土地理院のページ</a>にあります。</p>
+<div class="faq"><h2>よくある質問</h2><h3>数学と違って、X に cos を使うのはなぜ?</h3><p>方向角を北(X 軸)から測るからです。角の「となりの辺」が X なので cos、「向かいの辺」が Y なので sin になります。</p><h3>√220000 のような大きな数は、どう引く?</h3><p>0 を4つ外に出すと 100 になります。√220000 = √22 × 100 です。表で √22 を引いて、小数点を右へ2つ動かします。</p><h3>基線ベクトルの X・Y は、北・東と同じ?</h3><p>違います。基線ベクトルの X・Y・Z は、地球の重心を原点にした3本の軸の向きです。計算は足し引きと2乗だけなので、軸の向きは考えなくて大丈夫です。</p></div>
+<h2>図と一問一答で練習するなら</h2><p class="t">アプリでは、方向角・座標・基線ベクトルの計算を、図の要点と、途中の式を1行ずつ書いた解説で練習できます。</p><a class="btn" href="https://warakukulab.com/sokuryo?s=keisan_zahyou">測量士補 過去問アプリ 2027<small>iPhone・Android</small></a>
+<h2>ほかの計算</h2><ul class="ln"><li><a href="/sokuryo-keisan">測量士補 計算問題の解き方 一覧</a></li><li><a href="/sokuryo-keisan-tankyokusen">測量士補 単曲線の計算</a></li><li><a href="/sokuryo-keisan-menseki">測量士補 座標法の面積計算</a></li><li><a href="/sokuryo-keisan-suijun">測量士補 水準測量の計算</a></li><li><a href="/sokuryo-keisan-shashin">測量士補 空中写真の計算</a></li><li><a href="/sokuryo-keisan-kakudo">測量士補 角度のずれと位置のずれ</a></li><li><a href="/sokuryo-keisan-saikakuchi">測量士補 最確値と標準偏差</a></li><li><a href="/sokuryo-kakomon">測量士補 過去問の解答と解説</a></li></ul>
+<p class="note">過去問の番号と型の分類は、国土地理院ウェブサイトの<a href="https://www.gsi.go.jp/LAW/SHIKEN/past.html">測量士補試験問題・解答例</a>(令和4〜8年)をもとに WARAKUKU LAB が分けたものです(公共データ利用規約 第1.0版に基づく利用)。例題と図は WARAKUKU LAB が作りました。図は形をつかむための略図で、縮尺は正確ではありません。<br>作業規程の準則や測量法は改正されることがあります。試験を実施する国土地理院とは関係のない、非公式の学習教材です。最新の情報は国土地理院の発表で確かめてください。<br><a href="/sokuryo">測量士補アプリのページ</a>・<a href="/sokuryo-shiken">試験日と願書</a>・<a href="/">トップへ</a></p>
+</div>
+</body>
+</html>

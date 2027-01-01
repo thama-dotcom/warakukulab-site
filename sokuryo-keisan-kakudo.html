@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>測量士補 角度のずれと位置のずれの計算【ラジアンと2×10⁵】｜Warakuku Lab</title>
+<meta name="description" content="測量士補で3問出た「角度の誤差が位置を何 mm ずらすか」の計算を、図と例題で解説。距離×秒÷200000 の式、電卓なしの割り算、ラジアンの意味、度・分・秒の計算、過去問の番号。">
+<link rel="canonical" href="https://warakukulab.com/sokuryo-keisan-kakudo">
+<meta property="og:type" content="article">
+<meta property="og:title" content="測量士補 角度のずれと位置のずれの計算【ラジアンと2×10⁵】">
+<meta property="og:description" content="測量士補で3問出た「角度の誤差が位置を何 mm ずらすか」の計算を、図と例題で解説。距離×秒÷200000 の式、電卓なしの割り算、ラジアンの意味、度・分・秒の計算、過去問の番号。">
+<meta property="og:url" content="https://warakukulab.com/sokuryo-keisan-kakudo">
+<meta property="og:image" content="https://warakukulab.com/ogp.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fbfaf7">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "弧の長さで計算してよいの?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "よいです。本当のずれはまっすぐな線の長さですが、角度がとても小さいので、差は 0.01 mm にもなりません。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "この問題で関数表は使う?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "使いません。「関数の値が必要な場合は」と書いてあっても、かけ算と割り算だけで解けます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "π を使ってラジアンに直す問題との違いは?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "単曲線の長さのように、角度が「度」なら × 3.14 ÷ 180、角度が「秒」で 2 × 10⁵ が書いてあれば ÷ 200000 を使います。"
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "トップ",
+   "item": "https://warakukulab.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "測量士補",
+   "item": "https://warakukulab.com/sokuryo"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "計算問題の解き方",
+   "item": "https://warakukulab.com/sokuryo-keisan"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "角度のずれと位置のずれ",
+   "item": "https://warakukulab.com/sokuryo-keisan-kakudo"
+  }
+ ]
+}
+</script>
+<style>
+  :root{ --ink:#1b2a38; --sub:#5c6f80; --faint:#94a3b1; --bg:#fbfaf7; --card:#fff; --line:#eae5dc; --accent:#2a8f8a; }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.85; font-size:16px; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:620px; margin:0 auto; padding:36px max(16px, env(safe-area-inset-right)) 56px max(16px, env(safe-area-inset-left));}
+  h1{font-size:21px; line-height:1.45; font-weight:800;}
+  h2{font-size:17px; margin-top:30px; line-height:1.5;}
+  .sub{color:var(--sub); font-size:13px; margin-top:4px;}
+  .lead{margin-top:14px; font-size:15px;}
+  .box{margin-top:14px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px; font-size:14.5px; color:#33465a;}
+  .box b{color:var(--ink);}
+  ol.pt{margin-top:10px; padding-left:1.3em; font-size:14.5px; color:#33465a;}
+  ol.pt li{margin:8px 0;} ol.pt b{color:var(--ink); display:block;}
+  .app{margin-top:14px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 16px 14px;}
+  .app.me{border-color:var(--accent);}
+  .hd{display:flex; gap:12px; align-items:center;}
+  .hd img{width:56px; height:56px; border-radius:13px; flex:none; border:1px solid var(--line);}
+  .hd b{font-size:15px; line-height:1.45; display:block;}
+  .hd span{font-size:12.5px; color:var(--sub);}
+  .tag{display:inline-block; font-size:11.5px; border:1px solid var(--accent); color:var(--accent); border-radius:99px; padding:0 8px; margin-top:2px;}
+  dl{margin-top:10px; font-size:13.5px; display:grid; grid-template-columns:7.2em 1fr; gap:3px 10px; color:#33465a;}
+  dt{color:var(--sub);} dd{min-width:0; overflow-wrap:anywhere;}
+  .src{font-size:12px; margin-top:8px;} .src a{color:var(--sub);}
+  .faq h3{font-size:15px; margin-top:16px; line-height:1.6;} .faq p{font-size:14.5px; color:#33465a; margin-top:2px;}
+  .btn{display:block; margin-top:16px; text-align:center; background:var(--ink); color:#fff; text-decoration:none; font-weight:700; font-size:15px; padding:13px 18px; border-radius:999px;}
+  .note{margin-top:26px; font-size:12px; color:var(--faint); line-height:1.8;} .note a{color:var(--sub);}
+  .zus{display:flex; gap:12px; overflow-x:auto; margin-top:16px; padding-bottom:8px; -webkit-overflow-scrolling:touch; scroll-snap-type:x mandatory;}
+  .zus figure{margin:0; flex:none; width:min(300px, 82vw); scroll-snap-align:start;}
+  .zus img{display:block; width:100%; height:auto; border-radius:14px; border:1px solid var(--line); background:#fff;}
+  .zus figcaption, .shot1 figcaption{font-size:12.5px; color:var(--sub); margin-top:5px; line-height:1.55;}
+  .zuhint{font-size:12px; color:var(--faint); margin-top:2px;}
+  .feat{list-style:none; display:flex; flex-wrap:wrap; gap:6px; margin:14px 0 0; padding:0;}
+  .feat li{display:flex; align-items:center; gap:5px; font-size:12.5px; line-height:1.3; color:#2b3d4f; background:#eef3f6; border:1px solid #dbe4ea; border-radius:999px; padding:4px 10px 4px 7px;}
+  .feat svg{width:16px; height:16px; fill:none; stroke:#3d6478; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none;}
+  .hero2{display:flex; gap:14px; align-items:center;}
+  .hero2 .appic{width:72px; height:72px; border-radius:17px; border:1px solid var(--line); flex:none;}
+  .crumb{font-size:12.5px; color:var(--sub); margin-bottom:10px;} .crumb a{color:var(--sub);} .lead + .lead{margin-top:8px;}
+  h3.k{font-size:15.5px; margin-top:22px; line-height:1.55;} p.t{font-size:14.5px; margin-top:8px; color:#33465a;} p.t b{color:var(--ink);}
+  .zu{margin-top:12px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 8px 8px;} .zu svg{display:block; width:100%; height:auto;} .zu figcaption{font-size:12.5px; color:var(--sub); text-align:center; line-height:1.6;}
+  .siki{margin-top:10px; background:#eef7f6; border:1px solid #cfe6e3; border-radius:12px; padding:10px 14px; font-size:15px; font-weight:700; line-height:1.9;} .siki small{font-weight:500; color:var(--sub); font-size:12.5px;}
+  ol.st{list-style:none; margin-top:8px; counter-reset:s;} ol.st li{counter-increment:s; position:relative; padding:7px 0 7px 32px; font-size:14.5px; line-height:1.75; border-bottom:1px dashed var(--line);} ol.st li:last-child{border-bottom:0;}
+  ol.st li::before{content:counter(s); position:absolute; left:0; top:9px; width:22px; height:22px; border-radius:50%; background:var(--accent); color:#fff; font-size:12.5px; font-weight:700; text-align:center; line-height:22px;}
+  .rei{margin-top:12px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px;} .rei > b{font-size:13px; color:var(--accent);} .rei p{font-size:14.5px; margin-top:4px;}
+  details{margin-top:10px; background:rgba(0,0,0,.035); border-radius:10px; padding:8px 12px;} summary{cursor:pointer; font-weight:700; font-size:14.5px;} .ken{font-size:13.5px; color:#33465a; margin-top:6px; line-height:1.8;} .kotae{font-size:15.5px; margin-top:8px;}
+  ul.ng{list-style:none; margin-top:8px;} ul.ng li{font-size:14.5px; line-height:1.75; padding:7px 0; border-bottom:1px dashed var(--line);} ul.ng li:last-child{border-bottom:0;} ul.ng s{text-decoration:none; color:#a4472f;} ul.ng b{color:#1f6f6b;}
+  .tw{overflow-x:auto; margin-top:12px; border:1px solid var(--line); border-radius:12px; background:var(--card);} table{border-collapse:collapse; width:100%; font-size:13.5px; line-height:1.6;} th,td{padding:7px 9px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line);} tr:last-child td{border-bottom:0;} th{background:#f1eee7; white-space:nowrap;} td.c,th.c{text-align:center; white-space:nowrap;} table a{color:var(--ink);} td.hi{background:#dff0ee; font-weight:700;}
+  p.t a{color:var(--accent);} ul.ln{list-style:none; margin-top:8px;} ul.ln li{font-size:14.5px; padding:5px 0;} ul.ln a{color:var(--ink);} .btn small{display:block; font-weight:500; font-size:12px; opacity:.8;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb" aria-label="現在地"><a href="/">トップ</a> › <a href="/sokuryo">測量士補</a> › <a href="/sokuryo-keisan">計算問題の解き方</a> › 角度のずれと位置のずれ</nav>
+<h1>測量士補 角度のずれと位置のずれの計算【ラジアンと2×10⁵】</h1>
+<p class="lead">測量士補試験の「水平の角度がずれたとき、点の位置はどれだけずれるか」の解き方です。式1つで解けます。</p>
+<div class="box"><b>結論</b><br>「角度が少しずれたら、位置は何 mm ずれるか」の計算は、令和4〜8年で<b>3問</b>。式は1つ、<b>距離 × 秒 ÷ 200000</b> です。3問とも同じ形で、数字だけが違いました。</div>
+<h2>何を求める問題?</h2>
+<figure class="zu"><svg viewBox="0 0 340 176" role="img" aria-label="機械の点Aから点Bをねらう向きが少しずれると、遠い点ほど横のずれが大きくなる図" xmlns="http://www.w3.org/2000/svg"><line x1="30.0" y1="120.0" x2="300.0" y2="120.0" stroke="#1b2a38" stroke-width="2.5" stroke-linecap="round"/><line x1="30.0" y1="120.0" x2="299.7" y2="37.6" stroke="#c2553b" stroke-width="2.5" stroke-linecap="round"/><polyline points="88.0,120.0 88.0,119.6 88.0,119.1 88.0,118.7 88.0,118.3 88.0,117.8 87.9,117.4 87.9,117.0 87.9,116.6 87.9,116.1 87.8,115.7 87.8,115.3 87.8,114.8 87.7,114.4 87.7,114.0 87.6,113.6 87.6,113.1 87.5,112.7 87.5,112.3 87.4,111.9 87.4,111.4 87.3,111.0 87.2,110.6 87.2,110.2 87.1,109.7 87.0,109.3 86.9,108.9 86.8,108.5 86.8,108.0 86.7,107.6 86.6,107.2 86.5,106.8 86.4,106.4 86.3,105.9 86.2,105.5 86.1,105.1 85.9,104.7 85.8,104.3 85.7,103.9 85.6,103.5 85.5,103.0" fill="none" stroke="#c2553b" stroke-width="2.5" stroke-linejoin="round"/><polyline points="165.0,120.0 165.0,119.0 165.0,118.0 165.0,117.0 164.9,116.0 164.9,115.0 164.9,114.0 164.8,113.0 164.8,112.0 164.7,111.0 164.6,110.0 164.6,109.0 164.5,108.0 164.4,107.0 164.3,106.0 164.2,105.0 164.1,104.0 163.9,103.0 163.8,102.0 163.7,101.0 163.5,100.0 163.4,99.1 163.2,98.1 163.0,97.1 162.9,96.1 162.7,95.1 162.5,94.1 162.3,93.1 162.1,92.2 161.9,91.2 161.7,90.2 161.4,89.2 161.2,88.3 161.0,87.3 160.7,86.3 160.5,85.3 160.2,84.4 159.9,83.4 159.7,82.4 159.4,81.5 159.1,80.5" fill="none" stroke="#3f72af" stroke-width="3.5" stroke-linejoin="round"/><polyline points="300.0,120.0 300.0,118.0 300.0,116.0 299.9,114.0 299.9,112.0 299.8,110.0 299.7,108.0 299.6,106.0 299.5,104.0 299.4,102.0 299.3,100.0 299.1,98.0 298.9,96.0 298.7,94.0 298.5,92.0 298.3,90.0 298.1,88.0 297.9,86.0 297.6,84.1 297.3,82.1 297.0,80.1 296.7,78.1 296.4,76.1 296.1,74.2 295.7,72.2 295.4,70.2 295.0,68.3 294.6,66.3 294.2,64.3 293.8,62.4 293.3,60.4 292.9,58.5 292.4,56.5 292.0,54.6 291.5,52.6 291.0,50.7 290.4,48.8 289.9,46.8 289.3,44.9 288.8,43.0 288.2,41.1" fill="none" stroke="#2a8f8a" stroke-width="5" stroke-linejoin="round"/><circle cx="30.0" cy="120.0" r="5" fill="#1b2a38"/><circle cx="165.0" cy="120.0" r="4.5" fill="#3f72af"/><circle cx="300.0" cy="120.0" r="5" fill="#2a8f8a"/><text x="30.0" y="144.0" fill="#1b2a38" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">A(機械)</text><text x="165.0" y="142.0" fill="#3f72af" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">近い点</text><text x="300.0" y="142.0" fill="#2a8f8a" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">遠い点 B</text><text x="98.0" y="92.0" fill="#c2553b" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">角度のずれ</text><text x="176.0" y="106.0" fill="#3f72af" font-size="14" text-anchor="start" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">小</text><text x="314.0" y="84.0" fill="#2a8f8a" font-size="14" text-anchor="start" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">大</text><line x1="36.0" y1="158.0" x2="296.0" y2="158.0" stroke="#5c6f80" stroke-width="1.5" stroke-linecap="round"/><text x="165.0" y="173.0" fill="#5c6f80" font-size="12" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">距離</text></svg><figcaption>角度のずれが同じでも、遠いほど位置のずれは大きい(角度は大げさに描いています)</figcaption></figure>
+<div class="siki">位置のずれ(m)= 距離(m)× 角度のずれ(″)÷ 200000</div>
+<p class="t">200000 は、問題文の「<b>1ラジアン = (2 × 10⁵)″</b>」のことです。2 の後ろに 0 が5つ付きます。</p>
+<h2>解き方</h2>
+<div class="rei"><b>例題(数値は当サイトで作成)</b><p>115 m 先の点を観測したとき、水平の角度が 1′50″ ずれていた。点の位置は約何 mm ずれるか。1ラジアンは (2 × 10⁵)″ とする。</p><details><summary>解き方と答えを見る</summary><ol class="st"><li>秒にそろえる: 1 × 60 + 50 = <b>110″</b></li><li>距離 × 秒 = 115 × 110 = <b>12,650</b></li><li>÷ 200000 は、<b>÷ 2 して小数点を左へ5つ</b>: 12,650 ÷ 2 = 6,325 → <b>0.06325 m</b></li><li>mm に直す(右へ3つ): 63.25 mm</li></ol><p class="kotae">答え: <b>約 63 mm</b></p><p class="ken">検算: 距離 × 秒 ÷ 200 なら、mm で直接出る。12,650 ÷ 200 = 63.25 mm で同じ。</p></details></div>
+<h3 class="k">逆向き: ずれから角度を出す</h3>
+<p class="t">令和4〜8年には出ていませんが、同じ式を逆に使うだけです。</p>
+<div class="rei"><b>例題(数値は当サイトで作成)</b><p>150 m 先の点の位置のずれを 30 mm 以内にしたい。角度のずれは何秒以内ならよいか。1ラジアンは (2 × 10⁵)″ とする。</p><details><summary>解き方と答えを見る</summary><ol class="st"><li>m に直す: 30 mm = <b>0.03 m</b></li><li>ずれ ÷ 距離 = 0.03 ÷ 150 = <b>0.0002</b>(ラジアン)</li><li>× 200000 = <b>40″</b></li></ol><p class="kotae">答え: <b>40″ 以内</b></p><p class="ken">検算: もとの式に戻す。150 × 40 ÷ 200 = 30 mm。</p></details></div>
+<h2>なぜ 200000 で割る?</h2>
+<figure class="zu"><svg viewBox="0 0 340 210" role="img" aria-label="1ラジアンの図。円の中心から、半径と同じ長さだけ円のまわりを進んだときの角度" xmlns="http://www.w3.org/2000/svg"><polygon points="96.0,170.0 226.0,170.0 225.9,165.7 225.7,161.3 225.4,157.0 224.8,152.7 224.2,148.4 223.4,144.2 222.5,139.9 221.4,135.7 220.2,131.6 218.8,127.5 217.4,123.4 215.7,119.4 214.0,115.4 212.1,111.5 210.1,107.7 207.9,103.9 205.7,100.2 203.3,96.6 200.8,93.1 198.2,89.6 195.4,86.3 192.6,83.0 189.6,79.8 186.6,76.7 183.4,73.8 180.2,70.9 176.8,68.2 173.4,65.5 169.8,63.0 166.2,60.6" fill="#dff0ee" stroke="#2a8f8a" stroke-width="1" stroke-linejoin="round"/><line x1="96.0" y1="170.0" x2="226.0" y2="170.0" stroke="#3f72af" stroke-width="3.5" stroke-linecap="round"/><line x1="96.0" y1="170.0" x2="166.2" y2="60.6" stroke="#3f72af" stroke-width="3.5" stroke-linecap="round"/><polyline points="226.0,170.0 226.0,166.8 225.8,163.5 225.6,160.3 225.4,157.0 225.0,153.8 224.5,150.6 224.0,147.4 223.4,144.2 222.7,141.0 222.0,137.8 221.1,134.7 220.2,131.6 219.2,128.5 218.1,125.4 217.0,122.4 215.7,119.4 214.4,116.4 213.1,113.5 211.6,110.5 210.1,107.7 208.5,104.8 206.8,102.1 205.1,99.3 203.3,96.6 201.4,93.9 199.5,91.3 197.5,88.8 195.4,86.3 193.3,83.8 191.1,81.4 188.9,79.0 186.6,76.7 184.2,74.5 181.8,72.3 179.3,70.2 176.8,68.2 174.2,66.2 171.6,64.3 169.0,62.4 166.2,60.6" fill="none" stroke="#c2553b" stroke-width="5" stroke-linejoin="round"/><polyline points="130.0,170.0 130.0,169.2 130.0,168.3 129.9,167.5 129.8,166.6 129.7,165.8 129.6,164.9 129.5,164.1 129.3,163.2 129.1,162.4 128.9,161.6 128.7,160.8 128.5,160.0 128.2,159.1 127.9,158.3 127.6,157.5 127.3,156.8 127.0,156.0 126.6,155.2 126.2,154.5 125.8,153.7 125.4,153.0 125.0,152.2 124.5,151.5 124.1,150.8 123.6,150.1 123.1,149.4 122.5,148.8 122.0,148.1 121.4,147.5 120.9,146.8 120.3,146.2 119.7,145.6 119.1,145.0 118.4,144.5 117.8,143.9 117.1,143.4 116.5,142.8 115.8,142.3 115.1,141.9 114.4,141.4" fill="none" stroke="#1b2a38" stroke-width="2.5" stroke-linejoin="round"/><circle cx="96.0" cy="170.0" r="4.5" fill="#1b2a38"/><text x="160.0" y="192.0" fill="#3f72af" font-size="14" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">半径</text><text x="206.0" y="72.0" fill="#c2553b" font-size="13" text-anchor="start" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">弧 = 半径と同じ長さ</text><text x="138.0" y="140.0" fill="#1b2a38" font-size="13" text-anchor="start" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">1ラジアン</text><text x="138.0" y="158.0" fill="#5c6f80" font-size="12" text-anchor="start" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">(約57°)</text></svg></figure>
+<p class="t"><b>ラジアン</b>は「弧の長さ ÷ 半径」で表す角度です。だから <b>弧 = 半径 × ラジアン</b>。半径を「距離」、弧を「位置のずれ」と読みかえます。</p>
+<p class="t">1ラジアンは、正しくは約 206,265″ です。試験では、切りのよい 200000″ を使うように問題文が決めています。</p>
+<h2>道具: 度・分・秒の計算</h2>
+<div class="siki">1° = 60′、1′ = 60″<br>1° = 60 × 60 = 3600″</div>
+<div class="tw"><table><tr><th>計算</th><th>やり方</th><th>例</th></tr><tr><td>秒にそろえる</td><td>分 × 60 + 秒</td><td>1′50″ = 110″</td></tr><tr><td>足し算</td><td>60 になったら、1つ上へ</td><td>41°38′25″ + 27°45′50″ = <b>69°24′15″</b></td></tr><tr><td>引き算</td><td>180° = 179°59′60″ と書き直す</td><td>180° − 68°25′40″ = <b>111°34′20″</b></td></tr></table></div>
+<h2>まちがえやすい所</h2>
+<ul class="ng"><li><s>× 1′50″ を 1.50 や 150 として計算する</s><br><b>○ 60 で1つ上がる。1′50″ = 110″</b></li><li><s>× 0 の数をまちがえる</s><br><b>○ ÷ 2 と「左へ5つ」に分ける</b></li><li><s>× m のまま答える</s><br><b>○ 選択肢は mm。m → mm は右へ3つ</b></li></ul>
+<h2>同じ型の過去問</h2>
+<div class="tw"><table><tr><th>型</th><th>この型の過去問</th></tr><tr><td>角度のずれ → 位置のずれ</td><td>令和4年 No.15<br>令和5年 No.15<br><a href="/sokuryo-kakomon-r08-zenmon#q14">令和8年 No.14</a></td></tr></table></div><p class="t">番号の下線は、問題と解説を載せたページへのリンクです。ほかの問題と正答は、<a href="https://www.gsi.go.jp/LAW/SHIKEN/past.html">国土地理院のページ</a>にあります。</p>
+<div class="faq"><h2>よくある質問</h2><h3>弧の長さで計算してよいの?</h3><p>よいです。本当のずれはまっすぐな線の長さですが、角度がとても小さいので、差は 0.01 mm にもなりません。</p><h3>この問題で関数表は使う?</h3><p>使いません。「関数の値が必要な場合は」と書いてあっても、かけ算と割り算だけで解けます。</p><h3>π を使ってラジアンに直す問題との違いは?</h3><p>単曲線の長さのように、角度が「度」なら × 3.14 ÷ 180、角度が「秒」で 2 × 10⁵ が書いてあれば ÷ 200000 を使います。</p></div>
+<h2>図と一問一答で練習するなら</h2><p class="t">アプリでは、この計算の節と、度・分・秒の節、ラジアンの節が無料です。図の要点と一問一答で練習できます。</p><a class="btn" href="https://warakukulab.com/sokuryo?s=keisan_kakudo">測量士補 過去問アプリ 2027<small>iPhone・Android</small></a>
+<h2>ほかの計算</h2><ul class="ln"><li><a href="/sokuryo-keisan">測量士補 計算問題の解き方 一覧</a></li><li><a href="/sokuryo-keisan-tankyokusen">測量士補 単曲線の計算</a></li><li><a href="/sokuryo-keisan-menseki">測量士補 座標法の面積計算</a></li><li><a href="/sokuryo-keisan-suijun">測量士補 水準測量の計算</a></li><li><a href="/sokuryo-keisan-shashin">測量士補 空中写真の計算</a></li><li><a href="/sokuryo-keisan-saikakuchi">測量士補 最確値と標準偏差</a></li><li><a href="/sokuryo-keisan-zahyou">測量士補 方向角・座標・基線ベクトル</a></li><li><a href="/sokuryo-kakomon">測量士補 過去問の解答と解説</a></li></ul>
+<p class="note">過去問の番号と型の分類は、国土地理院ウェブサイトの<a href="https://www.gsi.go.jp/LAW/SHIKEN/past.html">測量士補試験問題・解答例</a>(令和4〜8年)をもとに WARAKUKU LAB が分けたものです(公共データ利用規約 第1.0版に基づく利用)。例題と図は WARAKUKU LAB が作りました。図は形をつかむための略図で、縮尺は正確ではありません。<br>作業規程の準則や測量法は改正されることがあります。試験を実施する国土地理院とは関係のない、非公式の学習教材です。最新の情報は国土地理院の発表で確かめてください。<br><a href="/sokuryo">測量士補アプリのページ</a>・<a href="/sokuryo-shiken">試験日と願書</a>・<a href="/">トップへ</a></p>
+</div>
+</body>
+</html>

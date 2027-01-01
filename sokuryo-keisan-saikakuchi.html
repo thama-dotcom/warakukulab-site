@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>測量士補 最確値と標準偏差の計算の解き方【重みつき平均まで】｜Warakuku Lab</title>
+<meta name="description" content="測量士補の最確値と標準偏差の計算を、図と例題で解説。平均の出し方、最確値の標準偏差は n(n−1) で割ること、距離の逆数を重みにする平均、関数表での平方根の引き方、過去問の番号。">
+<link rel="canonical" href="https://warakukulab.com/sokuryo-keisan-saikakuchi">
+<meta property="og:type" content="article">
+<meta property="og:title" content="測量士補 最確値と標準偏差の計算の解き方【重みつき平均まで】">
+<meta property="og:description" content="測量士補の最確値と標準偏差の計算を、図と例題で解説。平均の出し方、最確値の標準偏差は n(n−1) で割ること、距離の逆数を重みにする平均、関数表での平方根の引き方、過去問の番号。">
+<meta property="og:url" content="https://warakukulab.com/sokuryo-keisan-saikakuchi">
+<meta property="og:image" content="https://warakukulab.com/ogp.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fbfaf7">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "角度の最確値も、同じやり方?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "同じです。度と分が共通なら外して、秒だけで平均します。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "重みの比は、どうやって整数にする?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "どの距離でも割り切れる数をかけます。距離が 2・5・10 なら 10 をかけて、5 : 2 : 1 です。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "標準偏差の式は、問題文に書いてある?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "令和4年と令和5年の問題文には書いてありません。覚えておく式です。"
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "トップ",
+   "item": "https://warakukulab.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "測量士補",
+   "item": "https://warakukulab.com/sokuryo"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "計算問題の解き方",
+   "item": "https://warakukulab.com/sokuryo-keisan"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "最確値と標準偏差",
+   "item": "https://warakukulab.com/sokuryo-keisan-saikakuchi"
+  }
+ ]
+}
+</script>
+<style>
+  :root{ --ink:#1b2a38; --sub:#5c6f80; --faint:#94a3b1; --bg:#fbfaf7; --card:#fff; --line:#eae5dc; --accent:#2a8f8a; }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.85; font-size:16px; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:620px; margin:0 auto; padding:36px max(16px, env(safe-area-inset-right)) 56px max(16px, env(safe-area-inset-left));}
+  h1{font-size:21px; line-height:1.45; font-weight:800;}
+  h2{font-size:17px; margin-top:30px; line-height:1.5;}
+  .sub{color:var(--sub); font-size:13px; margin-top:4px;}
+  .lead{margin-top:14px; font-size:15px;}
+  .box{margin-top:14px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px; font-size:14.5px; color:#33465a;}
+  .box b{color:var(--ink);}
+  ol.pt{margin-top:10px; padding-left:1.3em; font-size:14.5px; color:#33465a;}
+  ol.pt li{margin:8px 0;} ol.pt b{color:var(--ink); display:block;}
+  .app{margin-top:14px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 16px 14px;}
+  .app.me{border-color:var(--accent);}
+  .hd{display:flex; gap:12px; align-items:center;}
+  .hd img{width:56px; height:56px; border-radius:13px; flex:none; border:1px solid var(--line);}
+  .hd b{font-size:15px; line-height:1.45; display:block;}
+  .hd span{font-size:12.5px; color:var(--sub);}
+  .tag{display:inline-block; font-size:11.5px; border:1px solid var(--accent); color:var(--accent); border-radius:99px; padding:0 8px; margin-top:2px;}
+  dl{margin-top:10px; font-size:13.5px; display:grid; grid-template-columns:7.2em 1fr; gap:3px 10px; color:#33465a;}
+  dt{color:var(--sub);} dd{min-width:0; overflow-wrap:anywhere;}
+  .src{font-size:12px; margin-top:8px;} .src a{color:var(--sub);}
+  .faq h3{font-size:15px; margin-top:16px; line-height:1.6;} .faq p{font-size:14.5px; color:#33465a; margin-top:2px;}
+  .btn{display:block; margin-top:16px; text-align:center; background:var(--ink); color:#fff; text-decoration:none; font-weight:700; font-size:15px; padding:13px 18px; border-radius:999px;}
+  .note{margin-top:26px; font-size:12px; color:var(--faint); line-height:1.8;} .note a{color:var(--sub);}
+  .zus{display:flex; gap:12px; overflow-x:auto; margin-top:16px; padding-bottom:8px; -webkit-overflow-scrolling:touch; scroll-snap-type:x mandatory;}
+  .zus figure{margin:0; flex:none; width:min(300px, 82vw); scroll-snap-align:start;}
+  .zus img{display:block; width:100%; height:auto; border-radius:14px; border:1px solid var(--line); background:#fff;}
+  .zus figcaption, .shot1 figcaption{font-size:12.5px; color:var(--sub); margin-top:5px; line-height:1.55;}
+  .zuhint{font-size:12px; color:var(--faint); margin-top:2px;}
+  .feat{list-style:none; display:flex; flex-wrap:wrap; gap:6px; margin:14px 0 0; padding:0;}
+  .feat li{display:flex; align-items:center; gap:5px; font-size:12.5px; line-height:1.3; color:#2b3d4f; background:#eef3f6; border:1px solid #dbe4ea; border-radius:999px; padding:4px 10px 4px 7px;}
+  .feat svg{width:16px; height:16px; fill:none; stroke:#3d6478; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none;}
+  .hero2{display:flex; gap:14px; align-items:center;}
+  .hero2 .appic{width:72px; height:72px; border-radius:17px; border:1px solid var(--line); flex:none;}
+  .crumb{font-size:12.5px; color:var(--sub); margin-bottom:10px;} .crumb a{color:var(--sub);} .lead + .lead{margin-top:8px;}
+  h3.k{font-size:15.5px; margin-top:22px; line-height:1.55;} p.t{font-size:14.5px; margin-top:8px; color:#33465a;} p.t b{color:var(--ink);}
+  .zu{margin-top:12px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 8px 8px;} .zu svg{display:block; width:100%; height:auto;} .zu figcaption{font-size:12.5px; color:var(--sub); text-align:center; line-height:1.6;}
+  .siki{margin-top:10px; background:#eef7f6; border:1px solid #cfe6e3; border-radius:12px; padding:10px 14px; font-size:15px; font-weight:700; line-height:1.9;} .siki small{font-weight:500; color:var(--sub); font-size:12.5px;}
+  ol.st{list-style:none; margin-top:8px; counter-reset:s;} ol.st li{counter-increment:s; position:relative; padding:7px 0 7px 32px; font-size:14.5px; line-height:1.75; border-bottom:1px dashed var(--line);} ol.st li:last-child{border-bottom:0;}
+  ol.st li::before{content:counter(s); position:absolute; left:0; top:9px; width:22px; height:22px; border-radius:50%; background:var(--accent); color:#fff; font-size:12.5px; font-weight:700; text-align:center; line-height:22px;}
+  .rei{margin-top:12px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px;} .rei > b{font-size:13px; color:var(--accent);} .rei p{font-size:14.5px; margin-top:4px;}
+  details{margin-top:10px; background:rgba(0,0,0,.035); border-radius:10px; padding:8px 12px;} summary{cursor:pointer; font-weight:700; font-size:14.5px;} .ken{font-size:13.5px; color:#33465a; margin-top:6px; line-height:1.8;} .kotae{font-size:15.5px; margin-top:8px;}
+  ul.ng{list-style:none; margin-top:8px;} ul.ng li{font-size:14.5px; line-height:1.75; padding:7px 0; border-bottom:1px dashed var(--line);} ul.ng li:last-child{border-bottom:0;} ul.ng s{text-decoration:none; color:#a4472f;} ul.ng b{color:#1f6f6b;}
+  .tw{overflow-x:auto; margin-top:12px; border:1px solid var(--line); border-radius:12px; background:var(--card);} table{border-collapse:collapse; width:100%; font-size:13.5px; line-height:1.6;} th,td{padding:7px 9px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line);} tr:last-child td{border-bottom:0;} th{background:#f1eee7; white-space:nowrap;} td.c,th.c{text-align:center; white-space:nowrap;} table a{color:var(--ink);} td.hi{background:#dff0ee; font-weight:700;}
+  p.t a{color:var(--accent);} ul.ln{list-style:none; margin-top:8px;} ul.ln li{font-size:14.5px; padding:5px 0;} ul.ln a{color:var(--ink);} .btn small{display:block; font-weight:500; font-size:12px; opacity:.8;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb" aria-label="現在地"><a href="/">トップ</a> › <a href="/sokuryo">測量士補</a> › <a href="/sokuryo-keisan">計算問題の解き方</a> › 最確値と標準偏差</nav>
+<h1>測量士補 最確値と標準偏差の計算の解き方【重みつき平均まで】</h1>
+<p class="lead">測量士補試験の最確値と標準偏差の計算を、3つの型に分けました。型ごとに、式・例題・検算を載せています。</p>
+<div class="box"><b>結論</b><br>最確値と標準偏差の計算は、令和4〜8年で<b>4問</b>。<b>同じ条件なら平均、距離が違えば重みつき平均</b>です。標準偏差は「残差の2乗の合計」を <b>n(n − 1)</b> で割って √ をとります。</div>
+<h2>最確値とは?</h2>
+<p class="t"><b>最確値</b>は、くり返し測った値から求める、<b>いちばん本当の値に近いと考えられる値</b>です。測った値には誤差があるので、真の値そのものは分かりません。</p>
+<div class="tw"><table><tr><th>誤差の種類</th><th>中身</th></tr><tr><td>系統誤差</td><td>条件が同じなら、同じ出方をする。機器や大気などが原因で、測り方の工夫で対策できるものがある</td></tr><tr><td>偶然誤差</td><td>ばらばらに出る。取り除けないので、平均して小さくする</td></tr></table></div>
+<p class="t">令和4年と令和7年の穴埋めでは、この2つを入れかえた選択肢がありました。</p>
+<h2>型1: 同じ条件で測った(平均)</h2>
+<div class="siki">最確値 = 測った値の合計 ÷ 回数</div>
+<figure class="zu"><svg viewBox="0 0 340 158" role="img" aria-label="6回の測定値を数直線に点で並べ、平均の20に線を引いた図" xmlns="http://www.w3.org/2000/svg"><line x1="26.0" y1="110.0" x2="318.0" y2="110.0" stroke="#1b2a38" stroke-width="2" stroke-linecap="round"/><line x1="40.0" y1="106.0" x2="40.0" y2="114.0" stroke="#1b2a38" stroke-width="1.5" stroke-linecap="round"/><text x="40.0" y="130.0" fill="#5c6f80" font-size="12" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">16</text><line x1="77.0" y1="106.0" x2="77.0" y2="114.0" stroke="#1b2a38" stroke-width="1.5" stroke-linecap="round"/><text x="77.0" y="130.0" fill="#5c6f80" font-size="12" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">17</text><line x1="114.0" y1="106.0" x2="114.0" y2="114.0" stroke="#1b2a38" stroke-width="1.5" stroke-linecap="round"/><text x="114.0" y="130.0" fill="#5c6f80" font-size="12" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">18</text><line x1="151.0" y1="106.0" x2="151.0" y2="114.0" stroke="#1b2a38" stroke-width="1.5" stroke-linecap="round"/><text x="151.0" y="130.0" fill="#5c6f80" font-size="12" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">19</text><line x1="188.0" y1="106.0" x2="188.0" y2="114.0" stroke="#1b2a38" stroke-width="1.5" stroke-linecap="round"/><text x="188.0" y="130.0" fill="#5c6f80" font-size="12" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">20</text><line x1="225.0" y1="106.0" x2="225.0" y2="114.0" stroke="#1b2a38" stroke-width="1.5" stroke-linecap="round"/><text x="225.0" y="130.0" fill="#5c6f80" font-size="12" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">21</text><line x1="262.0" y1="106.0" x2="262.0" y2="114.0" stroke="#1b2a38" stroke-width="1.5" stroke-linecap="round"/><text x="262.0" y="130.0" fill="#5c6f80" font-size="12" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">22</text><line x1="299.0" y1="106.0" x2="299.0" y2="114.0" stroke="#1b2a38" stroke-width="1.5" stroke-linecap="round"/><text x="299.0" y="130.0" fill="#5c6f80" font-size="12" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">23</text><circle cx="188.0" cy="96.0" r="6" fill="#3f72af"/><circle cx="77.0" cy="96.0" r="6" fill="#3f72af"/><circle cx="262.0" cy="96.0" r="6" fill="#3f72af"/><circle cx="151.0" cy="96.0" r="6" fill="#3f72af"/><circle cx="262.0" cy="82.0" r="6" fill="#3f72af"/><circle cx="188.0" cy="82.0" r="6" fill="#3f72af"/><line x1="188.0" y1="40.0" x2="188.0" y2="110.0" stroke="#c2553b" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round"/><text x="188.0" y="30.0" fill="#c2553b" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">平均 = 最確値</text><text x="170.0" y="150.0" fill="#5c6f80" font-size="12" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">63.4□□ m の □□(mm)</text></svg></figure>
+<div class="rei"><b>例題(数値は当サイトで作成)</b><p>2点の間の距離を、同じ条件で 6 回測ると 63.420 m、63.417 m、63.422 m、63.419 m、63.422 m、63.420 m だった。系統誤差は除いてあるとき、最確値は何 m か。</p><details><summary>解き方と答えを見る</summary><ol class="st"><li>共通の <b>63.4</b> を外し、残りの2けたを mm で足す</li><li>20 + 17 + 22 + 19 + 22 + 20 = <b>120</b></li><li>回数で割る: 120 ÷ 6 = <b>20</b></li><li>戻す: 63.4 に 20 mm を付けて <b>63.420 m</b></li></ol><p class="kotae">答え: <b>63.420 m</b></p><p class="ken">検算: 平均との差を全部足すと 0 になる。0 −3 +2 −1 +2 0 → 合計 0。</p></details></div>
+<h2>型2: 最確値の標準偏差</h2>
+<p class="t">平均が、どのくらい確かかの目安です。小さいほど確かです。</p>
+<div class="siki">標準偏差 = √( 残差の2乗の合計 ÷ n(n − 1) )<br><small>n は測った回数</small></div>
+<div class="rei"><b>例題(数値は当サイトで作成)</b><p>上の例題の測定で、最確値の標準偏差は約何 mm か。</p><details><summary>解き方と答えを見る</summary><ol class="st"><li>残差 = 測った値 − 最確値。2乗して足す(下の表)</li><li>n × (n − 1) = 6 × 5 = <b>30</b></li><li>18 ÷ 30 = <b>0.6</b></li><li>√0.6 は、100倍して √60 を引き、10 で割る: 7.74597 ÷ 10 = <b>0.775</b></li></ol><div class="tw"><table><tr><th class=c>測定値(mm)</th><th class=c>残差</th><th class=c>2乗</th></tr><tr><td class=c>20</td><td class=c>0</td><td class=c>0</td></tr><tr><td class=c>17</td><td class=c>−3</td><td class=c>9</td></tr><tr><td class=c>22</td><td class=c>+2</td><td class=c>4</td></tr><tr><td class=c>19</td><td class=c>−1</td><td class=c>1</td></tr><tr><td class=c>22</td><td class=c>+2</td><td class=c>4</td></tr><tr><td class=c>20</td><td class=c>0</td><td class=c>0</td></tr><tr><td class=c><b>合計</b></td><td class=c><b>0</b></td><td class=c><b>18</b></td></tr></table></div><p class="kotae">答え: <b>約 0.8 mm</b></p><p class="ken">検算: 2乗して戻る。0.775 × 0.775 ≒ 0.60。</p></details></div>
+<p class="t"><b>割る数で意味が変わります。</b>n − 1 = 5 で割ると √3.6 ≒ 1.9 mm で、これは<b>1回の測定</b>の標準偏差です。問題文の「最確値の」を見て、n(n − 1) を選びます。</p>
+<h2>型3: 距離が違う路線(重みつき平均)</h2>
+<p class="t">水準測量は、<b>短い路線ほど誤差が少ない</b>ので、重くあつかいます。</p>
+<div class="siki">重み = 1 ÷ 距離<br>最確値 =(重み × 値)の合計 ÷ 重みの合計</div>
+<div class="rei"><b>例題(数値は当サイトで作成)</b><p>3つの既知点から水準測量をして、下の表の結果を得た。新点 P の標高の最確値は何 m か。</p><div class="tw"><table><tr><th>区間</th><th>既知点の標高</th><th>高低差</th><th>距離</th></tr><tr><td>A → P</td><td>42.380 m</td><td>+2.746 m</td><td>2 km</td></tr><tr><td>P → B</td><td>47.903 m</td><td>+2.785 m</td><td>5 km</td></tr><tr><td>C → P</td><td>44.027 m</td><td>+1.107 m</td><td>10 km</td></tr></table></div><figure class="zu"><svg viewBox="0 0 340 210" role="img" aria-label="3つの既知点 A・B・C から新点 P へ、長さの違う路線で標高を測った図" xmlns="http://www.w3.org/2000/svg"><line x1="60.0" y1="50.0" x2="161.3" y2="107.1" stroke="#3f72af" stroke-width="6" stroke-linecap="round"/><polygon points="161.3,107.1 151.3,106.2 155.3,99.1" fill="#3f72af" stroke="#3f72af" stroke-width="1" stroke-linejoin="round"/><line x1="170.0" y1="112.0" x2="280.8" y2="65.8" stroke="#2a8f8a" stroke-width="4" stroke-linecap="round"/><polygon points="280.8,65.8 273.9,73.1 270.8,65.6" fill="#2a8f8a" stroke="#2a8f8a" stroke-width="1" stroke-linejoin="round"/><line x1="150.0" y1="190.0" x2="167.5" y2="121.7" stroke="#3f72af" stroke-width="2.5" stroke-linecap="round"/><polygon points="167.5,121.7 169.2,131.5 161.3,129.5" fill="#3f72af" stroke="#3f72af" stroke-width="1" stroke-linejoin="round"/><circle cx="170.0" cy="112.0" r="7" fill="#c2553b"/><text x="184.0" y="130.0" fill="#c2553b" font-size="14" text-anchor="start" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">新点 P</text><circle cx="60.0" cy="50.0" r="6" fill="#1b2a38"/><circle cx="290.0" cy="62.0" r="6" fill="#1b2a38"/><circle cx="150.0" cy="190.0" r="6" fill="#1b2a38"/><text x="60.0" y="34.0" fill="#1b2a38" font-size="14" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">A</text><text x="290.0" y="46.0" fill="#1b2a38" font-size="14" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">B</text><text x="132.0" y="196.0" fill="#1b2a38" font-size="14" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">C</text><text x="104.0" y="98.0" fill="#3f72af" font-size="13" text-anchor="end" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">2 km</text><text x="238.0" y="78.0" fill="#2a8f8a" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">5 km</text><text x="170.0" y="162.0" fill="#3f72af" font-size="13" text-anchor="start" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">10 km</text></svg><figcaption>太い線 = 短い路線 = 重い。矢印は測った向き</figcaption></figure><details><summary>解き方と答えを見る</summary><ol class="st"><li>既知点ごとに P の標高を出す<br>A: 42.380 + 2.746 = <b>45.126</b><br>B: 新点から測っているので引く。47.903 − 2.785 = <b>45.118</b><br>C: 44.027 + 1.107 = <b>45.134</b></li><li>重み = 1 ÷ 距離。1/2 : 1/5 : 1/10 に 10 をかけて <b>5 : 2 : 1</b></li><li>共通の 45.110 を引いて mm にする → <b>16・8・24</b></li><li>(5×16 + 2×8 + 1×24) ÷ (5 + 2 + 1) = 120 ÷ 8 = <b>15</b></li><li>45.110 に 15 mm を足して <b>45.125</b></li></ol><p class="kotae">答え: <b>45.125 m</b></p><p class="ken">検算: そのままの数でも同じ。5 × 45.126 + 2 × 45.118 + 45.134 = 361.000、÷ 8 = 45.125 m。重みを付けない平均だと 45.126 m で、1 mm ずれる。</p></details></div>
+<h2>まちがえやすい所</h2>
+<ul class="ng"><li><s>× n や n − 1 で割る</s><br><b>○ 最確値の標準偏差は n(n − 1) で割る</b></li><li><s>× 距離をそのまま重みにする</s><br><b>○ 重みは 1 ÷ 距離。短いほど重い</b></li><li><s>× 高低差をいつも足す</s><br><b>○ 新点から測った向き(P → B)なら引く</b></li><li><s>× √0.6 を、表の √6 で引く</s><br><b>○ √60 を引いて 10 で割る</b></li></ul>
+<h2>同じ型の過去問</h2>
+<div class="tw"><table><tr><th>型</th><th>この型の過去問</th></tr><tr><td>型1 平均</td><td>令和4年 No.3<br>令和7年 No.3</td></tr><tr><td>型2 標準偏差</td><td>令和4年 No.3<br>令和5年 No.3</td></tr><tr><td>型3 重みつき平均</td><td>令和4年 No.12</td></tr></table></div><p class="t">問題と正答は、<a href="https://www.gsi.go.jp/LAW/SHIKEN/past.html">国土地理院のページ</a>にあります。</p>
+<p class="t">令和5年 No.3 は、後半で三角形の辺の長さ(余弦定理)も聞いています。</p>
+<div class="faq"><h2>よくある質問</h2><h3>角度の最確値も、同じやり方?</h3><p>同じです。度と分が共通なら外して、秒だけで平均します。</p><h3>重みの比は、どうやって整数にする?</h3><p>どの距離でも割り切れる数をかけます。距離が 2・5・10 なら 10 をかけて、5 : 2 : 1 です。</p><h3>標準偏差の式は、問題文に書いてある?</h3><p>令和4年と令和5年の問題文には書いてありません。覚えておく式です。</p></div>
+<h2>図と一問一答で練習するなら</h2><p class="t">アプリでは、最確値・標準偏差・重みつき平均を、図の要点と、途中の式を1行ずつ書いた解説で練習できます。</p><a class="btn" href="https://warakukulab.com/sokuryo?s=keisan_saikakuchi">測量士補 過去問アプリ 2027<small>iPhone・Android</small></a>
+<h2>ほかの計算</h2><ul class="ln"><li><a href="/sokuryo-keisan">測量士補 計算問題の解き方 一覧</a></li><li><a href="/sokuryo-keisan-tankyokusen">測量士補 単曲線の計算</a></li><li><a href="/sokuryo-keisan-menseki">測量士補 座標法の面積計算</a></li><li><a href="/sokuryo-keisan-suijun">測量士補 水準測量の計算</a></li><li><a href="/sokuryo-keisan-shashin">測量士補 空中写真の計算</a></li><li><a href="/sokuryo-keisan-kakudo">測量士補 角度のずれと位置のずれ</a></li><li><a href="/sokuryo-keisan-zahyou">測量士補 方向角・座標・基線ベクトル</a></li><li><a href="/sokuryo-kakomon">測量士補 過去問の解答と解説</a></li></ul>
+<p class="note">過去問の番号と型の分類は、国土地理院ウェブサイトの<a href="https://www.gsi.go.jp/LAW/SHIKEN/past.html">測量士補試験問題・解答例</a>(令和4〜8年)をもとに WARAKUKU LAB が分けたものです(公共データ利用規約 第1.0版に基づく利用)。例題と図は WARAKUKU LAB が作りました。図は形をつかむための略図で、縮尺は正確ではありません。<br>作業規程の準則や測量法は改正されることがあります。試験を実施する国土地理院とは関係のない、非公式の学習教材です。最新の情報は国土地理院の発表で確かめてください。<br><a href="/sokuryo">測量士補アプリのページ</a>・<a href="/sokuryo-shiken">試験日と願書</a>・<a href="/">トップへ</a></p>
+</div>
+</body>
+</html>
