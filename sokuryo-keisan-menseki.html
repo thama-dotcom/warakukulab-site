@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>測量士補 座標法の面積計算の解き方【表の作り方と検算】｜Warakuku Lab</title>
+<meta name="description" content="測量士補の面積計算(座標法)を、表と図で解説。X×(次のY−前のY)を足して÷2 の手順と、毎年1問出る3つの型(方向角と距離から・道路の拡幅・長方形に整える)の例題、検算、過去問の番号。">
+<link rel="canonical" href="https://warakukulab.com/sokuryo-keisan-menseki">
+<meta property="og:type" content="article">
+<meta property="og:title" content="測量士補 座標法の面積計算の解き方【表の作り方と検算】">
+<meta property="og:description" content="測量士補の面積計算(座標法)を、表と図で解説。X×(次のY−前のY)を足して÷2 の手順と、毎年1問出る3つの型(方向角と距離から・道路の拡幅・長方形に整える)の例題、検算、過去問の番号。">
+<meta property="og:url" content="https://warakukulab.com/sokuryo-keisan-menseki">
+<meta property="og:image" content="https://warakukulab.com/ogp.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fbfaf7">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "点の順番は右回り?左回り?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "どちらでも解けます。左回りだと合計がマイナスになることがありますが、符号をとって ÷ 2 すれば同じ面積です。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "座標法のほかの解き方でもよい?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "かまいません。長方形から三角形を引く、½ × 辺 × 辺 × sin を使うなど、数が簡単になる方法で解いてよいです。検算にも使えます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "座標の数が大きいときは?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "全部の点から同じ数を引いて、小さくしてから計算できます。土地の形は変わらないので、面積も同じです。"
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "トップ",
+   "item": "https://warakukulab.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "測量士補",
+   "item": "https://warakukulab.com/sokuryo"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "計算問題の解き方",
+   "item": "https://warakukulab.com/sokuryo-keisan"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "座標法の面積計算",
+   "item": "https://warakukulab.com/sokuryo-keisan-menseki"
+  }
+ ]
+}
+</script>
+<style>
+  :root{ --ink:#1b2a38; --sub:#5c6f80; --faint:#94a3b1; --bg:#fbfaf7; --card:#fff; --line:#eae5dc; --accent:#2a8f8a; }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.85; font-size:16px; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:620px; margin:0 auto; padding:36px max(16px, env(safe-area-inset-right)) 56px max(16px, env(safe-area-inset-left));}
+  h1{font-size:21px; line-height:1.45; font-weight:800;}
+  h2{font-size:17px; margin-top:30px; line-height:1.5;}
+  .sub{color:var(--sub); font-size:13px; margin-top:4px;}
+  .lead{margin-top:14px; font-size:15px;}
+  .box{margin-top:14px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px; font-size:14.5px; color:#33465a;}
+  .box b{color:var(--ink);}
+  ol.pt{margin-top:10px; padding-left:1.3em; font-size:14.5px; color:#33465a;}
+  ol.pt li{margin:8px 0;} ol.pt b{color:var(--ink); display:block;}
+  .app{margin-top:14px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 16px 14px;}
+  .app.me{border-color:var(--accent);}
+  .hd{display:flex; gap:12px; align-items:center;}
+  .hd img{width:56px; height:56px; border-radius:13px; flex:none; border:1px solid var(--line);}
+  .hd b{font-size:15px; line-height:1.45; display:block;}
+  .hd span{font-size:12.5px; color:var(--sub);}
+  .tag{display:inline-block; font-size:11.5px; border:1px solid var(--accent); color:var(--accent); border-radius:99px; padding:0 8px; margin-top:2px;}
+  dl{margin-top:10px; font-size:13.5px; display:grid; grid-template-columns:7.2em 1fr; gap:3px 10px; color:#33465a;}
+  dt{color:var(--sub);} dd{min-width:0; overflow-wrap:anywhere;}
+  .src{font-size:12px; margin-top:8px;} .src a{color:var(--sub);}
+  .faq h3{font-size:15px; margin-top:16px; line-height:1.6;} .faq p{font-size:14.5px; color:#33465a; margin-top:2px;}
+  .btn{display:block; margin-top:16px; text-align:center; background:var(--ink); color:#fff; text-decoration:none; font-weight:700; font-size:15px; padding:13px 18px; border-radius:999px;}
+  .note{margin-top:26px; font-size:12px; color:var(--faint); line-height:1.8;} .note a{color:var(--sub);}
+  .zus{display:flex; gap:12px; overflow-x:auto; margin-top:16px; padding-bottom:8px; -webkit-overflow-scrolling:touch; scroll-snap-type:x mandatory;}
+  .zus figure{margin:0; flex:none; width:min(300px, 82vw); scroll-snap-align:start;}
+  .zus img{display:block; width:100%; height:auto; border-radius:14px; border:1px solid var(--line); background:#fff;}
+  .zus figcaption, .shot1 figcaption{font-size:12.5px; color:var(--sub); margin-top:5px; line-height:1.55;}
+  .zuhint{font-size:12px; color:var(--faint); margin-top:2px;}
+  .feat{list-style:none; display:flex; flex-wrap:wrap; gap:6px; margin:14px 0 0; padding:0;}
+  .feat li{display:flex; align-items:center; gap:5px; font-size:12.5px; line-height:1.3; color:#2b3d4f; background:#eef3f6; border:1px solid #dbe4ea; border-radius:999px; padding:4px 10px 4px 7px;}
+  .feat svg{width:16px; height:16px; fill:none; stroke:#3d6478; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none;}
+  .hero2{display:flex; gap:14px; align-items:center;}
+  .hero2 .appic{width:72px; height:72px; border-radius:17px; border:1px solid var(--line); flex:none;}
+  .crumb{font-size:12.5px; color:var(--sub); margin-bottom:10px;} .crumb a{color:var(--sub);} .lead + .lead{margin-top:8px;}
+  h3.k{font-size:15.5px; margin-top:22px; line-height:1.55;} p.t{font-size:14.5px; margin-top:8px; color:#33465a;} p.t b{color:var(--ink);}
+  .zu{margin-top:12px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 8px 8px;} .zu svg{display:block; width:100%; height:auto;} .zu figcaption{font-size:12.5px; color:var(--sub); text-align:center; line-height:1.6;}
+  .siki{margin-top:10px; background:#eef7f6; border:1px solid #cfe6e3; border-radius:12px; padding:10px 14px; font-size:15px; font-weight:700; line-height:1.9;} .siki small{font-weight:500; color:var(--sub); font-size:12.5px;}
+  ol.st{list-style:none; margin-top:8px; counter-reset:s;} ol.st li{counter-increment:s; position:relative; padding:7px 0 7px 32px; font-size:14.5px; line-height:1.75; border-bottom:1px dashed var(--line);} ol.st li:last-child{border-bottom:0;}
+  ol.st li::before{content:counter(s); position:absolute; left:0; top:9px; width:22px; height:22px; border-radius:50%; background:var(--accent); color:#fff; font-size:12.5px; font-weight:700; text-align:center; line-height:22px;}
+  .rei{margin-top:12px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px;} .rei > b{font-size:13px; color:var(--accent);} .rei p{font-size:14.5px; margin-top:4px;}
+  details{margin-top:10px; background:rgba(0,0,0,.035); border-radius:10px; padding:8px 12px;} summary{cursor:pointer; font-weight:700; font-size:14.5px;} .ken{font-size:13.5px; color:#33465a; margin-top:6px; line-height:1.8;} .kotae{font-size:15.5px; margin-top:8px;}
+  ul.ng{list-style:none; margin-top:8px;} ul.ng li{font-size:14.5px; line-height:1.75; padding:7px 0; border-bottom:1px dashed var(--line);} ul.ng li:last-child{border-bottom:0;} ul.ng s{text-decoration:none; color:#a4472f;} ul.ng b{color:#1f6f6b;}
+  .tw{overflow-x:auto; margin-top:12px; border:1px solid var(--line); border-radius:12px; background:var(--card);} table{border-collapse:collapse; width:100%; font-size:13.5px; line-height:1.6;} th,td{padding:7px 9px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line);} tr:last-child td{border-bottom:0;} th{background:#f1eee7; white-space:nowrap;} td.c,th.c{text-align:center; white-space:nowrap;} table a{color:var(--ink);} td.hi{background:#dff0ee; font-weight:700;}
+  p.t a{color:var(--accent);} ul.ln{list-style:none; margin-top:8px;} ul.ln li{font-size:14.5px; padding:5px 0;} ul.ln a{color:var(--ink);} .btn small{display:block; font-weight:500; font-size:12px; opacity:.8;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb" aria-label="現在地"><a href="/">トップ</a> › <a href="/sokuryo">測量士補</a> › <a href="/sokuryo-keisan">計算問題の解き方</a> › 座標法の面積計算</nav>
+<h1>測量士補 座標法の面積計算の解き方【表の作り方と検算】</h1>
+<p class="lead">座標法は、土地の角の点の座標から面積を出す計算です。表を1つ書けば、どの形の土地でも同じ手順で解けます。</p>
+<div class="box"><b>結論</b><br>点を1周の順に並べて、<b>X ×(次の点の Y − 前の点の Y)</b>を全部足し、<b>÷ 2</b> すれば面積です。令和4〜8年は<b>毎年1問</b>。座標が分かれば、三角形でも四角形でも同じ表で解けます。</div>
+<h2>何を求める問題?</h2>
+<p class="t">土地の角の点を測って、<b>面積</b>や<b>新しい境界の点</b>を出す問題です。測量では <b>X が北(縦)、Y が東(横)</b>。数学の x・y と逆です。</p>
+<div class="siki">面積 = { X ×(次の Y − 前の Y)の合計 } ÷ 2<br><small>合計(倍面積)がマイナスになったら、符号をとる</small></div>
+<h2>座標法の表の作り方</h2>
+<ol class="st"><li>点を<b>1周の順</b>に縦に並べる(右回りでも左回りでもよい)。</li><li>それぞれの点の X に、<b>次の点の Y − 前の点の Y</b> をかける。最後の点の「次」は、最初の点。</li><li>全部足して、<b>÷ 2</b>。</li></ol>
+<h2>型1: 方向角と距離から面積</h2>
+<p class="t">基準点を (0, 0) として、先に座標を出します。<b>X = 距離 × cos(方向角)、Y = 距離 × sin(方向角)</b>。90°を超える角は、符号を付けて 0°〜90° で引きます。</p>
+<div class="tw"><table><tr><th>方向角</th><th class=c>X</th><th class=c>Y</th><th>表で引く角</th></tr><tr><td>0〜90°</td><td class=c>+</td><td class=c>+</td><td>そのまま</td></tr><tr><td>90〜180°</td><td class=c>−</td><td class=c>+</td><td>180° − 方向角</td></tr><tr><td>180〜270°</td><td class=c>−</td><td class=c>−</td><td>方向角 − 180°</td></tr><tr><td>270〜360°</td><td class=c>+</td><td class=c>−</td><td>360° − 方向角</td></tr></table></div>
+<div class="rei"><b>例題(数値は当サイトで作成)</b><p>基準点 P から境界点 A・B・C を測ると、下の表のとおりだった。A・B・C を頂点とする三角形の土地の面積は約何 m² か。</p><div class="tw"><table><tr><th>点</th><th>方向角</th><th>距離</th></tr><tr><td>A</td><td>50°</td><td>30 m</td></tr><tr><td>B</td><td>130°</td><td>40 m</td></tr><tr><td>C</td><td>200°</td><td>25 m</td></tr></table></div><figure class="zu"><svg viewBox="0 0 340 250" role="img" aria-label="基準点 P から3つの境界点 A・B・C へ、方向角と距離を測った図" xmlns="http://www.w3.org/2000/svg"><line x1="32.0" y1="240.0" x2="32.0" y2="210.0" stroke="#5c6f80" stroke-width="1.5" stroke-linecap="round"/><line x1="32.0" y1="240.0" x2="62.0" y2="240.0" stroke="#5c6f80" stroke-width="1.5" stroke-linecap="round"/><polygon points="28.0,212.0 32.0,204.0 36.0,212.0" fill="#5c6f80" stroke="#5c6f80" stroke-width="1" stroke-linejoin="round"/><polygon points="60.0,236.0 68.0,240.0 60.0,244.0" fill="#5c6f80" stroke="#5c6f80" stroke-width="1" stroke-linejoin="round"/><text x="32.0" y="199.0" fill="#5c6f80" font-size="12" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">X(北)</text><text x="72.0" y="244.0" fill="#5c6f80" font-size="12" text-anchor="start" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">Y(東)</text><polygon points="249.6,42.8 279.5,218.3 126.7,209.6" fill="#dff0ee" stroke="#2a8f8a" stroke-width="2.5" stroke-linejoin="round"/><line x1="160.0" y1="118.0" x2="249.6" y2="42.8" stroke="#3f72af" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round"/><circle cx="249.6" cy="42.8" r="3.6" fill="#1b2a38"/><line x1="160.0" y1="118.0" x2="279.5" y2="218.3" stroke="#3f72af" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round"/><circle cx="279.5" cy="218.3" r="3.6" fill="#1b2a38"/><line x1="160.0" y1="118.0" x2="126.7" y2="209.6" stroke="#3f72af" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round"/><circle cx="126.7" cy="209.6" r="3.6" fill="#1b2a38"/><circle cx="160.0" cy="118.0" r="4.5" fill="#c2553b"/><text x="146.0" y="112.0" fill="#c2553b" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">P</text><text x="265.6" y="42.8" fill="#1b2a38" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">A</text><text x="295.5" y="226.3" fill="#1b2a38" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">B</text><text x="110.7" y="217.6" fill="#1b2a38" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">C</text><text x="222.0" y="76.0" fill="#3f72af" font-size="12" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">30 m</text><text x="238.0" y="158.0" fill="#3f72af" font-size="12" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">40 m</text><text x="122.0" y="168.0" fill="#3f72af" font-size="12" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">25 m</text></svg></figure><details><summary>解き方と答えを見る</summary><ol class="st"><li><b>A</b>(50°): X = 30 × cos 50° = 30 × 0.64279 = 19.284、Y = 30 × sin 50° = 22.981</li><li><b>B</b>(130°): 180 − 130 = 50 で引く。X は −、Y は + → X = −25.712、Y = 30.642</li><li><b>C</b>(200°): 200 − 180 = 20 で引く。X も Y も − → X = −23.492、Y = −8.550</li><li>座標法の表に入れる<div class="tw"><table><tr><th>点</th><th>X</th><th>次の Y − 前の Y</th><th>積</th></tr><tr><td>A</td><td>19.284</td><td>30.642 − (−8.550)</td><td>755.8</td></tr><tr><td>B</td><td>−25.712</td><td>−8.550 − 22.981</td><td>810.7</td></tr><tr><td>C</td><td>−23.492</td><td>22.981 − 30.642</td><td>180.0</td></tr></table></div>足すと 1746.5。÷ 2 → <b>873.2</b></li></ol><p class="kotae">答え: <b>約 873 m²</b></p><p class="ken">検算: P を頂点にした三角形の面積(½ × 辺 × 辺 × sin)で、PAB 590.9 + PBC 469.8 − PCA 187.5 = 873.2 m²。P は三角形の外にあるので、PCA は引く。同じになる。</p></details></div>
+<h2>型2: 道路が広がったあとの面積</h2>
+<p class="t">道路ぞいの辺を<b>平行にずらし</b>、斜めの辺の上の点は<b>比</b>で出します。</p>
+<div class="rei"><b>例題(数値は当サイトで作成)</b><p>境界点 A・B・C・D の土地があり、辺 AB が道路に面している。道路が幅 5 m だけ土地の側へ広がると、残る土地 P・Q・C・D の面積は何 m² か(PQ は AB と平行)。</p><div class="tw"><table><tr><th>点</th><th>X(m)</th><th>Y(m)</th></tr><tr><td>A</td><td>−12</td><td>−8</td></tr><tr><td>B</td><td>18</td><td>−8</td></tr><tr><td>C</td><td>12</td><td>22</td></tr><tr><td>D</td><td>−12</td><td>16</td></tr></table></div><figure class="zu"><svg viewBox="0 0 340 215" role="img" aria-label="道路の拡幅の図。辺 AB が道路ぞい。AB と平行に土地の側へずらした線が PQ" xmlns="http://www.w3.org/2000/svg"><line x1="258.0" y1="205.0" x2="258.0" y2="175.0" stroke="#5c6f80" stroke-width="1.5" stroke-linecap="round"/><line x1="258.0" y1="205.0" x2="288.0" y2="205.0" stroke="#5c6f80" stroke-width="1.5" stroke-linecap="round"/><polygon points="254.0,177.0 258.0,169.0 262.0,177.0" fill="#5c6f80" stroke="#5c6f80" stroke-width="1" stroke-linejoin="round"/><polygon points="286.0,201.0 294.0,205.0 286.0,209.0" fill="#5c6f80" stroke="#5c6f80" stroke-width="1" stroke-linejoin="round"/><text x="258.0" y="164.0" fill="#5c6f80" font-size="12" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">X(北)</text><text x="298.0" y="209.0" fill="#5c6f80" font-size="12" text-anchor="start" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">Y(東)</text><rect x="34" y="4" width="36" height="200" fill="#e9e6df" stroke="none" rx="3"/><text x="52.0" y="110.0" fill="#5c6f80" font-size="12" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">道路</text><polygon points="72.4,172.4 72.4,16.4 228.4,47.6 197.2,172.4" fill="#fff" stroke="#1b2a38" stroke-width="2" stroke-linejoin="round"/><polygon points="72.4,172.4 72.4,16.4 98.4,21.6 98.4,172.4" fill="#f6d9cf" stroke="#c2553b" stroke-width="1.5" stroke-linejoin="round"/><polygon points="98.4,172.4 98.4,21.6 228.4,47.6 197.2,172.4" fill="#dff0ee" stroke="#2a8f8a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="72.4" cy="172.4" r="3.6" fill="#1b2a38"/><text x="62.4" y="188.4" fill="#1b2a38" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">A</text><circle cx="72.4" cy="16.4" r="3.6" fill="#1b2a38"/><text x="62.4" y="12.4" fill="#1b2a38" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">B</text><circle cx="228.4" cy="47.6" r="3.6" fill="#1b2a38"/><text x="242.4" y="47.6" fill="#1b2a38" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">C</text><circle cx="197.2" cy="172.4" r="3.6" fill="#1b2a38"/><text x="211.2" y="186.4" fill="#1b2a38" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">D</text><circle cx="98.4" cy="172.4" r="3.6" fill="#c2553b"/><text x="110.4" y="190.4" fill="#c2553b" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">P</text><circle cx="98.4" cy="21.6" r="3.6" fill="#c2553b"/><text x="110.4" y="15.6" fill="#c2553b" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">Q</text></svg><figcaption>赤 = 道路になる部分 / 緑 = 残る土地</figcaption></figure><details><summary>解き方と答えを見る</summary><ol class="st"><li>A と B は Y が同じ(−8)。PQ は Y = −8 + 5 = <b>−3</b> の線</li><li>P は辺 AD の上(X = −12)→ <b>P (−12, −3)</b></li><li>Q は斜めの辺 BC の上。Y は −8 → 22 の 30 のうち 5 進むので、割合は 5/30 = 1/6。X は 18 → 12 で −6 動くから、18 − 6 × 1/6 = 17 → <b>Q (17, −3)</b></li><li>座標法の表に入れる<div class="tw"><table><tr><th>点</th><th>X</th><th>次の Y − 前の Y</th><th>積</th></tr><tr><td>P</td><td>−12</td><td>−3 − 16</td><td>228</td></tr><tr><td>Q</td><td>17</td><td>22 − (−3)</td><td>425</td></tr><tr><td>C</td><td>12</td><td>16 − (−3)</td><td>228</td></tr><tr><td>D</td><td>−12</td><td>−3 − 22</td><td>300</td></tr></table></div>足すと 1181。÷ 2 → <b>590.5</b></li></ol><p class="kotae">答え: <b>590.5 m²</b></p><p class="ken">検算: もとの土地 738 m² から、道路になる台形(30 + 29)× 5 ÷ 2 = 147.5 m² を引くと 590.5 m²。同じになる。</p></details></div>
+<h2>型3: 長方形に整える</h2>
+<p class="t">面積が決まれば、<b>もう1つの辺 = 面積 ÷ 分かっている辺</b>です。</p>
+<div class="rei"><b>例題(数値は当サイトで作成)</b><p>四角形 ABCD の土地を、辺 AD をそのまま使った長方形 AEFD に整える。長方形の面積を、もとの土地の 75% にするとき、点 E の X はいくつか。</p><div class="tw"><table><tr><th>点</th><th>X(m)</th><th>Y(m)</th></tr><tr><td>A</td><td>−20</td><td>10</td></tr><tr><td>B</td><td>16</td><td>10</td></tr><tr><td>C</td><td>8</td><td>50</td></tr><tr><td>D</td><td>−20</td><td>40</td></tr></table></div><figure class="zu"><svg viewBox="0 0 340 200" role="img" aria-label="四角形 ABCD の土地と、辺 AD をそのまま使った長方形 AEFD" xmlns="http://www.w3.org/2000/svg"><line x1="256.0" y1="192.0" x2="256.0" y2="162.0" stroke="#5c6f80" stroke-width="1.5" stroke-linecap="round"/><line x1="256.0" y1="192.0" x2="286.0" y2="192.0" stroke="#5c6f80" stroke-width="1.5" stroke-linecap="round"/><polygon points="252.0,164.0 256.0,156.0 260.0,164.0" fill="#5c6f80" stroke="#5c6f80" stroke-width="1" stroke-linejoin="round"/><polygon points="284.0,188.0 292.0,192.0 284.0,196.0" fill="#5c6f80" stroke="#5c6f80" stroke-width="1" stroke-linejoin="round"/><text x="256.0" y="151.0" fill="#5c6f80" font-size="12" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">X(北)</text><text x="296.0" y="196.0" fill="#5c6f80" font-size="12" text-anchor="start" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">Y(東)</text><polygon points="77.0,180.0 77.0,32.4 241.0,65.2 200.0,180.0" fill="#fff" stroke="#1b2a38" stroke-width="2" stroke-linejoin="round"/><polygon points="77.0,180.0 77.0,63.2 200.0,63.2 200.0,180.0" fill="#dff0ee" stroke="#2a8f8a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="77.0" cy="180.0" r="3.6" fill="#1b2a38"/><text x="65.0" y="188.0" fill="#1b2a38" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">A</text><circle cx="77.0" cy="32.4" r="3.6" fill="#1b2a38"/><text x="65.0" y="32.4" fill="#1b2a38" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">B</text><circle cx="241.0" cy="65.2" r="3.6" fill="#1b2a38"/><text x="255.0" y="69.2" fill="#1b2a38" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">C</text><circle cx="200.0" cy="180.0" r="3.6" fill="#1b2a38"/><text x="214.0" y="190.0" fill="#1b2a38" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">D</text><circle cx="77.0" cy="63.2" r="3.6" fill="#2a8f8a"/><text x="65.0" y="69.2" fill="#2a8f8a" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">E</text><circle cx="200.0" cy="63.2" r="3.6" fill="#2a8f8a"/><text x="213.0" y="79.2" fill="#2a8f8a" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">F</text></svg><figcaption>緑 = 整えたあとの長方形</figcaption></figure><details><summary>解き方と答えを見る</summary><ol class="st"><li>もとの土地を座標法で出す<div class="tw"><table><tr><th>点</th><th>X</th><th>次の Y − 前の Y</th><th>積</th></tr><tr><td>A</td><td>−20</td><td>10 − 40</td><td>600</td></tr><tr><td>B</td><td>16</td><td>50 − 10</td><td>640</td></tr><tr><td>C</td><td>8</td><td>40 − 10</td><td>240</td></tr><tr><td>D</td><td>−20</td><td>10 − 50</td><td>800</td></tr></table></div>足すと 2280。÷ 2 → <b>1140 m²</b></li><li>長方形の面積 = 1140 × 0.75 = <b>855 m²</b></li><li>AD は X が同じ(−20)なので、長さは 40 − 10 = 30 m</li><li>AE = 855 ÷ 30 = <b>28.5 m</b> → E の X = −20 + 28.5 = 8.5</li></ol><p class="kotae">答え: <b>X = 8.5 m</b></p><p class="ken">検算: 30 × 28.5 = 855、855 ÷ 1140 = 0.75。75% に合う。</p></details></div>
+<h2>まちがえやすい所</h2>
+<ul class="ng"><li><s>× 最後の ÷ 2 を忘れる</s><br><b>○ 足した数は「倍面積」。面積はその半分</b></li><li><s>× 点を、表に書いてある順のまま並べる</s><br><b>○ 図を見て、1周の順に並べる</b></li><li><s>× マイナスを引くときに、そのまま引く</s><br><b>○ −(−8)は + 8。Y がマイナスの点で起きやすい</b></li><li><s>× X = 距離 × sin とする</s><br><b>○ 測量の X は北。X が cos、Y が sin</b></li></ul>
+<h2>同じ型の過去問</h2>
+<div class="tw"><table><tr><th>型</th><th>この型の過去問</th></tr><tr><td>型1 方向角と距離</td><td>令和4年 No.27<br>令和7年 No.27</td></tr><tr><td>型2・3 境界を引き直す</td><td>令和5年 No.27<br>令和6年 No.27<br>令和8年 No.27</td></tr></table></div><p class="t">問題と正答は、<a href="https://www.gsi.go.jp/LAW/SHIKEN/past.html">国土地理院のページ</a>にあります。</p>
+<div class="faq"><h2>よくある質問</h2><h3>点の順番は右回り?左回り?</h3><p>どちらでも解けます。左回りだと合計がマイナスになることがありますが、符号をとって ÷ 2 すれば同じ面積です。</p><h3>座標法のほかの解き方でもよい?</h3><p>かまいません。長方形から三角形を引く、½ × 辺 × 辺 × sin を使うなど、数が簡単になる方法で解いてよいです。検算にも使えます。</p><h3>座標の数が大きいときは?</h3><p>全部の点から同じ数を引いて、小さくしてから計算できます。土地の形は変わらないので、面積も同じです。</p></div>
+<h2>図と一問一答で練習するなら</h2><p class="t">アプリでは、面積の計算を、図の要点と、途中の式を1行ずつ書いた解説で練習できます。</p><a class="btn" href="https://warakukulab.com/sokuryo?s=keisan_menseki">測量士補 過去問アプリ 2027<small>iPhone・Android</small></a>
+<h2>ほかの計算</h2><ul class="ln"><li><a href="/sokuryo-keisan">測量士補 計算問題の解き方 一覧</a></li><li><a href="/sokuryo-keisan-tankyokusen">測量士補 単曲線の計算</a></li><li><a href="/sokuryo-keisan-suijun">測量士補 水準測量の計算</a></li><li><a href="/sokuryo-kakomon">測量士補 過去問の解答と解説</a></li></ul>
+<p class="note">過去問の番号と型の分類は、国土地理院ウェブサイトの<a href="https://www.gsi.go.jp/LAW/SHIKEN/past.html">測量士補試験問題・解答例</a>(令和4〜8年)をもとに WARAKUKU LAB が分けたものです(公共データ利用規約 第1.0版に基づく利用)。例題と図は WARAKUKU LAB が作りました。図は形をつかむための略図で、縮尺は正確ではありません。<br>作業規程の準則や測量法は改正されることがあります。試験を実施する国土地理院とは関係のない、非公式の学習教材です。最新の情報は国土地理院の発表で確かめてください。<br><a href="/sokuryo">測量士補アプリのページ</a>・<a href="/sokuryo-shiken">試験日と願書</a>・<a href="/">トップへ</a></p>
+</div>
+</body>
+</html>

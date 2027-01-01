@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>測量士補の計算問題の解き方 一覧【電卓なし・過去5年の出題数つき】｜Warakuku Lab</title>
+<meta name="description" content="測量士補の計算問題を型ごとに整理。令和4〜8年の140問のうち計算は53問。型の一覧と過去問の番号、関数表の引き方、ラジアン、電卓なしの計算のこつを、図と例でまとめました。">
+<link rel="canonical" href="https://warakukulab.com/sokuryo-keisan">
+<meta property="og:type" content="article">
+<meta property="og:title" content="測量士補の計算問題の解き方 一覧【電卓なし・過去5年の出題数つき】">
+<meta property="og:description" content="測量士補の計算問題を型ごとに整理。令和4〜8年の140問のうち計算は53問。型の一覧と過去問の番号、関数表の引き方、ラジアン、電卓なしの計算のこつを、図と例でまとめました。">
+<meta property="og:url" content="https://warakukulab.com/sokuryo-keisan">
+<meta property="og:image" content="https://warakukulab.com/ogp.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fbfaf7">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "測量士補の計算問題は何問出る?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "令和4〜8年は、28問のうち10〜12問でした。5年の合計は140問中53問です(当サイトの数え方)。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "電卓は使える?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "使えません。三角関数と平方根の値は、問題冊子の巻末の関数表を使います。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "計算問題を捨てても受かる?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "合格は28問中18問の正解です。計算を全部落とすと、残りは16〜18問です。全部当てても18問に届かない年があります。毎年出る単曲線と面積から、1つずつ取れる型を増やすのがおすすめです。"
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "トップ",
+   "item": "https://warakukulab.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "測量士補",
+   "item": "https://warakukulab.com/sokuryo"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "計算問題の解き方 一覧",
+   "item": "https://warakukulab.com/sokuryo-keisan"
+  }
+ ]
+}
+</script>
+<style>
+  :root{ --ink:#1b2a38; --sub:#5c6f80; --faint:#94a3b1; --bg:#fbfaf7; --card:#fff; --line:#eae5dc; --accent:#2a8f8a; }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.85; font-size:16px; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:620px; margin:0 auto; padding:36px max(16px, env(safe-area-inset-right)) 56px max(16px, env(safe-area-inset-left));}
+  h1{font-size:21px; line-height:1.45; font-weight:800;}
+  h2{font-size:17px; margin-top:30px; line-height:1.5;}
+  .sub{color:var(--sub); font-size:13px; margin-top:4px;}
+  .lead{margin-top:14px; font-size:15px;}
+  .box{margin-top:14px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px; font-size:14.5px; color:#33465a;}
+  .box b{color:var(--ink);}
+  ol.pt{margin-top:10px; padding-left:1.3em; font-size:14.5px; color:#33465a;}
+  ol.pt li{margin:8px 0;} ol.pt b{color:var(--ink); display:block;}
+  .app{margin-top:14px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 16px 14px;}
+  .app.me{border-color:var(--accent);}
+  .hd{display:flex; gap:12px; align-items:center;}
+  .hd img{width:56px; height:56px; border-radius:13px; flex:none; border:1px solid var(--line);}
+  .hd b{font-size:15px; line-height:1.45; display:block;}
+  .hd span{font-size:12.5px; color:var(--sub);}
+  .tag{display:inline-block; font-size:11.5px; border:1px solid var(--accent); color:var(--accent); border-radius:99px; padding:0 8px; margin-top:2px;}
+  dl{margin-top:10px; font-size:13.5px; display:grid; grid-template-columns:7.2em 1fr; gap:3px 10px; color:#33465a;}
+  dt{color:var(--sub);} dd{min-width:0; overflow-wrap:anywhere;}
+  .src{font-size:12px; margin-top:8px;} .src a{color:var(--sub);}
+  .faq h3{font-size:15px; margin-top:16px; line-height:1.6;} .faq p{font-size:14.5px; color:#33465a; margin-top:2px;}
+  .btn{display:block; margin-top:16px; text-align:center; background:var(--ink); color:#fff; text-decoration:none; font-weight:700; font-size:15px; padding:13px 18px; border-radius:999px;}
+  .note{margin-top:26px; font-size:12px; color:var(--faint); line-height:1.8;} .note a{color:var(--sub);}
+  .zus{display:flex; gap:12px; overflow-x:auto; margin-top:16px; padding-bottom:8px; -webkit-overflow-scrolling:touch; scroll-snap-type:x mandatory;}
+  .zus figure{margin:0; flex:none; width:min(300px, 82vw); scroll-snap-align:start;}
+  .zus img{display:block; width:100%; height:auto; border-radius:14px; border:1px solid var(--line); background:#fff;}
+  .zus figcaption, .shot1 figcaption{font-size:12.5px; color:var(--sub); margin-top:5px; line-height:1.55;}
+  .zuhint{font-size:12px; color:var(--faint); margin-top:2px;}
+  .feat{list-style:none; display:flex; flex-wrap:wrap; gap:6px; margin:14px 0 0; padding:0;}
+  .feat li{display:flex; align-items:center; gap:5px; font-size:12.5px; line-height:1.3; color:#2b3d4f; background:#eef3f6; border:1px solid #dbe4ea; border-radius:999px; padding:4px 10px 4px 7px;}
+  .feat svg{width:16px; height:16px; fill:none; stroke:#3d6478; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none;}
+  .hero2{display:flex; gap:14px; align-items:center;}
+  .hero2 .appic{width:72px; height:72px; border-radius:17px; border:1px solid var(--line); flex:none;}
+  .crumb{font-size:12.5px; color:var(--sub); margin-bottom:10px;} .crumb a{color:var(--sub);} .lead + .lead{margin-top:8px;}
+  h3.k{font-size:15.5px; margin-top:22px; line-height:1.55;} p.t{font-size:14.5px; margin-top:8px; color:#33465a;} p.t b{color:var(--ink);}
+  .zu{margin-top:12px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 8px 8px;} .zu svg{display:block; width:100%; height:auto;} .zu figcaption{font-size:12.5px; color:var(--sub); text-align:center; line-height:1.6;}
+  .siki{margin-top:10px; background:#eef7f6; border:1px solid #cfe6e3; border-radius:12px; padding:10px 14px; font-size:15px; font-weight:700; line-height:1.9;} .siki small{font-weight:500; color:var(--sub); font-size:12.5px;}
+  ol.st{list-style:none; margin-top:8px; counter-reset:s;} ol.st li{counter-increment:s; position:relative; padding:7px 0 7px 32px; font-size:14.5px; line-height:1.75; border-bottom:1px dashed var(--line);} ol.st li:last-child{border-bottom:0;}
+  ol.st li::before{content:counter(s); position:absolute; left:0; top:9px; width:22px; height:22px; border-radius:50%; background:var(--accent); color:#fff; font-size:12.5px; font-weight:700; text-align:center; line-height:22px;}
+  .rei{margin-top:12px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px;} .rei > b{font-size:13px; color:var(--accent);} .rei p{font-size:14.5px; margin-top:4px;}
+  details{margin-top:10px; background:rgba(0,0,0,.035); border-radius:10px; padding:8px 12px;} summary{cursor:pointer; font-weight:700; font-size:14.5px;} .ken{font-size:13.5px; color:#33465a; margin-top:6px; line-height:1.8;} .kotae{font-size:15.5px; margin-top:8px;}
+  ul.ng{list-style:none; margin-top:8px;} ul.ng li{font-size:14.5px; line-height:1.75; padding:7px 0; border-bottom:1px dashed var(--line);} ul.ng li:last-child{border-bottom:0;} ul.ng s{text-decoration:none; color:#a4472f;} ul.ng b{color:#1f6f6b;}
+  .tw{overflow-x:auto; margin-top:12px; border:1px solid var(--line); border-radius:12px; background:var(--card);} table{border-collapse:collapse; width:100%; font-size:13.5px; line-height:1.6;} th,td{padding:7px 9px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line);} tr:last-child td{border-bottom:0;} th{background:#f1eee7; white-space:nowrap;} td.c,th.c{text-align:center; white-space:nowrap;} table a{color:var(--ink);} td.hi{background:#dff0ee; font-weight:700;}
+  p.t a{color:var(--accent);} ul.ln{list-style:none; margin-top:8px;} ul.ln li{font-size:14.5px; padding:5px 0;} ul.ln a{color:var(--ink);} .btn small{display:block; font-weight:500; font-size:12px; opacity:.8;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb" aria-label="現在地"><a href="/">トップ</a> › <a href="/sokuryo">測量士補</a> › 計算問題の解き方 一覧</nav>
+<h1>測量士補の計算問題の解き方 一覧【電卓なし・過去5年の出題数つき】</h1>
+<p class="lead">測量士補試験の計算問題を、型ごとに分けた一覧です。どの型が何問出ているか、どの過去問がその型かが分かります。</p>
+<div class="box"><b>結論</b><br>計算問題は、令和4〜8年の140問のうち<b>53問</b>(年に10〜12問)。同じ型が数字を変えて出るので、<b>型ごとに式と手順を覚える</b>のが近道です。毎年1問ずつ出ているのは<b>単曲線</b>と<b>面積</b>です。</div>
+<h2>1年に何問出る?</h2>
+<div class="tw"><table><tr><th class=c>令和4年</th><th class=c>令和5年</th><th class=c>令和6年</th><th class=c>令和7年</th><th class=c>令和8年</th></tr><tr><td class=c>10問</td><td class=c>11問</td><td class=c>12問</td><td class=c>10問</td><td class=c>10問</td></tr></table></div>
+<p class="t">28問のうちの数です(当サイトの数え方)。</p>
+<h2>型の一覧と、過去問の番号</h2>
+<div class="tw"><table><tr><th>型</th><th class=c>5年の数</th><th>過去問の番号</th></tr><tr><td><a href="/sokuryo-keisan-tankyokusen">単曲線(カーブの長さ)</a><br><span style="color:var(--sub);font-size:12.5px">接線長 = R×tan(I÷2)、曲線長 = R×I×π÷180</span></td><td class=c>5問</td><td>R4-25<br>R5-25<br>R6-26<br>R7-26<br>R8-26</td></tr><tr><td><a href="/sokuryo-keisan-menseki">面積(座標法)</a><br><span style="color:var(--sub);font-size:12.5px">X ×(次の Y − 前の Y)を足して ÷2</span></td><td class=c>5問</td><td>R4-27<br>R5-27<br>R6-27<br>R7-27<br>R8-27</td></tr><tr><td><a href="/sokuryo-keisan-suijun">水準測量</a><br><span style="color:var(--sub);font-size:12.5px">測点数・再測の区間・標尺補正など5つの型</span></td><td class=c>8問</td><td>R4-13<br>R5-12・13<br>R6-10・12<br>R7-12<br>R8-10・12</td></tr><tr><td>方向角・座標・基線ベクトル<br><span style="color:var(--sub);font-size:12.5px">X = 距離×cos、Y = 距離×sin と足し引き</span></td><td class=c>7問</td><td>R4-9<br>R5-9<br>R6-6・8<br>R7-7・9<br>R8-9</td></tr><tr><td>等高線・経緯度の読み取り<br><span style="color:var(--sub);font-size:12.5px">比例配分</span></td><td class=c>6問</td><td>R4-21<br>R5-14・21<br>R6-15・21<br>R7-13</td></tr><tr><td>空中写真<br><span style="color:var(--sub);font-size:12.5px">縮尺の比(画面距離:撮影高度)</span></td><td class=c>5問</td><td>R5-17<br>R6-18<br>R7-16・17<br>R8-16</td></tr><tr><td>最確値・標準偏差<br><span style="color:var(--sub);font-size:12.5px">平均と、ずれの2乗の和</span></td><td class=c>4問</td><td>R4-3・12<br>R5-3<br>R7-3</td></tr><tr><td>角度のずれと位置のずれ<br><span style="color:var(--sub);font-size:12.5px">距離 × 角度(ラジアン)</span></td><td class=c>3問</td><td>R4-15<br>R5-15<br>R8-14</td></tr><tr><td>欠測率<br><span style="color:var(--sub);font-size:12.5px">点の無い格子 ÷ 全部の格子</span></td><td class=c>3問</td><td>R4-17<br>R6-19<br>R8-20</td></tr><tr><td>三角形の辺と角・偏心補正<br><span style="color:var(--sub);font-size:12.5px">正弦定理・余弦定理</span></td><td class=c>3問</td><td>R4-7<br>R6-3<br>R8-3</td></tr><tr><td>そのほか(縮尺係数・鉛直角・高低差・器械定数)<br><span style="color:var(--sub);font-size:12.5px">1つの型につき1問</span></td><td class=c>4問</td><td>R5-7<br>R6-5<br>R7-6<br>R8-7</td></tr></table></div>
+<p class="t">R8-26 は、令和8年の No.26 のことです。下線のある型は、式・図・例題つきの解き方のページがあります。</p>
+<h2>道具1: 関数表の引き方</h2>
+<p class="t">本番は電卓が使えません。sin・cos・tan と √ の値は、問題冊子の<b>巻末の関数表</b>から読みます。</p>
+<figure class="zu"><svg viewBox="0 0 340 190" role="img" aria-label="直角三角形の3つの辺と sin・cos・tan。角θから見て、向かいの辺・となりの辺・斜辺" xmlns="http://www.w3.org/2000/svg"><polygon points="50.0,150.0 250.0,150.0 250.0,40.0" fill="#dff0ee" stroke="#1b2a38" stroke-width="2" stroke-linejoin="round"/><polyline points="238.0,150.0 238.0,138.0 250.0,138.0" fill="none" stroke="#1b2a38" stroke-width="1.5" stroke-linejoin="round"/><polyline points="92.0,150.0 92.0,149.5 92.0,148.9 92.0,148.4 91.9,147.9 91.9,147.4 91.9,146.8 91.8,146.3 91.8,145.8 91.7,145.3 91.7,144.7 91.6,144.2 91.5,143.7 91.4,143.2 91.4,142.6 91.3,142.1 91.2,141.6 91.0,141.1 90.9,140.6 90.8,140.1 90.7,139.6 90.5,139.0 90.4,138.5 90.3,138.0 90.1,137.5 89.9,137.0 89.8,136.5 89.6,136.0 89.4,135.5 89.2,135.0 89.1,134.5 88.9,134.0 88.6,133.6 88.4,133.1 88.2,132.6 88.0,132.1 87.8,131.6 87.5,131.2 87.3,130.7 87.1,130.2 86.8,129.8" fill="none" stroke="#c2553b" stroke-width="2.5" stroke-linejoin="round"/><text x="104.0" y="143.0" fill="#c2553b" font-size="15" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">θ</text><text x="150.0" y="170.0" fill="#3f72af" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">となりの辺</text><text x="258.0" y="100.0" fill="#2a8f8a" font-size="13" text-anchor="start" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">向かいの辺</text><text x="138.0" y="82.0" fill="#1b2a38" font-size="13" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">斜辺</text></svg><figcaption>sin = 向かい÷斜辺<br>cos = となり÷斜辺<br>tan = 向かい÷となり</figcaption></figure>
+<ol class="st"><li><b>度の行</b>と、<b>sin・cos・tan の列</b>が交わる数を読む。</li><li>例: sin 40° は、40° の行の sin の列 → <b>0.64279</b></li></ol>
+<div class="tw"><table><tr><th class=c>度</th><th class=c>sin</th><th class=c>cos</th><th class=c>tan</th></tr><tr><td class="c">39°</td><td class="c">0.62932</td><td class="c">0.77715</td><td class="c">0.80978</td></tr><tr><td class="c hi">40°</td><td class="c hi">0.64279</td><td class="c">0.76604</td><td class="c">0.83910</td></tr><tr><td class="c">41°</td><td class="c">0.65606</td><td class="c">0.75471</td><td class="c">0.86929</td></tr></table></div>
+<h3 class="k">90°を超える角</h3>
+<p class="t">表は 0°〜90° だけです。<b>180° との差</b>で引いて、符号を付けます。例: cos 125° は、180 − 125 = 55 → cos 55° = 0.57358 に − を付けて <b>−0.57358</b>。</p>
+<h3 class="k">1より小さい数の √</h3>
+<p class="t">√ の表は 1〜100 です。<b>100倍して引き、10で割ります</b>。例: √0.6 = √60 ÷ 10 = 7.74597 ÷ 10 ≒ <b>0.775</b>。</p>
+<h2>道具2: 度をラジアンに直す</h2>
+<div class="siki">ラジアン = 度 ÷ 180 × 3.14</div>
+<p class="t">弧の長さや、角度のずれを長さに直すときに使います。例: 36° → 36 ÷ 180 = 0.2 → 0.2 × 3.14 = <b>0.628</b>。</p>
+<h2>道具3: 電卓なしで速く計算する</h2>
+<ol class="st"><li><b>先に約分する。</b>240 × 75 × 3.14 ÷ 180 は、240 × 75 ÷ 180 = 100 なので <b>314</b>。</li><li><b>÷ tan は × tan に直す。</b>÷ tan 35° は × tan 55° と同じです(90° から引いた角)。</li><li><b>概算で選択肢をしぼる。</b>五肢択一なので、上から2〜3けたが合えば選べることが多いです。</li></ol>
+<h2>まちがえやすい所</h2>
+<ul class="ng"><li><s>× km のまま、m の数で割る</s><br><b>○ はじめに単位をそろえる(1.3 km = 1300 m)</b></li><li><s>× 角度を度のままかける</s><br><b>○ ラジアンに直してからかける</b></li><li><s>× X を横、Y を縦にとる</s><br><b>○ 測量では X が北(縦)、Y が東(横)</b></li></ul>
+<div class="faq"><h2>よくある質問</h2><h3>測量士補の計算問題は何問出る?</h3><p>令和4〜8年は、28問のうち10〜12問でした。5年の合計は140問中53問です(当サイトの数え方)。</p><h3>電卓は使える?</h3><p>使えません。三角関数と平方根の値は、問題冊子の巻末の関数表を使います。</p><h3>計算問題を捨てても受かる?</h3><p>合格は28問中18問の正解です。計算を全部落とすと、残りは16〜18問です。全部当てても18問に届かない年があります。毎年出る単曲線と面積から、1つずつ取れる型を増やすのがおすすめです。</p></div>
+<h2>図と一問一答で練習するなら</h2><p class="t">アプリでは、計算の型ごとに、図の要点と、途中の式を1行ずつ書いた解説で練習できます。巻末の関数表もアプリの中で開けます。単曲線の入口の節は無料です。</p><a class="btn" href="https://warakukulab.com/sokuryo?s=keisan_ichiran">測量士補 過去問アプリ 2027<small>iPhone・Android</small></a>
+<h2>ほかの計算</h2><ul class="ln"><li><a href="/sokuryo-keisan-tankyokusen">測量士補 単曲線の計算</a></li><li><a href="/sokuryo-keisan-menseki">測量士補 座標法の面積計算</a></li><li><a href="/sokuryo-keisan-suijun">測量士補 水準測量の計算</a></li><li><a href="/sokuryo-kakomon">測量士補 過去問の解答と解説</a></li></ul>
+<p class="note">過去問の番号と型の分類は、国土地理院ウェブサイトの<a href="https://www.gsi.go.jp/LAW/SHIKEN/past.html">測量士補試験問題・解答例</a>(令和4〜8年)をもとに WARAKUKU LAB が分けたものです(公共データ利用規約 第1.0版に基づく利用)。例題と図は WARAKUKU LAB が作りました。図は形をつかむための略図で、縮尺は正確ではありません。<br>作業規程の準則や測量法は改正されることがあります。試験を実施する国土地理院とは関係のない、非公式の学習教材です。最新の情報は国土地理院の発表で確かめてください。<br><a href="/sokuryo">測量士補アプリのページ</a>・<a href="/sokuryo-shiken">試験日と願書</a>・<a href="/">トップへ</a></p>
+</div>
+</body>
+</html>

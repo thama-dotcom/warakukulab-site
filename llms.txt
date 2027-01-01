@@ -46,6 +46,10 @@
 - [不動産鑑定士 短答式 令和8年 行政法規 解答と解説](https://warakukulab.com/kantei-kakomon-r08-gyosei): 全40問の問題文・選択肢・正答・理由
 - [土地家屋調査士 令和7年度 午後の部 択一(多肢択一式) 解答と解説](https://warakukulab.com/chousashi-kakomon-r07-takuitsu): 全20問の問題文・選択肢・正答・理由
 - [測量士補 令和8年 解答と解説](https://warakukulab.com/sokuryo-kakomon-r08-zenmon): 28問の正答と、図を使わない21問の問題文・選択肢・理由
+- [測量士補の計算問題の解き方 一覧【電卓なし・過去5年の出題数つき】](https://warakukulab.com/sokuryo-keisan)
+- [測量士補 単曲線の計算の解き方【接線長TL・曲線長CL・交角I】](https://warakukulab.com/sokuryo-keisan-tankyokusen)
+- [測量士補 座標法の面積計算の解き方【表の作り方と検算】](https://warakukulab.com/sokuryo-keisan-menseki)
+- [測量士補 水準測量の計算の解き方【再測の区間・測点数・標尺補正】](https://warakukulab.com/sokuryo-keisan-suijun)
 - [航空無線通信士 令和8年2月期 法規 解答と解説](https://warakukulab.com/kouku-kakomon-r0802-hoki): 全20問の問題文・選択肢・正答・理由
 - [一陸特 令和8年10月期A 法規 解答と解説](https://warakukulab.com/ichiriku-kakomon-r0810a-hoki): 全12問の問題文・選択肢・正答・理由
 - [一陸特 令和8年10月期A 無線工学 解答と解説](https://warakukulab.com/ichiriku-kakomon-r0810a-kogaku): 24問の正答と、図を使わない14問の問題文・選択肢・理由
